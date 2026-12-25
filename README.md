@@ -15,6 +15,8 @@ I’m a forward deployed engineer. I build systems with the people who rely on t
 | [OrbitWatch](https://github.com/adhityan924/orbitwatch) | [Replay Apophis](https://adhityan924.github.io/orbitwatch/) and check the timestamp of closest approach. | Interpolation, data validation and 3D rendering |
 | [PitchVision](https://github.com/adhityan924/pitchvision) | [Step through a pass](https://adhityan924.github.io/pitchvision/web/) and watch the nearest defender. | Tracking, perspective and spatial analysis |
 
+Select **Browse projects** on the opening portrait to open any of the six featured studies. The résumé PDF includes my current role. Contact also links to my previous résumé on Google Drive.
+
 Scroll from the portrait into **About me**. Drag the divider to develop the photograph or choose one of four frames. The next chapters cover my experience, engineering decisions, selected work, project archive and contact details. The chapter menu follows your position. Hover or focus it to reveal labels and profile links. On phones, tap the chapter number.
 
 Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Choose **Explore my work** to skip straight to projects. Press **/** to find a technology. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.

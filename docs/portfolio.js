@@ -13,7 +13,7 @@ const primaryIds={
   4:['agentops','strata','relay','mesh','tracegraph','fieldwork'],
   5:['splitline','apexlab','pitchvision','flowcam'],
   6:['day-planner','money-planner','agentops','relay','meridian','querydesk'],
-  7:['relay','orbitwatch','downrange','pitchvision']
+  7:['agentops','relay','downrange','orbitwatch','strata','pitchvision']
 }[v]
 const published=['agentops','strata','relay','downrange','orbitwatch','pitchvision']
 const demos={downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
@@ -57,7 +57,7 @@ function choose(i){
   }
   if(v===7){
     info.setAttribute('aria-live','polite')
-    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${p.subject} ${ne}</span></a><p>${p.intro}</p>${skills(p)}`
+    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${p.subject}<b>Read study ${ne}</b></span></a><p>${p.intro}</p>${skills(p)}`
   }
   else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p)}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
   else info.innerHTML=intro(p)
@@ -74,7 +74,7 @@ root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
 <div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
 <section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
 <section id="Contact" tabindex="-1"><div class="farewell"><img src="media/portrait.png" alt=""></div>${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
-<div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}</div>
+<div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}${external('Previous résumé (Drive)',resume)}</div>
 <div class="byline"><span>Adhityan Arvind · San Francisco</span><a href="#top">Back to top ${arrow}</a></div></section>`
 if($('.projectInfo'))choose(0)
 const repositoryStacks={
@@ -179,7 +179,13 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
   const {choose:pos,open,group:g,view}=b.dataset
-  if(pos!==undefined)choose(+pos)
+  if(pos!==undefined){
+    choose(+pos)
+    if(v===7&&e.detail&&innerWidth<=670){
+      const preview=$('.projectInfo')
+      if(preview.getBoundingClientRect().top<50)preview.scrollIntoView({behavior:canMove()?'smooth':'instant'})
+    }
+  }
   if(view)viewShot(view)
   if(b.hasAttribute("data-chart"))plot(current.id,+b.dataset.chart)
   if(g||b.hasAttribute('data-reset')){

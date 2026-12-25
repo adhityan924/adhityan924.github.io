@@ -33,7 +33,7 @@ const roles=[
   ['Goyotta Software Labs','Coimbatore','Dec 2019 to Apr 2020','30%','improvement in crop recommendation accuracy','I led an intern team building tools for farmers. We paired a decision tree with government agricultural data to recommend crops.','We connected soil moisture sensors to a mobile app so farmers could manage irrigation remotely.']
 ]
 const career=$('#Experience')
-career.innerHTML=head('01 / Experience','Where I’ve worked',cv)+`<div class="impact">${stats.map(([number,label])=>`<div><b>${number}</b><span>${label}</span></div>`).join('')}</div>
+career.innerHTML=head('01 / Experience','Where I’ve worked',cv)+`<div class="impact">${stats.map(([number,label,company])=>`<div><b>${number}</b><span>${label}<small>${company}</small></span></div>`).join('')}</div>
 <div class="careerGrid">
  <div class="roleList">${roles.map(([name,city,date],i)=>`<button aria-controls="roleDetail"><span>${name}<small>${city} · ${date}</small></span>${arrow}</button>`).join('')}</div>
  <div id="roleDetail" aria-live="polite"></div>

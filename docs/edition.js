@@ -72,7 +72,7 @@
     $('.dock').innerHTML=`<strong>Recents</strong>${['agentops','strata','relay'].map((id,i)=>`<a href="#case/${id}" style="--folder:${['#ff985f','#88c3ff','#9bdd96'][i]}">${folder}${find(id).name}</a>`).join('')}`
   }
   if($('.stripFilm')){
-    $('.stripFilm').innerHTML=`<strong>Selected work</strong>${primaryIds.map((id,i)=>`<a href="#case/${id}"><i>${num(i)}</i><img src="media/${id}.jpg" alt="">${find(id).name}</a>`).join('')}`
+    $('.stripFilm').innerHTML=`<strong>Selected work</strong>${primaryIds.slice(0,4).map((id,i)=>`<a href="#case/${id}"><i>${num(i)}</i><img src="media/${id}.jpg" alt="">${find(id).name}</a>`).join('')}`
   }
   if($('.reel')){
     const rail=document.createElement('div')

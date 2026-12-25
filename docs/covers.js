@@ -11,12 +11,12 @@ const menu = '<button class="smallmenu" data-open="Menu">Menu</button>'
 const btn = (name,target='Projects',cls='primary')=>`<button class="${cls}" data-open="${target}">${name}</button>`
 const links = (items=['Projects','Experience','About'])=>`<nav>${items.map(i=>btn(i,i,'')).join('')}</nav>`
 const contact = btn('Get in touch '+ne,'Contact','contact')
-const cv = `<a class="cv" href="${resume}" target="_blank" rel="noopener">Résumé ${ne}</a>`
+const cv = `<a class="cv" href="Adhityan_FDE_Final.pdf" target="_blank" rel="noopener">Résumé PDF ${ne}</a>`
 const work = btn('Explore work '+arrow)
 const tag = 'Forward Deployed Engineer'
 const place = 'San Francisco, CA'
 const home = 'Adhityan Arvind'
-const stats = [['70%','Faster alert triage'],['80%','Lower inference cost'],['5M+','Profiles supported']]
+const stats = [['70%','Less triage time','Alaris'],['80%','Lower inference cost','Alaris'],['5M+','Customer profiles','Deutsche Bank']]
 const proof = stats.map(([n,label])=>`<button data-open="Experience"><b>${n}</b>${label}</button>`).join('')
 const repositories = [
   ['CredAI','AI credit insights and cash flow analysis for web and iOS.','CredAI'],

@@ -136,17 +136,19 @@
 .portraitControls :is([aria-pressed=true],[aria-expanded=true]){background:var(--green);color:#161614}
 .colorMode:before{content:'';width:1em;height:1em;border-radius:50%;background:conic-gradient(#ff7c49,#dbff63,#74bcff,#f088eb,#ff7c49)}
 .sheetMode:before{content:'';height:12px;width:12px;background:linear-gradient(90deg,transparent 42%,#151614 42% 56%,transparent 56%),linear-gradient(transparent 42%,#151614 42% 56%,transparent 56%),currentColor}
-#contactSheet{width:min(39vw,66svh);position:absolute;bottom:calc(3.4vw + 82px);left:50%;translate:-50% 0;display:grid;grid-template-columns:1fr 1fr;gap:1.3vw;z-index:3}
-#contactSheet a{display:block;background:#fffef7;box-shadow:0 5px 18px #17160826;padding:5%;rotate:-6deg;transition:transform .4s,rotate .4s;animation:develop .5s cubic-bezier(.25,.8,.19,1) both;animation-delay:calc(.06s * var(--print))}
-#contactSheet a:nth-child(even){rotate:6deg}
+#contactSheet{width:min(46vw,84svh);position:absolute;bottom:calc(3.4vw + 76px);left:50%;translate:-50% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1vw;z-index:3}
+#contactSheet a{display:block;background:#fffef7;box-shadow:0 5px 18px #17160826;padding:5%;rotate:-3deg;transition:transform .4s,rotate .4s;animation:develop .5s cubic-bezier(.25,.8,.19,1) both;animation-delay:calc(.06s * var(--print))}
+#contactSheet a:nth-child(even){rotate:3deg}
 #contactSheet a:is(:hover,:focus-visible){transform:scale(1.08);rotate:0deg;z-index:1;background:var(--green)}
-#contactSheet b{font:550 clamp(12px,1.25vw,22px) G;letter-spacing:-.04em;display:flex;justify-content:space-between;margin-top:5%;align-items:center}
+#contactSheet img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover;object-position:top}
+.portraitControls button:disabled{opacity:.45;cursor:default}
+#contactSheet b{font:550 clamp(12px,1vw,18px) G;letter-spacing:-.04em;display:flex;justify-content:space-between;margin-top:5%;align-items:center}
 @keyframes develop{from{translate:0 45%;opacity:0;scale:.55}to{translate:0;opacity:1;scale:1}}
-@media(max-width:850px) and (min-width:671px){#contactSheet{width:34vw;bottom:76px}}
+@media(max-width:850px) and (min-width:671px){#contactSheet{width:50vw;bottom:76px}}
 @media(max-width:670px){
  .v7 .cover{min-height:max(620px,calc(100vw + 280px))}
  .v7 .portraitControls{bottom:246px}
- #contactSheet{bottom:310px;width:min(82vw,410px);gap:12px}
+ #contactSheet{bottom:310px;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .v7 .face{max-height:420px}
 }
 .cover:has(#contactSheet:not([hidden])) .face{opacity:0}
@@ -161,7 +163,6 @@
  .v7 .cover aside{width:35vw}
  .v7 .primary{font-size:12px;padding-inline:14px}
  .v7 .portraitControls{bottom:258px}
- #contactSheet{bottom:320px}
  .v1[class]{min-height:800px}
  .v1 .hero p{max-width:100%}
  .timing{padding:8px 6px}

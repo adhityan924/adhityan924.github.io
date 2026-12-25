@@ -89,7 +89,7 @@ function flightReview(after){
     get('.trainingScore').textContent=round==='rules'?'On/off rules use no training. Move the slider to switch to a learned controller.':`Round ${n} · ${validation[n]} of 48 validation landings · ${(384*n).toLocaleString('en-US')} training flights${round===null?' before fuel tuning':''}`
     el.querySelectorAll('.trainingCurve i').forEach((bar,i)=>bar.classList.toggle('past',i<=n))
     const stats=active<0?`Validation · ${validation[n]} / 48 landed`:`Landed out of 200 per test set<br>Standard ${results[active][0]} &nbsp; · &nbsp; Stress ${results[active][1]}`
-    get('.flySummary').innerHTML=`<small>${scenario.value} / ${active<0?'Generation '+n:policies[active][0]}</small><h4>${run.status}</h4>
+    get('.flySummary').innerHTML=`<small>${scenario.value} / ${active<0?'Generation '+n:policies[active][0]}</small><strong class="outcomeLabel">Final outcome</strong><h4>${run.status}</h4>
       <b>${Math.abs(run.final.x).toFixed(2)} m from center · ${Math.round(run.burn)} kg burned</b>
       <p>${reason[run.status]||run.status} ${active<0?'The rules stay the same. Training changes ten weights that control braking, steering and the side jets.':policies[active][2]}</p><div>${stats}</div>`
     time.max=run.frames.length-1

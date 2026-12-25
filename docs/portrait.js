@@ -3,9 +3,9 @@ $('.face').insertAdjacentHTML('afterend',`<img class="face colorLayer" alt="" sr
   <div class="lens" aria-hidden="true"></div>
   <div class="portraitControls">
     <button class="colorMode" aria-pressed="false">Color</button>
-    <button class="sheetMode" aria-expanded="false" aria-controls="contactSheet">Project prints</button>
+    <button class="sheetMode" aria-expanded="false" aria-controls="contactSheet">Browse projects</button>
   </div>
-  <div id="contactSheet" hidden>${primaryIds.map((id,i)=>`<a href="#case/${id}" style="--print:${i}">${art([2,0,1,3][i])}<b>${num(i)} / ${find(id).name} ${ne}</b></a>`).join('')}</div>`)
+  <div id="contactSheet" hidden>${primaryIds.map((id,i)=>`<a href="#case/${id}" aria-label="${find(id).name}" style="--print:${i}">${photo(find(id))}<b>${num(i)} / ${find(id).name} ${ne}</b></a>`).join('')}</div>`)
 const color=$('.colorMode'),prints=$('.sheetMode'),sheet=$('#contactSheet')
 function paintLens(event){
   if(!sheet.hidden||reduced.matches||event.target!==cover||cover.classList.contains('inColor')){
@@ -32,11 +32,13 @@ color.onclick=()=>{
   cover.classList.remove('inspecting')
   color.setAttribute('aria-pressed',cover.classList.toggle('inColor'))
 }
-function setPrints(open){
+function setPrints(open,restoreFocus=true){
   sheet.hidden=!open
   prints.setAttribute('aria-expanded',open)
-  prints.textContent=open?'Hide prints':'Project prints'
-  if(!open)prints.focus({preventScroll:true})
+  prints.textContent=open?'Close gallery':'Browse projects'
+  color.disabled=open
+  if(open)cover.classList.remove('inspecting')
+  else if(restoreFocus)prints.focus({preventScroll:true})
 }
 prints.onclick=()=>setPrints(sheet.hidden)
 cover.addEventListener('keydown',e=>{
@@ -89,6 +91,9 @@ connectButtons($$('.proofs button'),i=>{
   lightBox.className='lightbox '+key
   $('.filmLabel span').textContent='AA / 35 MM  ·  '+num(i)
   exposure.innerHTML=`<small>Frame ${num(i)} / ${subject}</small><h2>${title}<i>.</i></h2><p>${copy}</p>${sceneLink(target,action)}`
+  if(scene.contains(document.activeElement)&&document.activeElement.matches('.proofs button')&&lightBox.getBoundingClientRect().top<44){
+    window.scrollTo({top:scene.offsetTop,behavior:canMove()?'smooth':'instant'})
+  }
   animateScene($('.positive'),[{opacity:0},{opacity:1}],650)
   animateScene(exposure,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0'}])
 })

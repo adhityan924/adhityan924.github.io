@@ -47,6 +47,7 @@
     const height=Math.min(innerHeight,positions[1])
     const remaining=positions[1]-scrollY
     const t=1-remaining/height
+    if(!sheet.hidden&&t>=.49)setPrints(false,false)
     if(!canMove()||t<=0||t>=.999||!source.w||!destination.w){
       document.body.classList.remove('developing')
       return
@@ -85,7 +86,7 @@
     if(current!==active){
       active=current
       stops.forEach((a,i)=>i===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
-      mobile.innerHTML=`<i>${num(current)}</i><span>${chapters[current][1]}</span><b></b>`
+      mobile.innerHTML=`<i>${num(current)}</i><span>${chapters[current][1]}</span><span class="menuWord">Menu</span><b></b>`
       mobile.setAttribute('aria-label','Open menu, current section '+chapters[current][1])
     }
     for(const el of [rail,mobile]){
