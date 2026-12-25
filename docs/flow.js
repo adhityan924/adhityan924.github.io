@@ -1,161 +1,134 @@
-const portfolioFlow=(()=>{
-  const q=s=>document.querySelector(s)
-  const html=document.documentElement
-  const preference=matchMedia('(prefers-reduced-motion: reduce)')
-  const cover=q('#home,#top')
-  const scene=q('#Explore')
-  const canMove=()=>!preference.matches&&!html.classList.contains('paused')&&!cover.matches('.paused,.still')
-  const sheets=[...document.querySelectorAll('#Explore,#content>section,main>.chapter,body>footer#contact')]
-  const names={Explore:scene?.dataset.chapter||'Explore',Experience:'Career',Expertise:'Systems',Projects:'Projects',Archive:'Index',About:'About',Contact:'Contact',work:'Work',experience:'Career',about:'About',contact:'Contact'}
-  const panels=[cover,...sheets]
-  const number=n=>String(n+1).padStart(2,'0')
-  const sections=sheets.map((el,i)=>{
-    el.classList.add('leaf')
-    if(cover.classList.contains('v7')){
-      const heading=el.querySelector('.heading small')
-      if(heading)heading.textContent=heading.textContent.replace(/^\d+/,number(i))
-    }
-    const edge=document.createElement('nav')
-    edge.className='folioEdge'
-    edge.setAttribute('aria-label',names[el.id]+' chapter navigation')
-    const first=Math.min(Math.max(0,i-1),sheets.length-3)
-    edge.innerHTML=`<a href="#${cover.id}" class="monogram">Cover</a>`+
-      sheets.map((page,j)=>`<a href="#${page.id}" aria-label="${names[page.id]}" ${sheets.length>4&&(j<first||j>first+2)?'class="wide"':''} ${j===i?'aria-current="location"':''}><span>${number(j)}</span><b>${names[page.id]}</b></a>`).join('')
-    el.prepend(edge)
-    return {el,edge}
+(()=>{
+  const pages=chapters.map(([id])=>document.getElementById(id))
+  const rail=document.createElement('nav')
+  rail.className='chapterRail'
+  rail.setAttribute('aria-label','Portfolio chapters')
+  rail.innerHTML=`<div class="railMark">${aa}<span>Adhityan Arvind</span></div>
+    ${chapters.map(([id,label],i)=>`<a href="#${id}" aria-label="${label}"><i>${num(i)}</i><span>${label}</span></a>`).join('')}
+    <div class="railLinks">${cv}${socials.slice(0,2).map(([label,url])=>external(label,url)).join('')}</div>`
+  const mobile=document.createElement('button')
+  mobile.className='chapterButton'
+  mobile.setAttribute('aria-haspopup','dialog')
+  mobile.onclick=()=>$('.smallmenu').click()
+  document.body.append(rail,mobile)
+  rail.onpointerleave=()=>rail.classList.remove('dismissed')
+  rail.onfocusin=()=>rail.classList.remove('dismissed')
+  const stops=[...rail.querySelectorAll(':scope > a')]
+  pages.forEach((el,i)=>{
+    const label=el.querySelector('.heading small')
+    if(label)label.textContent=num(i)+' / '+({Projects:'Case studies',Archive:'Directory'}[el.id]||chapters[i][1])
   })
-  const positions=[]
-  let frame=0
+  const face=$('.cover .face')
+  const print=$('.negative img')
+  const floating=document.createElement('img')
+  floating.src=face.src
+  floating.alt=''
+  floating.className='travelPrint'
+  document.body.append(floating)
+
+  let positions=[],maxScroll=0,source,destination,windowBox,active=-1,frame=0
+  const clamp=v=>Math.max(0,Math.min(1,v))
+  const smooth=t=>t*t*(3-2*t)
+  const mix=(a,b,t)=>a+(b-a)*t
   function measure(){
-    for(const [i,el] of panels.entries()){
-      let top=0
-      for(let node=el;node;node=node.offsetParent)top+=node.offsetTop
-      positions[i]=top
+    document.body.classList.remove('developing')
+    positions=pages.map(el=>el.getBoundingClientRect().top+scrollY)
+    maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+    const relative=(el,top)=>{
+      const rect=el.getBoundingClientRect()
+      return {x:rect.left,y:rect.top+scrollY-top,w:rect.width,h:rect.height}
     }
+    source=relative(face,Math.max(0,positions[1]-innerHeight))
+    destination=relative(print,positions[1])
+    windowBox=relative($('.negative'),positions[1])
     paint()
+  }
+  function developCover(){
+    const height=Math.min(innerHeight,positions[1])
+    const remaining=positions[1]-scrollY
+    const t=1-remaining/height
+    if(!canMove()||t<=0||t>=.999||!source.w||!destination.w){
+      document.body.classList.remove('developing')
+      return
+    }
+    const move=smooth(clamp((t-.02)/.72))
+    const reveal=smooth(clamp((t-.16)/.41))
+    const finish=smooth(clamp((t-.72)/.24))
+    document.body.classList.add('developing')
+    page.style.setProperty('--lift',(height-remaining)+'px')
+    page.style.setProperty('--fade',1-smooth(clamp(t/.48)))
+    scene.style.setProperty('--lift',-remaining+'px')
+    scene.style.setProperty('--fade',reveal)
+    scene.style.setProperty('--ink',smooth(clamp((t-.25)/.4)))
+    scene.style.setProperty('--finish',finish)
+    scene.style.setProperty('--rise',(1-move)*62+'px')
+    page.style.setProperty('--touch',t<.49?'auto':'none')
+    scene.style.setProperty('--touch',t<.49?'none':'auto')
+    const x=mix(source.x,destination.x,move)
+    const y=mix(source.y,destination.y,move)
+    const w=mix(source.w,destination.w,move)
+    const h=mix(source.h,destination.h,move)
+    const crop=smooth(clamp((t-.22)/.52))
+    const edges=[0,1-(windowBox.x+windowBox.w-destination.x)/destination.w,
+      1-(windowBox.y+windowBox.h-destination.y)/destination.h,(windowBox.x-destination.x)/destination.w]
+    floating.style.transform=`translate3d(${x}px,${y}px,0) scale(${w/source.w},${h/source.h})`
+    floating.style.width=source.w+'px'
+    floating.style.clipPath='inset('+edges.map(v=>Math.max(0,v)*crop*100+'%').join(' ')+')'
+    floating.style.opacity=1-finish
+    floating.style.filter=`grayscale(${cover.classList.contains('inColor')?0:1-move}) contrast(${1.15-move*.15})`
   }
   function paint(){
     frame=0
-    const height=innerHeight
-    const moving=canMove()
-    sections.forEach(({el,edge},i)=>{
-      const prev=panels[i]
-      const y=positions[i+1]-scrollY
-      const travel=Math.min(height,positions[i+1]-positions[i])
-      const depth=moving?Math.min(1,Math.max(0,1-y/travel)):0
-      const near=y<height&&y>0
-      if(depth>0&&depth<1){
-        prev.style.setProperty('--shrink',1-.084*depth)
-        prev.style.setProperty('--shade',depth*.42)
-        prev.classList.add('receding')
-      }else if(prev.classList.contains('receding')){
-        prev.classList.remove('receding')
-      }
-      if(near||el.hasAttribute('data-rising')){
-        el.toggleAttribute('data-rising',near&&moving)
-        edge.style.setProperty('--arrive',near&&moving?Math.min(1,(height-y)/Math.min(310,height*.48)):1)
-      }
-    })
+    developCover()
+    const progress=clamp(scrollY/maxScroll)
+    const current=progress>.998?pages.length-1:Math.max(0,positions.findLastIndex(y=>y<=scrollY+innerHeight*.4))
+    if(current!==active){
+      active=current
+      stops.forEach((a,i)=>i===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+      mobile.innerHTML=`<i>${num(current)}</i><span>${chapters[current][1]}</span><b></b>`
+      mobile.setAttribute('aria-label','Open menu, current section '+chapters[current][1])
+    }
+    for(const el of [rail,mobile]){
+      el.classList.toggle('present',scrollY>positions[1]-.4*innerHeight)
+      el.style.setProperty('--progress',progress)
+    }
   }
   function schedule(){
     if(!frame)frame=requestAnimationFrame(paint)
   }
-  const observer=new ResizeObserver(measure)
-  for(const panel of panels)observer.observe(panel)
-  window.addEventListener('scroll',schedule,{passive:true})
-  window.addEventListener('resize',measure)
-  window.addEventListener('pageshow',measure)
-  preference.addEventListener('change',schedule)
-  const motionObserver=new MutationObserver(schedule)
-  for(const el of [cover,html])motionObserver.observe(el,{attributes:true,attributeFilter:['class']})
-  measure()
-
-  let subject
-  function clearSubject(){
-    subject?.style.removeProperty('view-transition-name')
-    subject=null
-    html.classList.remove('returning')
+  function go(target){
+    const idx=pages.indexOf(target)
+    if(idx<0)return
+    if(panel.open)panel.close()
+    if($('#story')?.open)$('#story').close()
+    if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id)
+    navigate()
+    window.scrollTo({top:positions[idx],behavior:canMove()?'smooth':'instant'})
   }
-  let running
-  function change(from,to,update,reverse=false){
-    if(running){
-      running.skipTransition()
-      clearSubject()
-      running=null
-    }
-    if(!canMove()||!document.startViewTransition){update();return}
-    const name='subject'
-    const source=from&&from.getBoundingClientRect()
-    const carry=source&&source.bottom>0&&source.top<innerHeight&&to
-    if(carry){subject=from;from.style.viewTransitionName=name}
-    html.classList.toggle('returning',reverse)
-    const transition=document.startViewTransition(()=>{
-      if(transition!==running)return
-      if(carry)from.style.removeProperty('view-transition-name')
-      update()
-      if(carry){subject=to;to.style.viewTransitionName=name}
-    })
-    running=transition
-    transition.finished.then(()=>{
-      if(transition!==running)return
-      clearSubject()
-      running=null
-    })
-  }
-  const subjects={
-    2:['.folioPrint','.foldMap'],
-    3:['.helix [data-pos="0"] img','.board0 img'],
-    5:['.race','.planView'],
-    6:['.desktop figure','.workstation'],
-    7:['.cover.inColor .colorLayer,.cover:not(.inColor) .face','.lightbox']
-  }
-  function visit(el){
-    if(location.hash!=='#'+el.id)history.pushState(null,'','#'+el.id)
-    if(q('#content'))navigate()
-    else route()
-    window.scrollTo({top:positions[panels.indexOf(el)],behavior:'instant'})
-    paint()
-    if(!el.hasAttribute('tabindex'))el.tabIndex=-1
-    el.focus({preventScroll:true})
-  }
-  function transfer(reverse=false){
-    const pair=subjects[v]?.map(q)||[]
-    const target=reverse?cover:scene
-    if(reverse)pair.reverse()
-    if(v===1&&!reverse){
-      visit(scene)
-      animateScene(scene,[{opacity:.2,scale:1.07},{opacity:1,scale:1}],550)
-      return
-    }
-    change(pair[0],pair[1],()=>{
-      visit(target)
-      if(v===3&&!reverse&&canMove()){
-        const start=getComputedStyle(q('.board0')).translate
-        scene.querySelectorAll('.plane:not(.board0)').forEach((plane,i)=>{
-          plane.animate([{translate:start},{translate:getComputedStyle(plane).translate}],{
-            duration:620,delay:240+i*65,fill:'backwards',easing:'cubic-bezier(.19,.85,.24,1)'
-          })
-        })
-      }
-    },reverse)
-  }
-  document.addEventListener('click',e=>{
-    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
-    const a=e.target.closest('a[href^="#"],button[data-open]')
-    if(!a||!a.closest('.folioEdge,.byline,.base,header,.mobileMenu,.mobileLinks,.sceneLink,.actions'))return
-    const id=a.dataset.open||a.hash?.slice(1)
-    const target=document.getElementById(id==='Work'?'Projects':id)
-    if(!panels.includes(target))return
-    e.preventDefault()
-    e.stopPropagation()
-    if(Math.abs(positions[panels.indexOf(target)]-scrollY)<1&&!a.closest('dialog'))return
-    if(target===cover&&scene?.contains(a))return transfer(true)
-    const reverse=positions[panels.indexOf(target)]<scrollY
-    change(null,null,()=>visit(target),reverse)
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return
+    const link=event.target.closest('a[href^="#"],button[data-open]')
+    if(!link)return
+    const target=document.getElementById(link.dataset.open||link.hash?.slice(1))
+    if(!pages.includes(target))return
+    event.preventDefault()
+    event.stopPropagation()
+    if(rail.contains(link)&&event.detail)rail.classList.add('dismissed')
+    go(target)
   },true)
-  if(location.hash&&panels.some(el=>'#'+el.id===location.hash)){
-    window.scrollTo({top:positions[panels.findIndex(el=>'#'+el.id===location.hash)],behavior:'instant'})
-    paint()
-  }
-  return {openScene:()=>transfer(),canMove}
+  document.addEventListener('focusin',event=>{
+    if(!document.body.classList.contains('developing')||!event.target.matches(':focus-visible'))return
+    if(page.contains(event.target))window.scrollTo({top:0,behavior:'instant'})
+    if(scene.contains(event.target))window.scrollTo({top:positions[1],behavior:'instant'})
+  })
+  const observer=new ResizeObserver(measure)
+  pages.forEach(el=>observer.observe(el))
+  for(const event of ['resize','pageshow'])window.addEventListener(event,measure)
+  window.addEventListener('scroll',schedule,{passive:true})
+  reduced.addEventListener('change',schedule)
+  face.addEventListener('load',measure)
+  document.fonts.ready.then(measure)
+  measure()
+  const initial=pages.findIndex(el=>location.hash==='#'+el.id)
+  if(initial>=0)window.scrollTo({top:positions[initial],behavior:'instant'})
 })()

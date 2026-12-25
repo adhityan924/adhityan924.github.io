@@ -10,8 +10,6 @@
 }
 @media(max-width:670px){
   .v7 .cover .primary{display:flex;margin:0;padding:10px 0 0}
-  .v7 .cover{min-height:max(680px,calc(100vw + 322px))}
-  .v7 .portraitControls{bottom:280px}
   .v7 .cover section{bottom:18px}
 }
 #story{width:100%;height:100%;max-width:none;max-height:none;inset:0;padding:0;border:0;margin:0;overflow:hidden;background:transparent;animation:none!important;transition:none!important;--acid:#d1ff45;--base:#ecece3;--black:#161713;color:var(--black);--margin:4.6vw;--bar:clamp(56px,9vh,84px);font-family:G,Arial,sans-serif}
@@ -63,6 +61,7 @@
 #story .metricArt .caption{max-width:20ch;font-size:min(.85vw,1.33vh);margin:auto}
 .filmSchool{background:var(--acid);color:var(--black)}
 #story :is(.filmSchool,.outro) :is(.caption,h2 i){color:inherit}
+.degrees a{display:block;width:100%}
 .degrees>div{border-top:1px solid;padding:3vh 0}
 #story .degrees h3{font-size:3.3vw;margin-top:.34em}
 #story .degrees p{margin:.5em 0 0}
@@ -160,9 +159,9 @@
   .theme7 .roleList button[aria-pressed=true] .institution{animation:developMark .48s ease-out}
   @keyframes developMark{from{scale:.76;opacity:.45}to{scale:1;opacity:1}}
 }
-#Explore .contactStrip{margin-top:1.5em;padding-top:1em;border-top:1px solid var(--edge)}
-#Explore .contactStrip p{font-size:.86em;margin-bottom:.75em}
-#Explore .proofs{margin:0;padding:0;border:0}
+#About .contactStrip{margin-top:1.5em;padding-top:1em;border-top:1px solid var(--edge)}
+#About .contactStrip p{font-size:.86em;margin-bottom:.75em}
+#About .proofs{margin:0;padding:0;border:0}
 .institution{display:block;flex:none;width:var(--size,44px);height:var(--size,44px);object-fit:contain;padding:7px;border-radius:10px;background:white}
 b.institution{display:grid;place-items:center;font:750 calc(var(--size,44px)*.65)/1 G;color:#212522}
 .theme7 .roleList button,.jobStamp{display:flex;align-items:center;gap:1em}
@@ -207,9 +206,7 @@ b.institution{display:grid;place-items:center;font:750 calc(var(--size,44px)*.65
 @media(max-width:670px){
   #filmHint{position:static;display:flex;justify-content:flex-start;margin-top:12px}
   .v7 .cover section{padding-bottom:0;bottom:14px}
-  .v7 .cover{min-height:max(710px,calc(100vw + 355px))}
-  .v7 .portraitControls{bottom:max(303px,calc(33vw + 186px))}
-  #Explore .contactStrip{padding:0;margin:0;border:0}
+  #About .contactStrip{padding:0;margin:0;border:0}
 }
 .flightReview{background:#171915;color:#f4f4ea;margin:1.5em 0 2.5em;padding:clamp(14px,2vw,34px);border-radius:14px;--lit:#ceff40}
 .flightHeader,.flyControl,.flyTabs,.flightReview label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -242,8 +239,7 @@ b.institution{display:grid;place-items:center;font:750 calc(var(--size,44px)*.65
 }
 
 
-@media(pointer:coarse){html:has(.theme7 #filmHint){scroll-snap-type:y proximity}}
-.theme7 :is(#top,#Explore,#Experience){scroll-snap-align:start;scroll-snap-stop:always}
+
 .flyLegend{color:#bdc1b7;margin-top:1.2em;font-size:.82em;line-height:1.45}
 #story .metricArt .caption{max-width:17ch}
 @media(max-width:370px){

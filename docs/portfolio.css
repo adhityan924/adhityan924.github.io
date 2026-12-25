@@ -25,7 +25,7 @@ article>section+section{border-top:1px solid var(--edge)}
 .artwork{width:100%;display:block;aspect-ratio:1.5;background-image:url(media/film.png);background-size:201% 201%;background-position:.2% .2%;transition:transform .78s cubic-bezier(.18,.85,.26,1)}
 .ink{aspect-ratio:1;background-image:url(media/prints.png)}
 .pos1{background-position:99.8% .2%}.pos2{background-position:.2% 99.8%}.pos3{background-position:99.8% 99.8%}
-.projectInfo p,.print p,.reader p,#About p,.timeline p{color:var(--faint);line-height:1.65;text-wrap:pretty}
+.projectInfo p,.print p,.reader p,.timeline p{color:var(--faint);line-height:1.65;text-wrap:pretty}
 .theme1 #Projects{background:radial-gradient(ellipse 40% 66% at 69% 52%,#152c4c,transparent),linear-gradient(#030610,#070e1d);overflow:hidden}
 .theme1 #Projects:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#8fc3ff66 .8px,transparent 1px),radial-gradient(#7ea7fc44 .9px,transparent 1px);background-size:103px 127px,177px 121px;background-position:7px 9px,35px 58px;mask-image:linear-gradient(to right,transparent,#000)}
 .theme1 #Projects .heading{margin:0}
@@ -138,8 +138,6 @@ details[open] summary{color:var(--accent)}
 .timeline time{width:23%;font-size:.65em;letter-spacing:-.02em;font-weight:460}
 .timeline span,.school span{display:block;margin-top:.5em;font:430 max(15px,.58em) G;letter-spacing:-.01em;color:var(--faint)}
 .timeline details>p{margin:0 6vw 2vw calc(23% + 2vw);max-width:60ch}
-#About{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:center}
-#About .heading{margin-bottom:1.5em}
 .ident{overflow:hidden;aspect-ratio:.88;border-radius:var(--r);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 56%,var(--paper)),var(--paper))}
 .ident img{display:block;width:100%;height:100%;padding-top:8%;object-fit:cover;object-position:50% 0}
 .theme1 .ident{border-radius:22vw 22vw 12px 12px;background:radial-gradient(ellipse at 35% 60%,#7eeafa,#23559b 54%,#0c1938)}
@@ -148,8 +146,6 @@ details[open] summary{color:var(--accent)}
 .theme7 .ident{background:#cfff43}
 :is(.theme2,.theme5,.theme7) .ident img{filter:grayscale(1)}
 .theme6 .ident{background:#fed58a;border:2px solid;box-shadow:6px 6px}
-#About p{margin-bottom:1em}
-#About h3{font-size:1.55em;font-weight:550;margin:1.3em 0 .6em}
 .school{display:flex;justify-content:space-between;gap:1em;padding:1em 0;border-top:1px solid var(--edge);font-size:1em;font-weight:570}
 .school span{font-size:.88em}
 .school time{white-space:nowrap;color:var(--faint);font-size:.9em;font-weight:420}
@@ -194,7 +190,6 @@ dialog:has(.mobileMenu){max-width:390px}
   .wall{grid-template-columns:1fr 1fr}
   .print p{font-size:.84em}
   .print h3{font-size:2.7vw}
-  #About{grid-template-columns:.8fr 1.4fr;gap:4vw}
   .heading h2{font-size:4.6vw}
 }
 @media(max-width:670px){
@@ -224,7 +219,7 @@ dialog:has(.mobileMenu){max-width:390px}
   .wall a small{display:none}
   .wall a:nth-child(1),.wall a:nth-child(4){grid-column:span 2}
   .wall a:nth-child(1) div,.wall a:nth-child(4) div{aspect-ratio:1.65}
-  .garage,.files,.folio,.notes,#About{grid-template-columns:1fr;gap:24px}
+  .garage,.files,.folio,.notes{grid-template-columns:1fr;gap:24px}
   .track{padding:15px}
   .trackTop small,.fine{font-size:10px}
   .trackTop button{font-size:11px}

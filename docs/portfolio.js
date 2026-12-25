@@ -1,6 +1,7 @@
 const $ = q=>document.querySelector(q)
 const $$ = q=>[...document.querySelectorAll(q)]
 const data={...window.analyticsCases,...window.scienceCases,...window.operationsCases}
+const chapters=[['top','Home'],['About','About me'],['Experience','Experience'],['Expertise','Expertise'],['Projects','Selected work'],['Archive','Project archive'],['Contact','Contact']]
 const labs=window.catalog.map(p=>({...p,...data[p.id]}))
 const find=id=>labs.find(p=>p.id===id)
 const num=i=>String(i+1).padStart(2,'0')
@@ -62,19 +63,17 @@ function choose(i){
   else info.innerHTML=intro(p)
   if(!reduced.matches)info.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280})
 }
-const identity=`<div class="ident"><img loading="lazy" src="media/portrait.png" alt="Adhityan Arvind"></div>`
 const schools=[['Carnegie Mellon University','MS in Computer Software Engineering','2024 to 2025'],['PSG College of Technology','BTech in Information Technology','2017 to 2021'],['Sarala Birla Academy','Indian School Certificate','2017']]
 const mail='adhityan.arvind@gmail.com'
 const socials=[['LinkedIn','https://www.linkedin.com/in/adhityan-arvind/'],['GitHub',github],['LeetCode','https://leetcode.com/u/adhityanarvind/']]
 const external=(txt,url)=>`<a target="_blank" rel="noopener" href="${url}">${txt} ${ne}</a>`
 const timeline=stories.map(([date,title,where,body],i)=>`<details ${i===0?'open':''}><summary><time>${date}</time><div>${title}<span>${where}</span></div></summary><p>${body}</p></details>`).join('')
 root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
-<section id="Archive" tabindex="-1">${head('02 / Directory','Project index','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
+<section id="Archive" tabindex="-1">${head('02 / Directory','Project archive','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
 <div class="chips">${groups.map((g,i)=>`<button data-group="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
 <div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
 <section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
-<section id="About" tabindex="-1">${identity}<div>${head('04 / About',sectionNames[2],'')}<p>I’m Adhityan Arvind, a forward deployed engineer in San Francisco. I sit with customers to understand where work slows down, then build and run the software that changes it.</p><p>I spend my spare time following Formula 1 strategy, working on my tennis backhand and helping people get comfortable speaking in public.</p><h3>Education</h3>${schools.map(([name,study,when])=>`<div class="school"><div>${name}<span>${study}</span></div><time>${when}</time></div>`).join('')}</div></section>
-<section id="Contact" tabindex="-1">${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
+<section id="Contact" tabindex="-1"><div class="farewell"><img src="media/portrait.png" alt=""></div>${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
 <div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}</div>
 <div class="byline"><span>Adhityan Arvind · San Francisco</span><a href="#top">Back to top ${arrow}</a></div></section>`
 if($('.projectInfo'))choose(0)
@@ -153,7 +152,7 @@ function closeDialog(){
   panel.close()
 }
 function mobileMenu(){
-  paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>${['Projects','Archive','Experience','About','Contact'].map(k=>btn((k==='Archive'?'Project index':k)+ne,k,'')).join('')}${cv}</section>`)
+  paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>${['Projects','Archive','Experience','About','Contact'].map(k=>btn((k==='Archive'?'Project archive':k)+ne,k,'')).join('')}${cv}</section>`)
 }
 let returnAnchor=''
 function navigate(){

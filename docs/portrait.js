@@ -45,70 +45,44 @@ cover.addEventListener('keydown',e=>{
 sheet.querySelectorAll('a').forEach((link,i)=>link.addEventListener('click',()=>choose(i)))
 
 const negatives=[
- ['San Francisco','I’m Adhi','I build software alongside the people who use it. At Alaris, that means sitting with security analysts to see how they decide which alerts need attention.','Experience','See my experience','bay'],
+ ['San Francisco','I’m Adhi','I started out building tools for farmers. Since then, I’ve worked on banking systems, legal search and AI for security teams. I still start with the same question. Where does the work slow down?','Experience','See my experience','bay'],
  ['AI infrastructure','Engineer','I build agents that investigate alerts. Then I work on the less visible part of the job, making the models behind those agents faster and cheaper to run.','case/relay','Inside Relay','silicon'],
  ['Formula 1','Race fan','I follow Formula 1 for the strategy. With Splitline, I can stop two laps at the same corner and see which driver brakes first.','case/splitline','Compare two laps','speed'],
  ['Orbital mechanics','Explorer','I wanted to see where a nearby asteroid was coming from. OrbitWatch puts its predicted path and distance from Earth on the same clock.','case/orbitwatch','Track an asteroid','space']
 ]
-scene.dataset.chapter='Profile'
-mountScene('About me in four photographs',`<div class="darkroom">
+scene.setAttribute('aria-label','About me')
+scene.innerHTML=`<div class="darkroom">
   <div class="lightbox">
     <div class="negative"><div class="photoBackdrop"></div><img src="media/portrait.png" alt="Adhityan Arvind"></div>
     <div class="positive" aria-hidden="true"><div class="photoBackdrop"></div><img src="media/portrait.png" alt=""></div>
     <div class="reticle" aria-hidden="true"></div>
     <span class="filmGuide" aria-hidden="true">${arrow}${arrow}</span>
-    <input type="range" min="0" max="100" value="41" aria-label="Reveal photograph in color">
+    <input type="range" min="0" max="100" value="62" aria-label="Reveal photograph in color">
     <div class="filmLabel"><span></span><span>Drag to reveal color</span></div>
   </div>
   <div class="filmCopy">
-    <div class="exposure" aria-live="polite"></div>
+    <div class="kicker">02 / About me</div><div class="exposure" aria-live="polite"></div>
     <div class="contactStrip"><p>Choose a frame to meet another side of me.</p>
     <div class="proofs">${negatives.map(([tag,,,,,key],i)=>`<button class="${key}" aria-label="${tag}"><i class="photoBackdrop"></i><small>${num(i)}</small></button>`).join('')}</div></div>
   </div>
-</div>`,'Develop film')
+</div>
+<div class="bioDetails">
+  <div><small>Off the clock</small><h3>Beyond the keyboard.</h3>
+  <p>I love helping people get past stage fright. On weekends, I’m usually working on my tennis backhand or second-guessing a Formula 1 pit stop.</p>
+  <a class="offTrack" href="#case/splitline">Compare two laps at Monza ${ne}</a></div>
+  <div><small>Education</small>${schools.map(([name,study,when])=>`<div class="school"><div>${name}<span>${study}</span></div><time>${when}</time></div>`).join('')}</div>
+</div>`
 const filmEntry=$('.cover .primary')
-filmEntry.setAttribute('aria-describedby','filmHint')
-filmEntry.insertAdjacentHTML('afterend',`<a id="filmHint" href="#Explore">Scroll to explore ${arrow}</a>`)
-$('#filmHint').onclick=e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-  e.preventDefault()
-  enterScene()
-}
+filmEntry.innerHTML='Explore my work '+arrow
+filmEntry.insertAdjacentHTML('afterend',`<a id="filmHint" href="#About">Scroll to meet me ${arrow}</a>`)
 const exposure=$('.exposure'),lightBox=$('.lightbox'),revealSlide=$('.lightbox input')
 function develop(){
   lightBox.style.setProperty('--division',revealSlide.value+'%')
   revealSlide.setAttribute('aria-valuetext',revealSlide.value+'% color')
 }
-let lastWheel=-Infinity,stopAt=Infinity
-window.addEventListener('wheel',event=>{
-  if(event.ctrlKey||event.deltaY<=0||event.defaultPrevented||document.querySelector('dialog[open]')){
-    lastWheel=-Infinity
-    return
-  }
-  if(event.timeStamp-lastWheel>150){
-    const next=[scene,$('#Experience')].find(el=>el.getBoundingClientRect().top>innerHeight*.35)
-    stopAt=next?scrollY+next.getBoundingClientRect().top:Infinity
-  }
-  lastWheel=event.timeStamp
-  const unit=[1,18,innerHeight][event.deltaMode]
-  if(event.cancelable&&scrollY+event.deltaY*unit>=stopAt){
-    event.preventDefault()
-    if(scrollY<stopAt)window.scrollTo({top:stopAt,behavior:reduced.matches?'instant':'smooth'})
-  }
-},{passive:false})
-function exposeOnScroll(){
-  const top=lightBox.getBoundingClientRect().top
-  if(top<0)return
-  const progress=1-top/innerHeight
-  if(progress<=0)return
-  revealSlide.value=canMove()?Math.min(64,Math.round(12+progress*68)):41
-  develop()
-}
 revealSlide.oninput=()=>{
-  window.removeEventListener('scroll',exposeOnScroll)
   develop()
 }
-window.addEventListener('scroll',exposeOnScroll,{passive:true})
 develop()
 connectButtons($$('.proofs button'),i=>{
   const [subject,title,copy,target,action,key]=negatives[i]

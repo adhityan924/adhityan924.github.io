@@ -9,7 +9,7 @@
 .v6 .hero h1 em{word-spacing:.16em;display:block;font-size:.76em;line-height:.98;max-width:38vw}
 .v6 .hero h1{max-width:40vw}
 .v6 .hero p{max-width:32vw}
-.professional #Explore{padding:0 6vw 4vw}
+.professional #About{padding:0 6vw 4vw}
 #Experience,#Expertise{padding-block:6vw}
 #Experience{background:linear-gradient(120deg,var(--paper) 38%,color-mix(in srgb,var(--accent) 6%,var(--paper)))}
 .careerGrid{display:grid;grid-template-columns:39% 53%;justify-content:space-between}
@@ -92,7 +92,7 @@
  .v6 .hero h1,.v6 .hero h1 em,.v6 .hero p{max-width:100%}
  .v6 .hero h1 em{font-size:.66em}
  .v6 .hero p,.v2 .hero p,.v1 .hero p,.v5 .hero p{font-size:14px;line-height:1.4}
- .professional #Explore{padding:0 5vw 36px}
+ .professional #About{padding:0 5vw 36px}
  #Experience,#Expertise{padding:42px 6vw}
  #Experience .heading,#Expertise .heading{align-items:start;flex-direction:column;margin-bottom:24px}
  .roleList button{font-size:17px;gap:2px;padding:14px 0}

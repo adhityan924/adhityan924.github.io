@@ -1,5 +1,5 @@
 (()=>{
-const nav=['Experience','Expertise','Projects','About']
+const nav=['About','Experience','Expertise','Projects']
 const bar=page.querySelector('header')
 const brand=bar.querySelector('.brand')
 brand.innerHTML=`<span class="avatar"><img src="media/portrait.png" alt=""></span>${home}`
@@ -7,7 +7,7 @@ bar.querySelector('nav').innerHTML=nav.map(item=>btn(item,item,'')).join('')+(v=
 const menuButton=bar.querySelector('.smallmenu')
 menuButton.removeAttribute('data-open')
 menuButton.onclick=()=>paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>
- ${[...nav,'Contact'].map(item=>btn(item+ne,item,'')).join('')}${cv}</section>`)
+ ${chapters.map(([id,title])=>btn(title+ne,id,'')).join('')}<div class="menuLinks">${cv}${socials.slice(0,2).map(([name,url])=>external(name,url)).join('')}</div></section>`)
 
 const copy={
   1:'I work with security teams to build AI agents that investigate alerts. I also build the infrastructure that runs them.',
@@ -27,20 +27,22 @@ if(v===6)$('.hero h1 em').textContent='Adhityan Arvind.'
 if(v===7)$('.cover h1').setAttribute('aria-label',home)
 
 const roles=[
-  [v===7?'Alaris':'Security AI','San Francisco','Jan 2026 to present','70%','faster alert triage','I work directly with security analysts, from the first customer interview to deployment. My agents gather evidence for review, cutting triage from 22 minutes to under six.','Prompt caching and context compression cut inference costs by 80%, to under $2 per investigation.'],
+  [v===7?'Alaris':'Security AI','San Francisco','Jan 2026 to present','22 min to under 6 min','per alert','I work directly with security analysts, from the first customer interview to deployment. My agents gather evidence for review, cutting triage from 22 minutes to under six.','Prompt caching and context compression cut inference costs by 80%, to under $2 per investigation.'],
   ['K-Nex','Remote','Jun to Aug 2025','<200 ms','semantic query time','I built a retrieval assistant for thousands of legal documents. Teams could search by meaning and get answers through a FastAPI service.','I also turned lease terms into structured data, cutting manual legal review by 90%.'],
   ['Deutsche Bank','Bangalore','Jul 2021 to Jul 2024','5M+','customer profiles supported','I helped move a customer data platform to cloud microservices. A Spring Boot search service cut lookups from 15 seconds to five.','Kafka and Elasticsearch handled more than 17 million records per day. Risk analysts saw query times fall from eight seconds to two.'],
   ['Goyotta Software Labs','Coimbatore','Dec 2019 to Apr 2020','30%','improvement in crop recommendation accuracy','I led an intern team building tools for farmers. We paired a decision tree with government agricultural data to recommend crops.','We connected soil moisture sensors to a mobile app so farmers could manage irrigation remotely.']
 ]
 const career=$('#Experience')
-career.innerHTML=head('01 / Experience','Where I’ve worked',cv)+`<div class="careerGrid">
+career.innerHTML=head('01 / Experience','Where I’ve worked',cv)+`<div class="impact">${stats.map(([number,label])=>`<div><b>${number}</b><span>${label}</span></div>`).join('')}</div>
+<div class="careerGrid">
  <div class="roleList">${roles.map(([name,city,date],i)=>`<button aria-controls="roleDetail"><span>${name}<small>${city} · ${date}</small></span>${arrow}</button>`).join('')}</div>
  <div id="roleDetail" aria-live="polite"></div>
 </div>`
 connectButtons($$('.roleList button'),i=>{
-  const [,,,metric,unit,task,result]=roles[i]
+  const [name,,date,metric,unit,task,result]=roles[i]
   const box=$('#roleDetail')
-  box.innerHTML=`<div class="bigMetric"><strong>${metric.replace('<','&lt;')}</strong><span>${unit}</span></div><h3>${stories[i][1]}</h3><p>${task}</p><p>${result}</p>`
+  const highlight=metric.replace('<','&lt;')
+  box.innerHTML=`<small class="roleDate">${name} · ${date}</small><div class="roleOutcome">${highlight} <span>${unit}</span></div><h3>${stories[i][1]}</h3><p>${task}</p><p>${result}</p>`
   animateScene(box,[{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0'}],340)
 })
 
@@ -73,7 +75,7 @@ function model(j){
 const expertise=document.createElement('section')
 expertise.id='Expertise'
 expertise.tabIndex=-1
-expertise.innerHTML=head('02 / Technical expertise','How I build',external('GitHub',github))+`<div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
+expertise.innerHTML=head('02 / Technical expertise','How I build',external('GitHub',github))+`<p class="principle">I start by watching someone do the work. Then I build the smallest change that helps and measure what happens when they use it.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
  <div id="workbench" aria-live="polite"></div>`
 const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs button')],i=>{
   const [,id,steps,decision]=domains[i]
@@ -111,9 +113,7 @@ new ResizeObserver(alignTab).observe(tabs)
 alignTab()
 $('#Projects .heading small').textContent=v===5?'03 / Monza · 2024':'03 / Projects'
 $('#Archive .heading small').textContent='04 / Project directory'
-$('#About .heading small').textContent='05 / About'
 $('#Contact .heading small').textContent='06 / Contact'
-$('#About h3').insertAdjacentHTML('beforebegin',`<a class="offTrack" href="#case/splitline">Explore my Monza lap comparison ${ne}</a>`)
 $('#Contact .heading').insertAdjacentHTML('afterend','<p class="hello">Have a customer problem you want to solve together?</p>')
 if(returnAnchor)document.getElementById(returnAnchor.slice(1)).scrollIntoView({behavior:'instant'})
 })()

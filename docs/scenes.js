@@ -1,22 +1,11 @@
 const scene=document.createElement('section')
-scene.id='Explore'
+scene.id='About'
+if(location.hash==='#Explore')history.replaceState(null,'','#About')
 scene.tabIndex=-1
 root.before(scene)
 const canMove=()=>!reduced.matches&&!page.classList.contains('paused')
 function animateScene(el,frames,duration=550){
   if(canMove())return el.animate(frames,{duration,easing:'cubic-bezier(.19,.85,.24,1)'})
-}
-function mountScene(label,markup,enter,entry=page.querySelector('.primary')){
-  scene.setAttribute('aria-label',label)
-  scene.innerHTML=markup
-  entry.removeAttribute('data-open')
-  entry.innerHTML=enter+' '+arrow
-  entry.onclick=()=>enterScene()
-  if(location.hash==='#Explore')navigate()
-  if(returnAnchor)document.getElementById(returnAnchor.slice(1)).scrollIntoView({behavior:'instant'})
-}
-function enterScene(){
-  portfolioFlow.openScene()
 }
 function connectButtons(buttons,render){
   function select(i){
