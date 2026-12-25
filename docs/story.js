@@ -47,7 +47,7 @@
     ['Projects','contactPrints',5200,`<div class="reelPhotos">${[...releases.map(([id])=>id),'tracegraph','splitline','fieldwork','mesh'].map(id=>`<a href="#case/${id}" aria-label="${find(id).name}"><img src="media/${find(id).images.Overview}" alt=""><b>${find(id).name}</b></a>`).join('')}</div><h2>Selected <br>work<i>.</i></h2>`],
     ...releases.map(([id,desc,tint],i)=>{
       const project=find(id)
-      return ['Projects','project',6800,`<div class="copy">${label(num(i)+' / '+num(releases.length-1)+' &nbsp; '+project.subject)}<h2>${project.name}<i>.</i></h2><p>${desc}</p><div class="filmStack">${project.stack.join(' · ')}</div>
+      return ['Projects','project',6800,`<div class="copy">${label(num(i)+' / '+num(releases.length-1)+' &nbsp; '+topic(project))}<h2>${project.name}<i>.</i></h2><p>${desc}</p><div class="filmStack">${project.stack.join(' · ')}</div>
         <a href="#case/${id}">Read the study ${ne}</a></div><figure class="screen"><img src="media/${project.images.Overview}" alt="${project.name} desktop"><img src="media/${project.images.Phone}" alt="${project.name} mobile"></figure>`,tint]
     }),
     ['Archive','filmSchool',5600,`<div class="copy">${label('Project archive')}<h2>Keep<br>exploring<i>.</i></h2><p>Search ${labs.length} studies, from distributed inference to racing strategy.</p><a href="#Archive">Browse all projects ${ne}</a></div><div class="degrees">${['mesh','tracegraph','splitline'].map(id=>`<div><a href="#case/${id}"><h3>${find(id).name} ${ne}</h3><p>${find(id).title}</p></a></div>`).join('')}</div>`],

@@ -2,7 +2,8 @@ window.catalog = [
   {
     "name": "Downrange",
     "id": "downrange",
-    "group": "Space",
+    "domain": "Space",
+    "field": "Reinforcement learning",
     "subject": "Reinforcement learning for booster landing",
     "images": {
       "Overview": "downrange.jpg",
@@ -13,7 +14,8 @@ window.catalog = [
   {
     "name": "Day Planner Pro",
     "id": "day-planner",
-    "group": "Tools",
+    "domain": "Productivity",
+    "field": "Scheduling algorithms",
     "subject": "Adaptive scheduling",
     "images": {
       "Overview": "day-planner.jpg",
@@ -24,7 +26,8 @@ window.catalog = [
   {
     "name": "Money Planner",
     "id": "money-planner",
-    "group": "Tools",
+    "domain": "Personal finance",
+    "field": "Financial modeling",
     "subject": "Personal budgeting",
     "images": {
       "Overview": "money-planner.jpg",
@@ -35,7 +38,8 @@ window.catalog = [
   {
     "name": "OrbitWatch",
     "id": "orbitwatch",
-    "group": "Space",
+    "domain": "Space",
+    "field": "Data engineering",
     "subject": "Near-Earth encounters",
     "images": {
       "Overview": "orbitwatch.jpg",
@@ -46,7 +50,8 @@ window.catalog = [
   {
     "name": "Fieldwork",
     "id": "fieldwork",
-    "group": "Data",
+    "domain": "Transportation",
+    "field": "Time series forecasting",
     "subject": "Demand forecasting",
     "images": {
       "Overview": "fieldwork.jpg",
@@ -57,7 +62,8 @@ window.catalog = [
   {
     "name": "Relay",
     "id": "relay",
-    "group": "AI",
+    "domain": "AI infrastructure",
+    "field": "Inference engineering",
     "subject": "Token scheduling",
     "images": {
       "Overview": "relay.jpg",
@@ -68,7 +74,8 @@ window.catalog = [
   {
     "name": "TraceGraph",
     "id": "tracegraph",
-    "group": "Data",
+    "domain": "Finance",
+    "field": "Graph machine learning",
     "subject": "Graph fraud detection",
     "images": {
       "Overview": "tracegraph.jpg",
@@ -79,7 +86,8 @@ window.catalog = [
   {
     "name": "QueryDesk",
     "id": "querydesk",
-    "group": "AI",
+    "domain": "Public services",
+    "field": "AI agents",
     "subject": "Natural language SQL",
     "images": {
       "Overview": "querydesk.jpg",
@@ -90,7 +98,8 @@ window.catalog = [
   {
     "name": "QuantLab",
     "id": "quantlab",
-    "group": "Data",
+    "domain": "Finance",
+    "field": "Machine learning",
     "subject": "Market forecasting",
     "images": {
       "Overview": "quantlab.jpg",
@@ -101,7 +110,8 @@ window.catalog = [
   {
     "name": "Mesh",
     "id": "mesh",
-    "group": "AI",
+    "domain": "AI infrastructure",
+    "field": "Distributed systems",
     "subject": "Distributed inference",
     "images": {
       "Overview": "mesh.jpg",
@@ -112,7 +122,8 @@ window.catalog = [
   {
     "name": "Strata",
     "id": "strata",
-    "group": "AI",
+    "domain": "Knowledge management",
+    "field": "Retrieval engineering",
     "subject": "Local document retrieval",
     "images": {
       "Overview": "strata.jpg",
@@ -123,7 +134,8 @@ window.catalog = [
   {
     "name": "Resonance",
     "id": "resonance",
-    "group": "Simulation",
+    "domain": "Physics",
+    "field": "Numerical simulation",
     "subject": "Wave equation",
     "images": {
       "Overview": "resonance.jpg",
@@ -134,7 +146,8 @@ window.catalog = [
   {
     "name": "AgentOps",
     "id": "agentops",
-    "group": "AI",
+    "domain": "Customer support",
+    "field": "AI agents",
     "subject": "Agent review",
     "images": {
       "Overview": "agentops.jpg",
@@ -145,7 +158,8 @@ window.catalog = [
   {
     "name": "Meridian",
     "id": "meridian",
-    "group": "Space",
+    "domain": "Earth science",
+    "field": "Geospatial analytics",
     "subject": "Air and ocean signals",
     "images": {
       "Overview": "meridian.jpg",
@@ -156,7 +170,8 @@ window.catalog = [
   {
     "name": "PitchVision",
     "id": "pitchvision",
-    "group": "Sport",
+    "domain": "Sports",
+    "field": "Computer vision",
     "subject": "Player tracking",
     "images": {
       "Overview": "pitchvision.jpg",
@@ -167,7 +182,8 @@ window.catalog = [
   {
     "name": "Fabric",
     "id": "fabric",
-    "group": "AI",
+    "domain": "AI infrastructure",
+    "field": "Performance modeling",
     "subject": "GPU simulation",
     "images": {
       "Overview": "fabric.jpg",
@@ -178,14 +194,16 @@ window.catalog = [
   {
     "name": "FlowCam",
     "id": "flowcam",
-    "group": "Sport",
+    "domain": "Transportation",
+    "field": "Computer vision",
     "subject": "Vehicle tracking",
     "images": {}
   },
   {
     "name": "EvalLab",
     "id": "evallab",
-    "group": "AI",
+    "domain": "AI infrastructure",
+    "field": "Model evaluation",
     "subject": "Retrieval evaluation",
     "images": {
       "Overview": "evallab.jpg",
@@ -196,7 +214,8 @@ window.catalog = [
   {
     "name": "Harbor",
     "id": "harbor",
-    "group": "Simulation",
+    "domain": "Cloud infrastructure",
+    "field": "Scheduling algorithms",
     "subject": "Workload placement",
     "images": {
       "Overview": "harbor.jpg",
@@ -207,7 +226,8 @@ window.catalog = [
   {
     "name": "Fireline",
     "id": "fireline",
-    "group": "Simulation",
+    "domain": "Earth science",
+    "field": "Geospatial analytics",
     "subject": "Satellite detections",
     "images": {
       "Overview": "fireline.jpg",
@@ -218,7 +238,8 @@ window.catalog = [
   {
     "name": "Transit",
     "id": "transit",
-    "group": "Space",
+    "domain": "Space",
+    "field": "Signal processing",
     "subject": "Exoplanet photometry",
     "images": {
       "Overview": "transit.jpg",
@@ -229,7 +250,8 @@ window.catalog = [
   {
     "name": "Dispatch",
     "id": "dispatch",
-    "group": "Data",
+    "domain": "Public services",
+    "field": "Machine learning",
     "subject": "Service request triage",
     "images": {
       "Overview": "dispatch.jpg",
@@ -240,7 +262,8 @@ window.catalog = [
   {
     "name": "Current",
     "id": "current",
-    "group": "Data",
+    "domain": "Research",
+    "field": "Natural language processing",
     "subject": "Topic discovery",
     "images": {
       "Overview": "current.jpg",
@@ -251,14 +274,16 @@ window.catalog = [
   {
     "name": "Incident Assistant",
     "id": "incident-assistant",
-    "group": "AI",
+    "domain": "IT operations",
+    "field": "AI agents",
     "subject": "Incident review",
     "images": {}
   },
   {
     "name": "Splitline",
     "id": "splitline",
-    "group": "Sport",
+    "domain": "Sports",
+    "field": "Data engineering",
     "subject": "Qualifying telemetry",
     "images": {
       "Overview": "splitline.jpg",
@@ -268,7 +293,8 @@ window.catalog = [
   {
     "name": "Descent",
     "id": "descent",
-    "group": "Data",
+    "domain": "Education",
+    "field": "Machine learning",
     "subject": "Neural optimization",
     "images": {
       "Overview": "descent.jpg",
@@ -279,21 +305,24 @@ window.catalog = [
   {
     "name": "Touchline",
     "id": "touchline",
-    "group": "Sport",
+    "domain": "Sports",
+    "field": "Data visualization",
     "subject": "Tactical replay",
     "images": {}
   },
   {
     "name": "Signal",
     "id": "signal",
-    "group": "Data",
+    "domain": "Finance",
+    "field": "Quantitative analysis",
     "subject": "FX backtesting",
     "images": {}
   },
   {
     "name": "ApexLab",
     "id": "apexlab",
-    "group": "Simulation",
+    "domain": "Sports",
+    "field": "Numerical simulation",
     "subject": "Race engineering",
     "images": {}
   }

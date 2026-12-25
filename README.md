@@ -19,7 +19,7 @@ Select **Browse projects** on the opening portrait to open any of the six featur
 
 Scroll from the portrait into **About me**. Drag the divider to develop the photograph or choose one of four frames. The next chapters cover my experience, engineering decisions, selected work, project archive and contact details. The chapter menu follows your position. Hover or focus it to reveal labels and profile links. On phones, tap the chapter number.
 
-Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Choose **Explore my work** to skip straight to projects. Press **/** to find a technology. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
+Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Choose **Explore my work** to skip straight to projects. Press **/** to find a technology. Each project pairs its domain with a technical field. Filter the archive by either or both, and select **On GitHub** for public repositories. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
 
 ## How the site works
 
