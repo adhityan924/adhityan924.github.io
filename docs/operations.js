@@ -1,7 +1,7 @@
 window.operationsCases = {
   "access": {
     "title": "Who can read a report?",
-    "intro": "I connected two local AI clients to one MCP server. Both could read their assigned data. Neither could read across accounts.",
+    "intro": "I connected two local AI clients to one MCP server. One read its own score. The other listed its assigned reports. Both were denied when the test asked for another account’s score.",
     "decision": "The client requests a scoped token after a user signs in. The server derives identity from the token and checks the requested report against the assignment. Each tool call writes a status and an argument digest.",
     "limit": "Two local users and public benchmark records exercise the boundary. This server only runs on loopback.",
     "inspect": "Compare the second request with the fifth. One fails ownership and one lacks a read scope.",
@@ -19,7 +19,7 @@ window.operationsCases = {
     "intro": "I interrupted the benchmark reader three times. It raised one local alert, recovered on operator retry and published one report.",
     "decision": "Each date has one locked journal. The worker saves its attempt before contacting a separate reader process. A completed run returns the existing report if another worker requests it.",
     "limit": "This tests a single host and an accelerated outage. The daily scheduler is opt-in. No long-running uptime is claimed.",
-    "inspect": "Open Attempt 3, then Operator retry and Run once more. The report count stays at one.",
+    "inspect": "In the recorded run, inspect Attempt 3, Operator retry and Run once more. The report count stays at one.",
     "stack": [
       "Python",
       "Scheduling",
@@ -30,9 +30,9 @@ window.operationsCases = {
   },
   "recall": {
     "title": "What does the next agent remember?",
-    "intro": "I gave two agents separate processes and one memory store. The second found the revised decision and cited its author, version and original evidence.",
+    "intro": "The same search found old advice first when every note competed. Tracking revisions brought the updated decision to the top without changing the model.",
     "decision": "The writer saves reviewed facts and decisions with a stable key. New revisions supersede old ones. Search ranks the active records using meaning, exact words and recency.",
-    "limit": "The next day uses an advanced test clock. The local host supplies the identity. A relevance score cannot certify truth.",
+    "limit": "A test clock advances by one day. The local host supplies the identity. A relevance score cannot certify truth.",
     "inspect": "Compare the first decision with the updated recommendation. Follow the next-day search to its citation.",
     "stack": [
       "MiniLM",
@@ -61,7 +61,7 @@ window.operationsCases = {
     "intro": "I built a controller that tests a candidate on recorded tool calls before changing the next run. The selected prompt got six of twelve reserved requests right, up from four.",
     "decision": "The controller checks trial gains across wording patterns and then checks validation. It feeds the accepted strategy into the next round. A separate panel stays hidden until selection ends.",
     "limit": "The two gains came from one question pattern. This is a small offline selection study using saved model replies.",
-    "inspect": "Compare the third trial with validation. LoRA won on the trial set and lost on validation.",
+    "inspect": "Open LoRA. It beat six examples on the trial, 19 to 16, but lost on validation, 6 to 7. Which result would you trust for new wording?",
     "stack": [
       "Python",
       "Model evaluation",

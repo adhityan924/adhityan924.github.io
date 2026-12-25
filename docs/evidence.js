@@ -192,19 +192,23 @@ function plot(id,i){
   lab.querySelector('.labBody').innerHTML=`<div class="readings">${rows}</div><div class="lesson"><b>How to read this</b><p>${lesson}</p></div>`
 }
 
-study('access','Which calls were denied?','Two local clients. Five tool calls on public benchmark reports. Replayed OAuth codes are checked separately.',[
+study('access','What can a signed-in user do?','The login-only rule is illustrated offline. All five recorded calls used the full policy.',[
+  metric('Permission checks','Accepted calls out of five',['Login alone','Checked access'],[5,2],'Login alone is a hypothetical rule. All five calls had valid logins. The real server also checked the requested action and report owner. It rejected three calls.',5),
   metric('Tool calls','Calls by outcome',['Assigned data','Other account','Missing scope'],[2,2,1],'The server allowed two requests. Knowing the report ID was insufficient for the two cross-account attempts. One additional read lacked permission.'),
   metric('Code reuse','Token grants from the first two sign-ins',['First exchange','Replayed code'],[2,0],'Each one-time code can be exchanged once. Retrying either used code failed, even with the correct verifier.')
-])
-study('daily','What happens when a reader dies?','One accelerated outage drill on one host. Only successful publication writes a report.',[
+],'Illustration and recorded results')
+study('daily','What happens when a reader dies?','A two-request test with a healthy reader, followed separately by an accelerated outage drill.',[
+  metric('Repeat requests','Reader launches for two requests on the same day',['Direct reads','Saved by date'],[2,1],'The second request reused the finished report. Both methods returned identical reports. This counts launches, not seconds saved.',2),
   metric('Recovery','Events by type',['Reader failures','Operator alert','Saved report'],[3,1,1],'Three interrupted reads exhausted the retry budget. A manual retry recovered the same job. Repeating that job returned the saved report.'),
   metric('Backoff','Delay before each automatic attempt in milliseconds',['Attempt 1','Attempt 2','Attempt 3'],[0,20,40],'The delay doubled before the final retry. The drill uses shorter delays than the regular scheduler so the failure can be reproduced quickly.')
 ])
-study('recall','Can one agent find another agent’s decision?','A report process queried a real MiniLM index using an advanced test clock. Ranking scores are specific to this query.',[
+study('recall','Can one agent find another agent’s decision?','One query, the same MiniLM model and a simulated next day. Ranking scores apply only to this search.',[
+  example('Top result','Old advice first','New advice first','Both runs searched the same four texts. Independent notes returned the earlier prompt first. Grouping revisions by topic removed it before ranking, leaving the updated LoRA decision first.'),
   metric('Versions','Records after updating the recommendation',['Written','Active','Superseded','Cross-user hits'],[4,3,1,0],'One new version replaced the old routing recommendation in search. The audit history still contains the old version.'),
   metric('Search','Combined rank score · higher appears first',['Current choice','Related risk'],[0.478,0.3511],'The routing choice ranked first. The risk note was also relevant. Rank combines semantic similarity, exact words and time. It is not a probability.')
 ])
 study('forge','Which changes reached the report?','Four local Git change requests. The builder and reviewer use deterministic rules. The HTTP checks use real recorded inputs.',[
+  example('Probe','Example tests passed','Real report failed','The examples used nonzero values. The HTTP check used a recorded baseline of zero. The service could not divide by zero. Select Rollback to see how it recovered.'),
   metric('Outcomes','Changes by final outcome',['Kept','Blocked','Rolled back','Held'],[1,1,1,1],'One change survived. The tests rejected a second. A third reached the server and failed its health check. A change to existing units required approval.'),
   example('Rollback','Candidate HTTP 500','Restored HTTP 200','A ratio divided by a zero baseline. The pipeline restored the previous revision and checked its output against the expected scorecard.')
 ])
