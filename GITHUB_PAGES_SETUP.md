@@ -1,26 +1,7 @@
-# GitHub Pages Setup Instructions
+# GitHub Pages
 
-Follow these steps to set up GitHub Pages for your repository:
+The [live portfolio](https://adhityan924.github.io/) uses the main branch and the /docs directory. Keep docs/.nojekyll and the public résumé path.
 
-1. Go to your repository on GitHub (https://github.com/adhityan924/adhityan924.github.io)
-2. Click on "Settings"
-3. Click on "Pages" in the left sidebar
-4. Under "Source", select "Deploy from a branch"
-5. Under "Branch", select "main" and "/docs" folder
-6. Click "Save"
+Edit the static files under docs and use the [local preview instructions](README.md#how-the-site-works). Check the story, project links, search, contact links and mobile layout. Publish the reviewed files to main. Confirm the Pages build reports the new commit, then open the site and a direct case link.
 
-## Workflow
-
-Every time you want to update your site:
-
-1. Make your changes to the source code
-2. Run `npm run deploy` to build the site and copy files to the docs folder
-3. Commit and push your changes:
-   ```
-   git add .
-   git commit -m "Update site"
-   git push
-   ```
-4. Wait a few minutes for GitHub Pages to update
-
-Your site will be available at: https://adhityan924.github.io 
+The old npm deployment script copies a previous design over docs. Keep it out of the publishing process.

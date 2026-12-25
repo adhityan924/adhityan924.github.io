@@ -1,0 +1,130 @@
+.brand .avatar{display:inline-block;position:relative;width:2.35em;aspect-ratio:1;background:var(--accent);overflow:hidden;border-radius:50%;box-shadow:0 0 0 1px var(--edge)}
+.avatar img{height:132%;width:auto;position:absolute;top:5%;left:49%;translate:-50%}
+.v2 .avatar{background:#ffb574;width:2em}
+.v6 .avatar{width:1.8em;border:2px solid;border-radius:10px;background:#ffc973}
+.v5 .avatar img,.v7 .avatar img{filter:grayscale(1)}
+.v7 .avatar{background:#ceff41}
+.v3 h1{margin-bottom:1.8vw;font-size:7.65vw}
+.v3 .value{margin-bottom:2.4vw;color:#d0d4cf;max-width:31vw}
+.v6 .hero h1 em{word-spacing:.16em;display:block;font-size:.76em;line-height:.98;max-width:38vw}
+.v6 .hero h1{max-width:40vw}
+.v6 .hero p{max-width:32vw}
+.professional #Explore{padding:0 6vw 4vw}
+#Experience,#Expertise{padding-block:6vw}
+#Experience{background:linear-gradient(120deg,var(--paper) 38%,color-mix(in srgb,var(--accent) 6%,var(--paper)))}
+.careerGrid{display:grid;grid-template-columns:39% 53%;justify-content:space-between}
+.roleList{align-self:start}
+.roleList button{display:flex;justify-content:space-between;padding:1.5vw .1em;text-align:left;border-top:1px solid var(--edge);width:100%;font-size:clamp(22px,2.05vw,44px);letter-spacing:-.05em;font-weight:540;line-height:1.08}
+.roleList button:last-child{border-bottom:1px solid var(--edge)}
+.roleList small{display:block;margin-top:.75em;font-size:clamp(10px,.8vw,16px);letter-spacing:.035em;color:var(--faint)}
+.roleList svg{height:1.15em;flex-shrink:0;opacity:0}
+.roleList button[aria-pressed=true] svg{opacity:1}
+.roleList button[aria-pressed=true],.roleList button:hover,.bigMetric strong,.engineering small,.offTrack{color:var(--accent)}
+.bigMetric{display:flex;align-items:center;gap:1.8vw;border-bottom:1px solid var(--edge);padding-bottom:1.6vw}
+.bigMetric strong{font:500 clamp(60px,7.5vw,150px)/1 var(--display);letter-spacing:-.075em;white-space:nowrap}
+.bigMetric span{font-size:1.15em;line-height:1.24;max-width:14ch;text-wrap:balance}
+#roleDetail h3,.engineering h3{font-size:clamp(26px,2.5vw,62px);letter-spacing:-.048em;line-height:1.1;margin:.85em 0 .5em;font-weight:540}
+#roleDetail p,.engineering p,.hello{color:var(--faint);line-height:1.61;margin:.7em 0;max-width:54ch;text-wrap:pretty}
+#Expertise .heading>a,.offTrack{font-weight:560;text-decoration:underline;text-underline-offset:.33em}
+.domainTabs{display:flex;flex-wrap:wrap;gap:8px}
+.domainTabs button{padding:.7em 1.15em;font-size:.91em;border:1px solid var(--edge);border-radius:48px}
+.domainTabs button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:4.4vw;position:relative;margin:3vw 0}
+.pipeline div{display:flex;align-items:center;justify-content:center;gap:.8em;position:relative;font-size:1.06em;padding:0;letter-spacing:-.035em;border-radius:var(--r);border:1px solid var(--edge);background:color-mix(in srgb,var(--accent) 5%,var(--paper))}
+.pipeline div:not(:last-child):after,.pipeline div:not(:last-child):before{content:"";position:absolute;width:4.4vw;height:1px;background:var(--edge);left:100%;top:50%}
+.pipeline div:not(:last-child):after{background:var(--accent);width:.43em;height:.43em;border-radius:50%;translate:0 -50%;animation:packet 2.25s linear infinite}
+.pipeline div:nth-child(2):after{animation-delay:.75s}
+.pipeline div:nth-child(3):after{animation-delay:1.5s}
+@keyframes packet{0%,34%,100%{opacity:0}4%,29%{opacity:1}33%,100%{transform:translateX(calc(4.4vw - .42em))}}
+.paused+article .pipeline div:after{animation:none}
+.pipeline small{color:var(--accent)}
+.engineering{display:grid;grid-template-columns:40% 53%;justify-content:space-between;align-items:center}
+.engineering h3{font-size:clamp(30px,3.12vw,60px);margin-top:.38em}
+.engineering .tags{margin:1.2em 0 1.5em}
+.evidenceShot{border:1px solid var(--edge);overflow:hidden;border-radius:var(--r);background:var(--paper);box-shadow:0 1vw 3vw #0002}
+.evidenceShot img{width:100%;max-height:32vw;object-fit:cover;object-position:top;transition:scale .5s}
+.evidenceShot:hover img{scale:1.03}
+.theme1 #Experience{background:linear-gradient(110deg,#070e1d 25%,#070e1ddd),url(media/horizon.png) right center/cover}
+.theme1 .bigMetric strong{font-family:F;font-style:italic}
+.theme2 .roleList button,.theme2 .engineering h3{font-family:F;font-weight:420}
+.theme2 .bigMetric strong{font-style:italic}
+.theme3 .pipeline div{border-radius:6px;font-family:monospace}
+.theme5 .bigMetric strong,.theme7 .bigMetric strong{letter-spacing:0}
+.theme5 .bigMetric strong{transform:skew(-9deg)}
+.theme5 .domainTabs button{border-radius:3px;font-weight:600}
+.theme5 .domainTabs button[aria-pressed=true]{color:#131010}
+.theme5 .roleList button{font-style:italic;font-weight:720}
+.theme6 .roleList button,.theme6 .engineering h3{font-family:P}
+.theme6 .pipeline div,.theme6 .domainTabs button,.theme6 .evidenceShot{border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:9px}
+.theme6 .domainTabs button[aria-pressed=true]{background:#ffc068;color:var(--ink)}
+.theme7 .roleList button[aria-pressed=true]{background:#cdff39;padding-inline:.6em}
+.theme7 .pipeline div{background:#181817;color:var(--paper)}
+.theme7 .pipeline small{color:#cdff39}
+.theme7 .hello{color:#e2e1d9}
+@media(max-width:1000px){
+ .v6 .brand{font-size:20px}
+ header nav{gap:1.65vw}
+ .pipeline{gap:3vw}
+ .pipeline div{font-size:.94em;gap:.45em}
+ .bigMetric{flex-wrap:wrap}
+ .bigMetric span{max-width:24ch}
+}
+@media(max-width:850px){
+ .v3 .value{max-width:38vw}
+ .v6 .hero p{max-width:40vw}
+ .careerGrid,.engineering{grid-template-columns:1fr;gap:28px}
+ .roleList{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}
+ .roleList button{padding:16px 0;font-size:20px}
+ .roleList button:nth-child(3){border-bottom:1px solid var(--edge)}
+ .bigMetric{gap:18px}
+ .bigMetric span{font-size:1em;max-width:19ch}
+ .pipeline{margin:22px 0}
+ .pipeline div{flex-direction:column;font-size:14px}
+ .pipeline div:not(:last-child):before{width:3vw}
+ .pipeline div:not(:last-child):after{animation:none;left:calc(100% + 1.5vw);translate:-50% -50%}
+}
+@media(max-width:670px){
+ .v3 h1{font-size:13.6vw;margin-bottom:14px}
+ .v3 .value{max-width:100%;margin-bottom:16px;font-size:14px;line-height:1.35}
+ .v3[class]{min-height:max(100svh,calc(508px + 87vw))}
+ .v3 .helix{top:70%}
+ .v3 .helix button[data-pos="-1"]{opacity:.28;transform:translate3d(48%,-40%,-35vw) rotateY(-24deg) rotate(15deg)}
+ .v6 .hero h1,.v6 .hero h1 em,.v6 .hero p{max-width:100%}
+ .v6 .hero h1 em{font-size:.66em}
+ .v6 .hero p,.v2 .hero p,.v1 .hero p,.v5 .hero p{font-size:14px;line-height:1.4}
+ .professional #Explore{padding:0 5vw 36px}
+ #Experience,#Expertise{padding:42px 6vw}
+ #Experience .heading,#Expertise .heading{align-items:start;flex-direction:column;margin-bottom:24px}
+ .roleList button{font-size:17px;gap:2px;padding:14px 0}
+ .roleList small{font:400 12px/1.4 G;letter-spacing:0;text-transform:none}
+ .roleList svg{display:none}
+ .roleList button[aria-pressed=true]{border-top:2px solid}
+ .domainTabs button{font-size:13px;padding:.65em .85em}
+ .pipeline div{font-size:12px;text-align:center;overflow-wrap:anywhere}
+ .evidenceShot img{max-height:60vw}
+ .engineering small{letter-spacing:.055em}
+ .engineering h3{font-size:30px}
+ .bigMetric{padding-bottom:20px}
+ .bigMetric strong{font-size:48px}
+ .bigMetric span{max-width:14ch;font-size:14px}
+ .theme6 .pipeline div{border-width:1px;box-shadow:1px 2px}
+}
+@media(prefers-reduced-motion:reduce){.pipeline div:after{animation:none!important}}
+.domainTabs{position:relative;gap:.55em 1.9em}
+#Expertise .domainTabs button{border:none;background:none;color:var(--faint);border-radius:0;box-shadow:none;padding:.55em .1em;transform:none}
+#Expertise .domainTabs button[aria-pressed=true]{color:var(--accent);font-weight:620}
+.domainTabs i{position:absolute;left:0;top:0;pointer-events:none;background:var(--accent);height:2px;transition:transform .36s cubic-bezier(.2,.85,.23,1),width .36s}
+.pipeline{margin-bottom:1.25em}
+.pipeline button{width:100%;height:100%;padding:.8em .3em;transform:none;flex-direction:column;gap:.4em}
+.pipeline div:has([aria-pressed=true]){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper));color:var(--ink)}
+.pipeline .diagram{width:clamp(42px,4.2vw,100px);height:auto;fill:var(--paper);stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.diagram g{transition:translate .4s cubic-bezier(.15,.9,.2,1)}
+.pipeline button:is(:hover,:focus-visible,[aria-pressed=true]) g{translate:0 -6px;stroke:var(--accent)}
+.theme7 .pipeline div:not(:has([aria-pressed=true])) .diagram{fill:var(--ink)}
+.theme7 .pipeline div:not(:has([aria-pressed=true])) button:hover g{stroke:#cdff39}
+#question{text-align:center;margin:0 0 2.5em;min-height:1.6em;text-wrap:balance;color:var(--faint)}
+@media(max-width:720px){
+  .domainTabs{gap:6px 18px}
+  .pipeline button{font-size:12px;text-wrap:balance}
+  #question{min-height:3em;font-size:14px}
+}

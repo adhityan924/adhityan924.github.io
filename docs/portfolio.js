@@ -1,0 +1,200 @@
+const $ = q=>document.querySelector(q)
+const $$ = q=>[...document.querySelectorAll(q)]
+const data={...window.analyticsCases,...window.scienceCases,...window.operationsCases}
+const labs=window.catalog.map(p=>({...p,...data[p.id]}))
+const find=id=>labs.find(p=>p.id===id)
+const num=i=>String(i+1).padStart(2,'0')
+const root=$('#content')
+const primaryIds={
+  1:['orbitwatch','downrange','relay','pitchvision'],
+  2:['downrange','resonance','orbitwatch','fieldwork'],
+  3:['tracegraph','relay','day-planner','fieldwork','strata','money-planner'],
+  4:['agentops','strata','relay','mesh','tracegraph','fieldwork'],
+  5:['splitline','apexlab','pitchvision','flowcam'],
+  6:['day-planner','money-planner','agentops','relay','meridian','querydesk'],
+  7:['relay','orbitwatch','downrange','pitchvision']
+}[v]
+const published=['agentops','strata','relay','downrange','orbitwatch','pitchvision']
+const demos={downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
+const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
+function projectLinks(p){
+  if(!published.includes(p.id))return ''
+  const demo=demos[p.id]?external('Open live demo','https://adhityan924.github.io/'+demos[p.id]):''
+  return `<div class="studyLinks">${demo}${external('View source on GitHub',github+'/'+p.id)}</div>`
+}
+const groups=['All',...new Set(labs.map(p=>p.group)),'GitHub']
+const art=(i,kind='film')=>`<span aria-hidden="true" class="artwork ${kind} pos${i}"></span>`
+const photo=p=>`<img src="media/${p.images.Overview}" alt="${p.name} interface" loading="lazy">`
+const goCase=(p,txt='Read case study')=>`<a class="go" href="#case/${p.id}">${txt} ${ne}</a>`
+const tabStrip=()=>primaryIds.map((id,i)=>`<button data-choose="${i}" aria-pressed="${i===0}"><small>${num(i)}</small> ${find(id).name}</button>`).join('')
+const more=`<a class="more" href="#Archive">All projects ${arrow}</a>`
+const head=(label,title,tail=more)=>`<div class="heading"><div><small>${label}</small><h2>${title}</h2></div>${tail}</div>`
+const intro=p=>`<small>${p.subject}</small><h3>${p.name}</h3><p>${p.intro}</p>${goCase(p)}`
+const skills=p=>`<div class="tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>`
+const folder=`<svg viewBox="0 0 100 76" aria-hidden="true"><path d="M3 66V11Q3 4 10 4H36L46 14H84Q91 14 91 21V66Z" fill="var(--folder)"/><path d="M10 60V20H83V60Z" fill="#fffaf0"/><path d="M3 65 8 31Q9 25 15 25H90Q98 25 97 32L91 67Q90 72 83 72H10Q2 72 3 65Z" fill="var(--folder)"/></svg>`
+const sectionNames={1:['Selected missions','Flight log','Off the clock','Open a channel'],2:['Field notes','Working history','About the author','Write to me'],3:['Project wall','In production','Behind the work','Get in touch'],4:['Selected work','Experience','About me','Get in touch'],5:['Pit wall','Career stats','Off track','Get in touch'],6:['Project files','Work history','About me','Say hello'],7:['Selected work','Experience','About me','Let’s talk']}[v]
+function feature(){
+  const items=primaryIds.map(find)
+  const heading=head(v===5?'01 / Splitline · Monza, 2024':'01 / Projects',sectionNames[0])
+  if(v===1)return heading+`<div class="mission"><div class="projectInfo" aria-live="polite"></div><div class="system"><div class="rings"><b></b><b></b><b></b></div><a class="planet"></a></div></div><div class="selector">${tabStrip()}</div>`
+  if(v===2)return heading+`<div class="editions">${items.map((p,i)=>`<a class="print" href="#case/${p.id}"><div>${art(i,'ink')}<span class="editionNo">Vol. ${num(i)}</span></div><small>${p.subject}</small><h3>${p.name} ${ne}</h3><p>${p.title}</p></a>`).join('')}</div>`
+  if(v===3||v===4)return heading+`<div class="wall">${items.map((p,i)=>`<a href="#case/${p.id}"><div>${photo(p)}</div><span><small>${num(i)}</small>${p.name} ${ne}</span></a>`).join('')}</div>`
+  if(v===5)return heading+`<div class="garage"><div class="track"><div class="trackTop"><small>Italian GP / Qualifying</small><div>${window.lap.drivers.map((d,i)=>`<button title="${d.name}" data-driver="${i}" aria-pressed="${!i}">${d.code}</button>`).join('')}</div></div><svg viewBox="0 0 640 355" aria-label="Monza circuit with current sample position" role="img" class="circuit"></svg><div class="instruments"></div><input type="range" id="lap" min="0" aria-label="Lap sample"><div class="fine"><span>Drag to scrub the lap</span><a href="https://openf1.org/" target="_blank" rel="noopener">OpenF1 · Recorded data ${ne}</a></div></div>
+  <div class="pit"><div class="projectInfo" aria-live="polite"></div><div class="selector">${tabStrip()}</div></div></div>`
+  if(v===6)return heading+`<div class="os"><div class="bar"><i></i><i></i><i></i><strong>My projects</strong><span>6 folders</span></div><div class="files"><div class="folders">${items.map((p,i)=>`<button data-choose="${i}" aria-pressed="${!i}" style="--folder:${['#ffaa42','#86caae','#90bafd','#ff916c','#d4adff','#fee065'][i]}">${folder}<span>${p.name}</span></button>`).join('')}${githubMore}</div><div class="projectInfo" aria-live="polite"></div></div></div>`
+  return heading+`<div class="folio"><div class="selector">${items.map((p,i)=>`<button data-choose="${i}" aria-pressed="${!i}"><small>${num(i)}</small><span>${p.name}</span>${arrow}</button>`).join('')}${githubMore}</div><div class="projectInfo" aria-live="polite"></div></div>`
+}
+function choose(i){
+  const p=find(primaryIds[i])
+  $$('[data-choose]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.choose===i))
+  const info=$('.projectInfo')
+  if(v===1){
+    $('.planet').innerHTML=art(i)
+    $('.planet').href='#case/'+p.id
+    $('.planet').setAttribute('aria-label','Open '+p.name)
+    $('.rings').style.rotate=i*65+'deg'
+  }
+  if(v===7){
+    info.setAttribute('aria-live','polite')
+    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${p.subject} ${ne}</span></a><p>${p.intro}</p>${skills(p)}`
+  }
+  else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p)}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
+  else info.innerHTML=intro(p)
+  if(!reduced.matches)info.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280})
+}
+const identity=`<div class="ident"><img loading="lazy" src="media/portrait.png" alt="Adhityan Arvind"></div>`
+const schools=[['Carnegie Mellon University','MS in Computer Software Engineering','2024 to 2025'],['PSG College of Technology','BTech in Information Technology','2017 to 2021'],['Sarala Birla Academy','Indian School Certificate','2017']]
+const mail='adhityan.arvind@gmail.com'
+const socials=[['LinkedIn','https://www.linkedin.com/in/adhityan-arvind/'],['GitHub',github],['LeetCode','https://leetcode.com/u/adhityanarvind/']]
+const external=(txt,url)=>`<a target="_blank" rel="noopener" href="${url}">${txt} ${ne}</a>`
+const timeline=stories.map(([date,title,where,body],i)=>`<details ${i===0?'open':''}><summary><time>${date}</time><div>${title}<span>${where}</span></div></summary><p>${body}</p></details>`).join('')
+root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
+<section id="Archive" tabindex="-1">${head('02 / Directory','Project index','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
+<div class="chips">${groups.map((g,i)=>`<button data-group="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
+<div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
+<section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
+<section id="About" tabindex="-1">${identity}<div>${head('04 / About',sectionNames[2],'')}<p>I’m Adhityan Arvind, a forward deployed engineer in San Francisco. I sit with customers to understand where work slows down, then build and run the software that changes it.</p><p>I spend my spare time following Formula 1 strategy, working on my tennis backhand and helping people get comfortable speaking in public.</p><h3>Education</h3>${schools.map(([name,study,when])=>`<div class="school"><div>${name}<span>${study}</span></div><time>${when}</time></div>`).join('')}</div></section>
+<section id="Contact" tabindex="-1">${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
+<div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}</div>
+<div class="byline"><span>Adhityan Arvind · San Francisco</span><a href="#top">Back to top ${arrow}</a></div></section>`
+if($('.projectInfo'))choose(0)
+const repositoryStacks={
+  CredAI:['React','TypeScript','SwiftUI'],
+  AcademicPaperAgent:['TypeScript','LangChain','Claude','pdf-parse'],
+  AudioProctorSystem:['Python','LangChain','OpenAI','FastAPI','Docker'],
+  DoorDashAgent:['Python','LangChain','Streamlit','LangFlow'],
+  leetcode:['Java','Data structures','Algorithms'],
+  MicrosoftCodeFundoProject:['Solidity','Ethereum','Azure','Raspberry Pi'],
+  OneHubSolutionForFarmers:['Java','Android','Room','MVVM'],
+  SEM:['Python','TensorFlow','scikit-learn','Pandas'],
+  huggingfacecode:['Python','Transformers','PyTorch','Jupyter'],
+  'Multivariate-time-series-auto-labeling-agent':['Python','LangChain','FastAPI','ChromaDB','NumPy']
+}
+const allRows=[...published.map(find),...labs.filter(p=>!published.includes(p.id)),...repositories.filter(([,,repo])=>v!==7||repo!=='resume-analyzer')
+  .map(([name,subject,repo])=>({name,subject,repo,group:'GitHub',stack:repositoryStacks[repo]||[]}))]
+let group='All',expanded=false
+function matchesStudy(p,term){
+  const text=[p.name,p.subject,p.group,p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
+  if(term.length<=3&&/^[a-z0-9]+$/.test(term))return text.split(/[^a-z0-9]+/).includes(term)
+  return text.includes(term)
+}
+function list(){
+  const q=$('input[type=search]').value.trim().toLowerCase()
+  const filtered=allRows.filter(p=>(group==='All'||group===p.group||(group==='GitHub'&&published.includes(p.id)))&&matchesStudy(p,q))
+  const visible=expanded?filtered:filtered.slice(0,6)
+  $('.count').textContent=`${visible.length} of ${filtered.length} results`
+  $('.results').innerHTML=visible.map(p=>`<a ${p.repo?'target="_blank" rel="noopener"':''} href="${p.repo?github+'/'+p.repo:'#case/'+p.id}"><strong>${p.name}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small>${p.group}</small>${ne}</a>`).join('')||`<p>No matching projects.</p><button class="go" data-reset>Clear filters</button>`
+  $('.expand').hidden=filtered.length<=6
+  $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
+  $$('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group))
+}
+$('.expand').onclick=()=>{expanded=!expanded;list();if(!expanded)$('#Archive').scrollIntoView()}
+$('input[type=search]').oninput=()=>{expanded=false;list()}
+list()
+
+
+let current=null
+const closeButton='<button class="close" aria-label="Close">×</button>'
+function paintDialog(html){
+  panel.innerHTML=closeButton+html
+  if(!panel.open)panel.showModal()
+  panel.scrollTop=0
+  panel.querySelector('.close').focus({preventScroll:true})
+}
+function readCase(id){
+  if(find(id))location.hash='case/'+id
+}
+function showCase(p){
+  current=p
+  const selection=Object.keys(p.images)
+  const next=labs[(labs.indexOf(p)+1)%labs.length]
+  const archive=['touchline','splitline','descent'].includes(p.id)
+  const shots=selection.length?`<div class="views"><div class="tabs">${selection.map((key,i)=>`<button aria-pressed="${!i}" data-view="${key}">${key}</button>`).join('')}</div><a class="full" target="_blank" rel="noopener">Full image ${ne}</a></div><a class="shot" target="_blank" rel="noopener"><img alt=""></a><small>${archive?'Earlier interface capture':'Browser capture'} · ${p.name}</small>`:''
+  paintDialog(`<section class="reader"><small>${p.name} / ${p.group}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${projectLinks(p)}${skills(p)}${comparison(p.id)}${shots}
+  <div class="notes"><div><h3>How it works</h3><p>${p.decision}</p></div><div><h3>Tradeoff</h3><p>${p.limit}</p></div></div>
+  <div class="inspect"><small>Try it yourself</small><p>${p.inspect}</p><p>Source · ${p.mode}</p></div>
+  <div class="readerend"><button data-close>Return to portfolio</button>${goCase(next,'Next · '+next.name)}</div></section>`)
+  if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.tags'))
+  plot(p.id,0)
+  if(selection.length)viewShot(selection[0])
+}
+function viewShot(key){
+  const url='media/'+current.images[key]
+  $('.shot').href=$('.full').href=url
+  $('.shot img').src=url
+  $('.shot img').alt=current.name+' · '+key
+  $$('.views .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===key))
+}
+function closeDialog(){
+  if(current){
+    history.replaceState(null,'',location.href.split('#')[0]+returnAnchor)
+    current=null
+  }
+  panel.close()
+}
+function mobileMenu(){
+  paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>${['Projects','Archive','Experience','About','Contact'].map(k=>btn((k==='Archive'?'Project index':k)+ne,k,'')).join('')}${cv}</section>`)
+}
+let returnAnchor=''
+function navigate(){
+  const hash=location.hash
+  const p=hash.startsWith('#case/')&&find(hash.slice(6))
+  if(p){showCase(p);return}
+  if(panel.open)panel.close()
+  current=null
+  const target=document.getElementById(hash.slice(1))
+  returnAnchor=target?hash:''
+  if(target)target.focus({preventScroll:true})
+}
+window.addEventListener('hashchange',navigate)
+panel.addEventListener('cancel',e=>{e.preventDefault();closeDialog()})
+document.addEventListener('click',e=>{
+  if(e.target===panel||e.target.closest('.close,[data-close]'))return closeDialog()
+  const next=e.target.closest('.readerend a')
+  if(next&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+    e.preventDefault()
+    history.replaceState(null,'',next.hash)
+    navigate()
+    return
+  }
+  const b=e.target.closest('button')
+  if(!b)return
+  const {choose:pos,open,group:g,view}=b.dataset
+  if(pos!==undefined)choose(+pos)
+  if(view)viewShot(view)
+  if(b.hasAttribute("data-chart"))plot(current.id,+b.dataset.chart)
+  if(g||b.hasAttribute('data-reset')){
+    if(!g)$('input[type=search]').value=''
+    expanded=false;group=g||'All';list()
+    if(!g)$('input[type=search]').focus()
+  }
+  if(open){
+    if(open==='Menu')return mobileMenu()
+    if(panel.open)closeDialog()
+    const id=open==='Work'?'Projects':open
+    if(location.hash==='#'+id)document.getElementById(id).scrollIntoView()
+    else location.hash=id
+  }
+})
+navigate()
+if(returnAnchor)document.getElementById(returnAnchor.slice(1)).scrollIntoView({behavior:'instant'})

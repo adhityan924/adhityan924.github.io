@@ -1,76 +1,32 @@
-# 🚀 Welcome to Adhityan Arvind's Portfolio
+# Adhityan Arvind
 
-## ✨ Overview
+[Open my portfolio](https://adhityan924.github.io/) · [Browse more projects on GitHub](https://github.com/adhityan924?tab=repositories)
 
-This is my personal portfolio website showcasing my professional journey, projects, and skills as a software developer. The site features a modern, responsive design with interactive elements and a clean, professional aesthetic.
+I’m a forward deployed engineer. I build systems with the people who rely on them. This portfolio shows the decisions I made, the evidence I used and where each approach falls short.
 
-> "A Software Developer By Day And A Code Wizard By Night!"
+## Six projects to start with
 
-## 🛠️ Tech Stack
+| Project | Try one experiment | What it teaches |
+| --- | --- | --- |
+| [AgentOps](https://github.com/adhityan924/agentops) | Ask a question the manuals cannot answer. Follow the escalation. | Tool routing, evidence checks and human approval |
+| [Strata](https://github.com/adhityan924/strata) | Revise a manual and check which citations change. | Retrieval, ranking and document lifecycle |
+| [Relay](https://github.com/adhityan924/relay) | Inject a long prompt during token streaming. | Scheduling, caching and latency tradeoffs |
+| [Downrange](https://github.com/adhityan924/downrange) | [Fly the same descent](https://adhityan924.github.io/downrange/web/) with a rule and a trained controller. | Policy search, neural control and held-out testing |
+| [OrbitWatch](https://github.com/adhityan924/orbitwatch) | [Replay Apophis](https://adhityan924.github.io/orbitwatch/) and check the timestamp of closest approach. | Interpolation, data validation and 3D rendering |
+| [PitchVision](https://github.com/adhityan924/pitchvision) | [Step through a pass](https://adhityan924.github.io/pitchvision/web/) and watch the nearest defender. | Tracking, perspective and spatial analysis |
 
-- **HTML5** - Semantic markup
-- **SASS/SCSS** - For advanced styling with variables, mixins, and nested rules
-- **JavaScript (ES6+)** - For interactive elements and animations
-- **Webpack** - Module bundling and build optimization
-- **Canvas API** - For the interactive particle background
-- **Responsive Design** - Mobile-first approach that works on all devices
+Scroll at your own pace or choose **Play my story**. Press **/** to find a technology. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
 
-## 🔧 Setup & Installation
+## How the site works
 
-1. **Clone the repository**
-   ```
-   git clone https://github.com/adhityan924/MyPortfolioWebsite.git
-   cd MyPortfolioWebsite
-   ```
+GitHub Pages serves [docs](docs/) directly from main. The site uses HTML, CSS, JavaScript, Canvas and browser animations. A fragment such as [#case/downrange](https://adhityan924.github.io/#case/downrange) opens a study directly. The regular page remains usable without starting the film. Reduced motion follows the visitor's system setting.
 
-2. **Install dependencies**
-   ```
-   npm install
-   ```
+```sh
+python3 -m http.server 3034 --bind 127.0.0.1 --directory docs
+```
 
-3. **Run the development server**
-   ```
-   npm start
-   ```
-   This will start the development server and open the website in your default browser.
+Open [the local preview](http://127.0.0.1:3034/). Edit [catalog.js](docs/catalog.js) for ordering and image references, [portfolio.js](docs/portfolio.js) for case navigation and repository links, and [story.js](docs/story.js) for the film. Study text lives in [operations](docs/operations.js), [science](docs/science.js) and [analytics](docs/analytics.js). The root webpack files belong to the previous site. Its deployment script would overwrite Portrait.
 
-4. **Build for production**
-   ```
-   npm run build
-   ```
-   This will create optimized files in the `dist` directory ready for deployment.
+## Credits
 
-## 🌟 Features
-
-- **Interactive Particle Background** - Dynamic canvas-based background with connecting dots that respond to user interaction
-- **Responsive Design** - Seamlessly adapts to various screen sizes from mobile to desktop
-- **Modern UI/UX** - Clean interface with subtle animations and transitions for an engaging user experience
-- **Optimized Performance** - Fast loading times with optimized assets and code splitting
-- **Academic Portfolio** - Showcasing educational background with detailed information
-- **Project Showcase** - Featuring various projects with descriptions and links to repositories
-- **Contact Information** - Multiple channels to get in touch
-
-## 📚 Website Sections
-
-- **Home** - Eye-catching introduction with animated background
-- **About** - Personal bio highlighting skills and interests
-- **Academic Portfolio** - Educational qualifications and achievements
-- **Projects** - Showcase of various software development projects
-- **Contact** - Multiple ways to get in touch
-
-## 📱 Contact
-
-- **Email**: adhityan.arvind@gmail.com
-- **US Number**: +1 650 8800447
-- **India Number**: +91 8825758411
-- **LinkedIn**: [Adhityan Arvind](https://www.linkedin.com/in/adhityan-arvind/)
-- **GitHub**: [adhityan924](https://github.com/adhityan924)
-- **LeetCode**: [adhityanarvind](https://leetcode.com/u/adhityanarvind/)
-
-## 📄 License
-
-This project is licensed under the ISC License.
-
----
-
-© 2025 Adhityan Arvind. All Rights Reserved.
+The Monza comparison uses OpenF1 session 9586 with estimated positions between timing lines. Relay uses local CPU measurements. Fieldwork uses H. Fanaee-T’s [UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset), 2013, CC BY 4.0. TraceGraph uses Elliptic and Weber et al., Anti-Money Laundering in Bitcoin, 2019. PitchVision displays a [reconstruction from SoccerTrack](https://github.com/adhityan924/pitchvision#study-credit). Font licenses accompany the [media](docs/media/). Organization marks identify my employment and education.
