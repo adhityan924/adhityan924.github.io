@@ -15,13 +15,17 @@ const primaryIds={
   6:['day-planner','money-planner','agentops','relay','meridian','querydesk'],
   7:['agentops','relay','downrange','orbitwatch','strata','pitchvision']
 }[v]
-const published=['callbench','fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
+const agentWorks=['access','daily','recall','forge','feedback']
+const published=[...agentWorks,'callbench','fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
 const demos={callbench:'callbench/',coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
 const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
 function projectLinks(p){
   if(!published.includes(p.id))return ''
-  const demo=demos[p.id]?external('Open live demo','https://adhityan924.github.io/'+demos[p.id]):''
-  return `<div class="studyLinks">${demo}${external('View source on GitHub',github+'/'+p.id)}</div>`
+  const suite=agentWorks.includes(p.id)
+  const path=suite?'agent-works/#'+p.id:demos[p.id]
+  const source=suite?'agent-works/tree/main/'+p.id:p.id
+  const demo=path?external(suite?'Inspect recorded run':'Open live demo','https://adhityan924.github.io/'+path):''
+  return `<div class="studyLinks">${demo}${external('View source on GitHub',github+'/'+source)}</div>`
 }
 const topic=p=>`${p.domain} / ${p.field}`
 const art=(i,kind='film')=>`<span aria-hidden="true" class="artwork ${kind} pos${i}"></span>`

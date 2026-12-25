@@ -1,4 +1,75 @@
 window.operationsCases = {
+  "access": {
+    "title": "Who can read a report?",
+    "intro": "I connected two local AI clients to one MCP server. Both could read their assigned data. Neither could read across accounts.",
+    "decision": "The client requests a scoped token after a user signs in. The server derives identity from the token and checks the requested report against the assignment. Each tool call writes a status and an argument digest.",
+    "limit": "Two local users and public benchmark records exercise the boundary. This server only runs on loopback.",
+    "inspect": "Compare the second request with the fifth. One fails ownership and one lacks a read scope.",
+    "stack": [
+      "OAuth",
+      "MCP",
+      "PKCE",
+      "Qwen",
+      "MiniLM"
+    ],
+    "mode": "Five recorded tool calls"
+  },
+  "daily": {
+    "title": "Can a failed job recover exactly once?",
+    "intro": "I interrupted the benchmark reader three times. It raised one local alert, recovered on operator retry and published one report.",
+    "decision": "Each date has one locked journal. The worker saves its attempt before contacting a separate reader process. A completed run returns the existing report if another worker requests it.",
+    "limit": "This tests a single host and an accelerated outage. The daily scheduler is opt-in. No long-running uptime is claimed.",
+    "inspect": "Open Attempt 3, then Operator retry and Run once more. The report count stays at one.",
+    "stack": [
+      "Python",
+      "Scheduling",
+      "Idempotency",
+      "Process recovery"
+    ],
+    "mode": "Local failure drill"
+  },
+  "recall": {
+    "title": "What does the next agent remember?",
+    "intro": "I gave two agents separate processes and one memory store. The second found the revised decision and cited its author, version and original evidence.",
+    "decision": "The writer saves reviewed facts and decisions with a stable key. New revisions supersede old ones. Search ranks the active records using meaning, exact words and recency.",
+    "limit": "The next day uses an advanced test clock. The local host supplies the identity. A relevance score cannot certify truth.",
+    "inspect": "Compare the first decision with the updated recommendation. Follow the next-day search to its citation.",
+    "stack": [
+      "MiniLM",
+      "PyTorch",
+      "Semantic search",
+      "Versioning"
+    ],
+    "mode": "Two processes and a simulated day boundary"
+  },
+  "forge": {
+    "title": "Can a release fail safely?",
+    "intro": "I ran four changes through a local Git delivery pipeline. One failed after deployment. The health check restored the last good revision.",
+    "decision": "A constrained builder changes one scorecard rule. A separate reviewer checks the diff. Tests catch reversed arithmetic. A real HTTP probe catches a zero denominator missed by the examples.",
+    "limit": "Deterministic agents work inside a disposable Git sandbox. There is no automatic merge into a hosted repository.",
+    "inspect": "Open Zero baseline. Compare the candidate and serving commit IDs, then inspect the rollback event.",
+    "stack": [
+      "Git",
+      "Python",
+      "HTTP",
+      "Rollback"
+    ],
+    "mode": "Local change requests and HTTP checks"
+  },
+  "feedback": {
+    "title": "When should an agent switch strategies?",
+    "intro": "I built a controller that tests a candidate on recorded tool calls before changing the next run. The selected prompt got six of twelve reserved requests right, up from four.",
+    "decision": "The controller checks trial gains across wording patterns and then checks validation. It feeds the accepted strategy into the next round. A separate panel stays hidden until selection ends.",
+    "limit": "The two gains came from one question pattern. This is a small offline selection study using saved model replies.",
+    "inspect": "Compare the third trial with validation. LoRA won on the trial set and lost on validation.",
+    "stack": [
+      "Python",
+      "Model evaluation",
+      "Holdout testing",
+      "Prompt selection"
+    ],
+    "mode": "Five recorded rounds"
+  },
   "callbench": {
     "title": "Can Qwen call the right tool?",
     "intro": "I trained a small language model to turn finance questions into precise API calls. It got 34 of 48 requests right, but never asked for missing details.",

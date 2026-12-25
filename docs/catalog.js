@@ -1,5 +1,55 @@
 window.catalog = [
   {
+    "name": "Access",
+    "id": "access",
+    "domain": "Agent security",
+    "field": "OAuth and MCP",
+    "subject": "OAuth and MCP",
+    "images": {
+      "Overview": "aw-access.jpg"
+    }
+  },
+  {
+    "name": "Daily",
+    "id": "daily",
+    "domain": "AI agents",
+    "field": "Reliable automation",
+    "subject": "Reliable automation",
+    "images": {
+      "Overview": "aw-daily.jpg"
+    }
+  },
+  {
+    "name": "Recall",
+    "id": "recall",
+    "domain": "AI agents",
+    "field": "Shared memory",
+    "subject": "Shared memory",
+    "images": {
+      "Overview": "aw-recall.jpg"
+    }
+  },
+  {
+    "name": "Forge",
+    "id": "forge",
+    "domain": "Developer tools",
+    "field": "Release engineering",
+    "subject": "Release engineering",
+    "images": {
+      "Overview": "aw-forge.jpg"
+    }
+  },
+  {
+    "name": "Feedback",
+    "id": "feedback",
+    "domain": "AI agents",
+    "field": "Evaluation and optimization",
+    "subject": "Evaluation and optimization",
+    "images": {
+      "Overview": "aw-feedback.jpg"
+    }
+  },
+  {
     "name": "Downrange",
     "id": "downrange",
     "domain": "Space",
