@@ -1,4 +1,13 @@
 window.operationsCases = {
+  "callbench": {
+    "title": "Can Qwen call the right tool?",
+    "intro": "I trained a small language model to turn finance questions into precise API calls. It got 34 of 48 requests right, but never asked for missing details.",
+    "decision": "I started with six tool names, added argument rules, then showed one example of each choice. I compared those prompts with two low-rank adapters trained on the same 260 requests. The grader checks the tool, argument names, types and values.",
+    "limit": "These are 48 authored cases in a fixed format. All eight incomplete requests fooled the tuned model. I kept the system disconnected from real accounts. No tools run in the demo.",
+    "inspect": "Open the live demo. Select Missing details in the request inspector. Look at the account the model invents when the customer only asks for a balance.",
+    "stack": ["Qwen2.5", "PyTorch", "LoRA", "INT8", "Transformers"],
+    "mode": "Recorded tool proposals on Apple silicon"
+  },
   "fraudlens": {
     "title": "What changed after fine-tuning?",
     "intro": "I trained a text classifier to flag suspicious messages for review. It cut false alarms in half, but missed two more phishing texts.",

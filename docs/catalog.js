@@ -327,6 +327,17 @@ window.catalog = [
     "images": {}
   },
   {
+    "name": "CallBench",
+    "id": "callbench",
+    "domain": "Financial services",
+    "field": "Model fine-tuning",
+    "subject": "Language models for tool calling",
+    "images": {
+      "Overview": "callbench.jpg",
+      "Phone": "callbench-phone.jpg"
+    }
+  },
+  {
     "name": "FraudLens",
     "id": "fraudlens",
     "domain": "AI safety",

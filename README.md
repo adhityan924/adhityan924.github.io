@@ -4,7 +4,7 @@
 
 I’m a forward deployed engineer. I build systems with the people who rely on them. This portfolio shows the decisions I made, the evidence I used and where each approach falls short.
 
-## Eight projects with public code
+## Nine projects with public code
 
 | Project | Try one experiment | What it teaches |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ I’m a forward deployed engineer. I build systems with the people who rely on t
 | [Downrange](https://github.com/adhityan924/downrange) | [Fly the same descent](https://adhityan924.github.io/downrange/web/) with a rule and a trained controller. | Policy search, neural control and held-out testing |
 | [OrbitWatch](https://github.com/adhityan924/orbitwatch) | [Replay Apophis](https://adhityan924.github.io/orbitwatch/) and check the timestamp of closest approach. | Interpolation, data validation and 3D rendering |
 | [PitchVision](https://github.com/adhityan924/pitchvision) | [Step through a pass](https://adhityan924.github.io/pitchvision/web/) and watch the nearest defender. | Tracking, perspective and spatial analysis |
+| [CallBench](https://github.com/adhityan924/callbench) | [Inspect all 240 outputs](https://adhityan924.github.io/callbench/) and find when Qwen guessed a missing field. | Tool calling, low-rank adaptation and quantization |
 | [FraudLens](https://github.com/adhityan924/fraudlens) | [Compare precision and recall](https://adhityan924.github.io/#case/fraudlens) for two SMS classifiers. | Fine-tuning, false alarms and validation |
 | [Coil](https://github.com/adhityan924/coil) | [Rewind a Snake policy](https://adhityan924.github.io/coil/web/#training) to game zero. | Q-learning and paired evaluation |
 

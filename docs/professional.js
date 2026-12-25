@@ -52,7 +52,7 @@ const domains=[
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
   ['Retrieval','strata',['Manuals','Chunking','Retrieval','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. Keeping sections together found every expected passage after reranking.'],
-  ['Fine-tuning','fraudlens',['SMS labels','Tokenize','Train','Evaluate'],'I compared a word model with a partially tuned transformer. The cost of a false alarm changes which model I would choose.'],
+  ['Fine-tuning','callbench',['Define tools','Write examples','Tune Qwen','Grade calls'],'I compared prompting with fine-tuning on 48 finance requests. Small adapters got five more calls exactly right than six worked examples. The biggest failure was guessing missing details.'],
   ['Reinforcement learning','downrange',['Flight state','Decision','Reward','Stress test'],'I compared how different controllers brake on the same simulated descents. Harder conditions erased most of the advantage over a simple fixed choice.'],
   ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
 ]
@@ -62,7 +62,7 @@ const decisions=[
   ['Which tokens must both versions process?', 'Where do the decoder layers split?', 'What happens when a worker stops mid-request?', 'Does the recovered output match the unsplit decoder?'],
   ['How many rentals should we expect tomorrow?', 'Which observations were available at prediction time?', 'Which method wins at each forecast horizon?', 'Does it beat last week’s count on unseen days?'],
   ['Which manuals can this reader see?', 'Should a passage stop at a word limit or a section boundary?', 'Do keywords or meaning find the right text?', 'Does reading the question and passage together improve the first result?'],
-  ['Which examples count as phishing?', 'Can different texts become identical tokens?', 'Which parameters should change?', 'How many warnings were false alarms?'],
+  ['What information does each tool need?', 'When should the model ask for more details?', 'Which weights should learn the output format?', 'Did it get the tool and every value right?'],
   ['How fast is the booster falling?', 'How much braking should the controller apply?', 'What happens when fuel costs more?', 'Does the policy hold up in gusts?'],
   ['How are the layers divided across eight devices?', 'Which device holds the most state?', 'Does each stage fit within its memory budget?', 'How long could a user wait for the first token?']
 ]

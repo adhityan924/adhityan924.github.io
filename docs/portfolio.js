@@ -15,8 +15,8 @@ const primaryIds={
   6:['day-planner','money-planner','agentops','relay','meridian','querydesk'],
   7:['agentops','relay','downrange','orbitwatch','strata','pitchvision']
 }[v]
-const published=['fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
-const demos={coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
+const published=['callbench','fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
+const demos={callbench:'callbench/',coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
 const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
 function projectLinks(p){
   if(!published.includes(p.id))return ''
