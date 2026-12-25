@@ -325,5 +325,25 @@ window.catalog = [
     "field": "Numerical simulation",
     "subject": "Race engineering",
     "images": {}
+  },
+  {
+    "name": "FraudLens",
+    "id": "fraudlens",
+    "domain": "AI safety",
+    "field": "Model fine-tuning",
+    "subject": "SMS phishing detection",
+    "images": {
+      "Overview": "fraudlens.svg"
+    }
+  },
+  {
+    "name": "Coil",
+    "id": "coil",
+    "domain": "Games",
+    "field": "Reinforcement learning",
+    "subject": "Table-based Q-learning",
+    "images": {
+      "Overview": "coil.jpg"
+    }
   }
 ]

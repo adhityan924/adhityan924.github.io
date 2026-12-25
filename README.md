@@ -4,7 +4,7 @@
 
 I’m a forward deployed engineer. I build systems with the people who rely on them. This portfolio shows the decisions I made, the evidence I used and where each approach falls short.
 
-## Six projects to start with
+## Eight projects with public code
 
 | Project | Try one experiment | What it teaches |
 | --- | --- | --- |
@@ -14,12 +14,16 @@ I’m a forward deployed engineer. I build systems with the people who rely on t
 | [Downrange](https://github.com/adhityan924/downrange) | [Fly the same descent](https://adhityan924.github.io/downrange/web/) with a rule and a trained controller. | Policy search, neural control and held-out testing |
 | [OrbitWatch](https://github.com/adhityan924/orbitwatch) | [Replay Apophis](https://adhityan924.github.io/orbitwatch/) and check the timestamp of closest approach. | Interpolation, data validation and 3D rendering |
 | [PitchVision](https://github.com/adhityan924/pitchvision) | [Step through a pass](https://adhityan924.github.io/pitchvision/web/) and watch the nearest defender. | Tracking, perspective and spatial analysis |
+| [FraudLens](https://github.com/adhityan924/fraudlens) | [Compare precision and recall](https://adhityan924.github.io/#case/fraudlens) for two SMS classifiers. | Fine-tuning, false alarms and validation |
+| [Coil](https://github.com/adhityan924/coil) | [Rewind a Snake policy](https://adhityan924.github.io/coil/web/#training) to game zero. | Q-learning and paired evaluation |
 
 Select **Browse projects** on the opening portrait to open any of the six featured studies. The résumé PDF includes my current role. Contact also links to my previous résumé on Google Drive.
 
 Scroll from the portrait into **About me**. Drag the divider to develop the photograph or choose one of four frames. The next chapters cover my experience, engineering decisions, selected work, project archive and contact details. The chapter menu follows your position. Hover or focus it to reveal labels and profile links. On phones, tap the chapter number.
 
 Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Choose **Explore my work** to skip straight to projects. Press **/** to find a technology. Each project pairs its domain with a technical field. Filter the archive by either or both, and select **On GitHub** for public repositories. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
+
+Every portfolio case study has a comparison. Choose **Compare results** under a technical field or open an archive study. Each view identifies the data or scenario and explains the tradeoff. External links to older repositories lead straight to GitHub.
 
 ## How the site works
 
@@ -29,7 +33,7 @@ GitHub Pages serves [docs](docs/) directly from main. The site uses HTML, CSS, J
 python3 -m http.server 3034 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local preview](http://127.0.0.1:3034/). Edit [flow.js](docs/flow.js) for chapter navigation and the reversible cover transition. Edit [catalog.js](docs/catalog.js) for ordering and image references, [portfolio.js](docs/portfolio.js) for case navigation and repository links, and [story.js](docs/story.js) for the film. Study text lives in [operations](docs/operations.js), [science](docs/science.js) and [analytics](docs/analytics.js). The root webpack files belong to the previous site. Its deployment script would overwrite Portrait.
+Open [the local preview](http://127.0.0.1:3034/). Edit [flow.js](docs/flow.js) for chapter navigation and the reversible cover transition. Edit [catalog.js](docs/catalog.js) for ordering and image references, [portfolio.js](docs/portfolio.js) for case navigation and repository links, and [story.js](docs/story.js) for the film. The interactive comparisons use [evidence.js](docs/evidence.js) and [evidence.css](docs/evidence.css). Study text lives in [operations](docs/operations.js), [science](docs/science.js) and [analytics](docs/analytics.js). The root webpack files belong to the previous site. Its deployment script would overwrite Portrait.
 
 ## Credits
 

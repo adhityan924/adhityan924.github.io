@@ -1,0 +1,64 @@
+dialog:has(.reader) .close{margin-left:-62px;z-index:3}
+.theme7 .reader{width:100%;padding:clamp(16px,2.6vw,40px);container-type:inline-size}
+.reader #dialogTitle{font-size:clamp(30px,3.4vw,54px);max-width:30ch;line-height:1.04;letter-spacing:.002em;padding-right:46px}
+.reader .tags{margin:.85em 0 1.25em}
+.reader>.studyLinks{margin:1em 0}
+.reader .lab{--lime:#ceff49;position:relative;isolation:isolate;background:#171918;color:#fafbf5;overflow:hidden;border-radius:20px;padding:clamp(18px,3.2cqw,36px);text-align:left;margin:16px 0 28px}
+.lab:before{content:"";position:absolute;z-index:-1;top:-75px;right:0;height:230px;width:44%;background:repeating-radial-gradient(ellipse at center,#d4ff762e 0 1px,transparent 1.4px 6px);mask-image:radial-gradient(ellipse,black,transparent 72%);pointer-events:none}
+.labTitle,.lesson b,.labLink{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}
+.labTitle{display:flex;align-items:center;color:var(--lime);gap:10px}
+.labTitle:before{content:"";width:19px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);transform:skewX(-20deg)}
+.labTitle b{color:#c0c4bf;margin-left:auto;font-weight:400;white-space:nowrap}
+.reader .lab h3{color:inherit;margin:12px 0 18px;font:560 clamp(23px,3.3cqw,36px)/1.1 G,Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.labMenu{display:flex;gap:6px;flex-wrap:wrap}
+.labMenu button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;background:#303330;border:1px solid #434842;border-radius:32px;color:#e1e4dc;font:550 14px/1.2 G,Arial,sans-serif;letter-spacing:-.012em;transition:background .22s,color .22s,transform .22s}
+.labMenu button:hover{background:#40473d;transform:translateY(-2px)}
+.labMenu button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#101410}
+.labMenu button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.labBody{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,3cqw,34px);align-items:center;margin:24px 0}
+.labUnit{color:#cbd1c8;font-size:14px;line-height:1.4;margin-bottom:15px}
+.reading{display:grid;grid-template-columns:minmax(100px,26%) 1fr minmax(70px,auto);align-items:center;gap:12px;min-height:36px;font-size:14px}
+.reading i{display:block;height:15px;position:relative;background:#373d37;overflow:hidden;border-radius:3px}
+.reading i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1.5px),#171918 calc(5% - 1.5px) 5%)}
+.reading em{display:block;width:var(--score);height:100%;background:var(--lime);transform-origin:left;animation:measureIn .52s calc(var(--row)*40ms) cubic-bezier(.2,.8,.3,1) both}
+.reading:nth-child(2) em{background:#b5a5fc}
+.reading:nth-child(4) em{background:#92e4ef}
+.reading strong{font:550 17px/1.35 ui-monospace,monospace;text-align:right;letter-spacing:-.045em}
+.steps{display:grid;gap:14px;align-items:start;justify-items:start}
+.steps strong{font:550 clamp(22px,3.2cqw,36px)/1.1 G,sans-serif;letter-spacing:-.045em}
+.steps strong:last-child{color:var(--lime)}
+.steps svg{width:72px;fill:none;stroke:#b5a5fc;stroke-width:2;animation:measureIn .4s;transform-origin:left}
+.lesson{border-left:1px solid #464c46;padding:6px 0 6px clamp(18px,3cqw,34px);animation:learnIn .32s ease-out}
+.lesson b{color:var(--lime)}
+.reader .lesson p{margin:9px 0 0;color:#f1f3ed;font-size:clamp(15px,1.8cqw,18px);line-height:1.5;letter-spacing:-.012em}
+.labSource{border-top:1px solid #393d39;padding-top:14px;color:#b5bcb2;font-size:13px;line-height:1.5}
+.labLink{display:inline-block;color:inherit;padding:7px 0 0;font-size:10px;letter-spacing:.035em}
+.theme7 .projectInfo a>span b{white-space:nowrap}
+.theme7 #workbench .go{white-space:normal}
+@keyframes measureIn{from{transform:scaleX(0)}}
+@keyframes learnIn{from{opacity:.1;transform:translateY(6px)}}
+@container(max-width:740px){
+  .labBody{display:block;margin:18px 0}
+  .lesson{margin-top:18px;border-top:1px solid #414741;padding:16px 0 0;border-left:0}
+  .labMenu button{padding:0 12px;font-size:13px}
+  .steps{gap:8px}
+}
+@container(max-width:490px){
+  .reading{font-size:13px;grid-template-columns:1fr auto;gap:6px;margin:12px 0}
+  .reading i{grid-row:2;grid-column:1/-1;height:10px}
+  .reading strong{font-size:15px}
+  .labTitle{font-size:10px}
+  .labTitle b{display:none}
+  .labMenu button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.reading em,.lesson,.steps svg{animation:none}.labMenu button{transition:none}}
+@media(max-width:670px){
+  .theme7 .reader>small:first-child{padding:4px 0;line-height:1.45;font-size:11px}
+  .theme7 .reader #dialogTitle{padding:0 25px 0 0;margin:.35em 0}
+  .theme7 .reader>p{font-size:15px;line-height:1.45}
+  .theme7 .reader .lab{margin-inline:-5px;padding:16px;border-radius:14px}
+  .labMenu button{padding:0 11px}
+  .labBody{margin:14px 0}
+  .reader .lesson p{font-size:14px}
+  dialog:has(.reader) .close{top:9px;margin-right:8px;margin-left:-52px}
+}

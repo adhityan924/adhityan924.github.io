@@ -51,6 +51,9 @@ const domains=[
   ['LLM inference','relay',['Requests','Scheduler','KV cache','Token stream'],'On a local CPU, I compared four scheduling policies. Continuous batching delivered 20.11 on-time completions per second at 36 requests per second, versus 13.33 for static batching.'],
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
+  ['Retrieval','strata',['Manuals','Chunking','Retrieval','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. Keeping sections together found every expected passage after reranking.'],
+  ['Fine-tuning','fraudlens',['SMS labels','Tokenize','Train','Evaluate'],'I compared a word model with a partially tuned transformer. The cost of a false alarm changes which model I would choose.'],
+  ['Reinforcement learning','downrange',['Flight state','Decision','Reward','Stress test'],'I compared how different controllers brake on the same simulated descents. Harder conditions erased most of the advantage over a simple fixed choice.'],
   ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
 ]
 const decisions=[
@@ -58,6 +61,9 @@ const decisions=[
   ['How often do new prompts arrive?', 'Can a waiting prompt join as soon as another one finishes?', 'How much context can stay in memory for the next token?', 'How many requests finish before their deadline?'],
   ['Which tokens must both versions process?', 'Where do the decoder layers split?', 'What happens when a worker stops mid-request?', 'Does the recovered output match the unsplit decoder?'],
   ['How many rentals should we expect tomorrow?', 'Which observations were available at prediction time?', 'Which method wins at each forecast horizon?', 'Does it beat last week’s count on unseen days?'],
+  ['Which manuals can this reader see?', 'Should a passage stop at a word limit or a section boundary?', 'Do keywords or meaning find the right text?', 'Does reading the question and passage together improve the first result?'],
+  ['Which examples count as phishing?', 'Can different texts become identical tokens?', 'Which parameters should change?', 'How many warnings were false alarms?'],
+  ['How fast is the booster falling?', 'How much braking should the controller apply?', 'What happens when fuel costs more?', 'Does the policy hold up in gusts?'],
   ['How are the layers divided across eight devices?', 'Which device holds the most state?', 'Does each stage fit within its memory budget?', 'How long could a user wait for the first token?']
 ]
 const marks=[
@@ -86,7 +92,7 @@ const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs bu
     </div>
     <p id="question"></p>
     <div class="engineering"><div><small>${project.name} / ${project.mode}</small><h3>${project.title}</h3>
-    <p>${decision}</p>${skills(project)}${goCase(project)}</div>
+    <p>${decision}</p>${skills(project)}${goCase(project,'Compare results')}</div>
     <a class="evidenceShot" href="#case/${id}">${photo(project)}</a></div>`
   connectButtons([...bench.querySelectorAll('.pipeline button')],j=>{
     bench.querySelector('#question').textContent=decisions[i][j]

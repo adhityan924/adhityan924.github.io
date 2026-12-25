@@ -1,4 +1,22 @@
 window.operationsCases = {
+  "fraudlens": {
+    "title": "What changed after fine-tuning?",
+    "intro": "I trained a text classifier to flag suspicious messages for review. It cut false alarms in half, but missed two more phishing texts.",
+    "decision": "I removed repeated messages before training and checked for duplicates again after tokenization. I froze the first five transformer blocks and trained the last one plus the classifier. The third pass produced the lowest validation loss.",
+    "limit": "This is one historical SMS dataset with 61 phishing texts in the test split. A score cannot verify the sender or establish financial fraud.",
+    "inspect": "Select Recall to see what the model missed. Then compare Training and Timing to see why the best checkpoint came before the last update.",
+    "stack": ["DistilBERT", "PyTorch", "Transfer learning", "Hugging Face"],
+    "mode": "Offline training on an Apple M4 Pro"
+  },
+  "coil": {
+    "title": "Can a snake learn from 216 numbers?",
+    "intro": "I trained a Snake player with a small table of moves and rewards. Compare its choices with a player that turns at random.",
+    "decision": "The player sees nearby danger and the direction of the apple. Each situation has a value for turning left, going straight and turning right. After a move, it updates one value using the reward and the next situation.",
+    "limit": "The table cannot represent the entire board. Learning to avoid walls leaves the snake vulnerable to its own tail.",
+    "inspect": "Open the live demo, pause at the first apple and compare the three action values. Rewind to the first game to see how the table started.",
+    "stack": ["Q-learning", "Python", "NumPy", "JavaScript"],
+    "mode": "Paired evaluation on 200 starts"
+  },
   "incident-assistant": {
     "title": "Who decides when an incident is over?",
     "intro": "On-call engineers can compare current inference errors with recorded load tests and document the next check.",
@@ -42,11 +60,11 @@ window.operationsCases = {
     "mode": "Local manuals and models"
   },
   "evallab": {
-    "title": "Why hold a release that fixed seven cases?",
+    "title": "Which answers changed after the retrieval update?",
     "intro": "Release reviewers can compare two retrieval pipelines question by question before choosing one.",
-    "decision": "Both pipelines used the same manuals, questions and answer extraction rules. Hybrid search improved the overall score from 13 to 20 out of 21. It still missed the 95% release threshold because it passed only 11 of 12 additional checks.",
+    "decision": "Both pipelines used the same manuals, questions and answer extraction rules. Hybrid search improved the overall score from 13 to 21 out of 21 on the refreshed run. All 12 additional checks passed, clearing the 95% review threshold.",
     "limit": "The 21 known questions measure regressions and give little evidence about unfamiliar queries.",
-    "inspect": "Open C07 to see why the system found the right passage and still declined to answer.",
+    "inspect": "Compare the refusal counts and latency. The screenshot shows an earlier version of the evaluation.",
     "stack": [
       "Python",
       "Paired evaluation",

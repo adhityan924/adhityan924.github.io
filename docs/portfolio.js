@@ -15,8 +15,8 @@ const primaryIds={
   6:['day-planner','money-planner','agentops','relay','meridian','querydesk'],
   7:['agentops','relay','downrange','orbitwatch','strata','pitchvision']
 }[v]
-const published=['agentops','strata','relay','downrange','orbitwatch','pitchvision']
-const demos={downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
+const published=['fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
+const demos={coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
 const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
 function projectLinks(p){
   if(!published.includes(p.id))return ''
@@ -57,7 +57,7 @@ function choose(i){
   }
   if(v===7){
     info.setAttribute('aria-live','polite')
-    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${topic(p)}<b>Read study ${ne}</b></span></a><p>${p.intro}</p>${skills(p)}`
+    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${topic(p)}<b>Compare results ${ne}</b></span></a><p>${p.intro}</p>${skills(p)}`
   }
   else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p)}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
   else info.innerHTML=intro(p)
@@ -119,7 +119,7 @@ function list(){
   $('.chips [data-reset]').hidden=!(domain.value||field.value||publishedOnly||q)
   const visible=expanded?filtered:filtered.slice(0,6)
   $('.count').textContent=filtered.length===1?'1 result':`${visible.length} of ${filtered.length} results`
-  $('.results').innerHTML=visible.map(p=>`<a ${p.repo?'target="_blank" rel="noopener"':''} href="${p.repo?github+'/'+p.repo:'#case/'+p.id}"><strong>${p.name}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
+  $('.results').innerHTML=visible.map(p=>`<a ${p.repo?'target="_blank" rel="noopener"':''} href="${p.repo?github+'/'+p.repo:'#case/'+p.id}"><strong>${p.name}${p.repo?'':'<br><span class="labLink">Compare</span>'}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
   $('.expand').hidden=filtered.length<=6
   $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
 }
@@ -143,13 +143,13 @@ function showCase(p){
   current=p
   const selection=Object.keys(p.images)
   const next=labs[(labs.indexOf(p)+1)%labs.length]
-  const archive=['touchline','splitline','descent'].includes(p.id)
-  const shots=selection.length?`<div class="views"><div class="tabs">${selection.map((key,i)=>`<button aria-pressed="${!i}" data-view="${key}">${key}</button>`).join('')}</div><a class="full" target="_blank" rel="noopener">Full image ${ne}</a></div><a class="shot" target="_blank" rel="noopener"><img alt=""></a><small>${archive?'Earlier interface capture':'Browser capture'} · ${p.name}</small>`:''
-  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${projectLinks(p)}${skills(p)}${comparison(p.id)}${shots}
+  const archive=['touchline','splitline','descent','evallab'].includes(p.id)
+  const shots=selection.length?`<div class="views"><div class="tabs">${selection.map((key,i)=>`<button aria-pressed="${!i}" data-view="${key}">${key}</button>`).join('')}</div><a class="full" target="_blank" rel="noopener">Full image ${ne}</a></div><a class="shot" target="_blank" rel="noopener"><img alt=""></a><small>${p.id==='fraudlens'?'Held-out evaluation':archive?'Earlier interface capture':'Browser capture'} · ${p.name}</small>`:''
+  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${comparison(p.id)}${projectLinks(p)}${skills(p)}${shots}
   <div class="notes"><div><h3>How it works</h3><p>${p.decision}</p></div><div><h3>Tradeoff</h3><p>${p.limit}</p></div></div>
   <div class="inspect"><small>Try it yourself</small><p>${p.inspect}</p><p>Source · ${p.mode}</p></div>
   <div class="readerend"><button data-close>Return to portfolio</button>${goCase(next,'Next · '+next.name)}</div></section>`)
-  if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.tags'))
+  if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.lab'))
   plot(p.id,0)
   if(selection.length)viewShot(selection[0])
 }
