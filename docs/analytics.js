@@ -2,9 +2,9 @@ window.analyticsCases = {
   "fieldwork": {
     "title": "When does last week beat a forecast?",
     "intro": "Bike-share planners can compare daily rental forecasts and investigate the days each model missed.",
-    "decision": "Fieldwork tests four forecasts on earlier rental dates, then blends the best two into a fifth candidate. It picks a winner for each forecast horizon before scoring the final 90 days.",
-    "technical": "A random split could let the model learn from future seasons. Rolling validation keeps each forecast in chronological order, at the cost of fitting the models repeatedly.",
-    "product": "Ridge regression cut next-day error by 31.4% over repeating last week. Planners get a better estimate of total demand, but still need station counts to place bikes.",
+    "decision": "I compared four forecasts and a blend using successive time windows. For each lead time I selected the lowest validation error, then evaluated that choice on the final 90 dates.",
+    "technical": "Rolling validation takes more fits than a single split but keeps future observations out of training. For next-day demand, ridge regression reduced mean absolute error from 1,450.5 to 994.7 rentals. At three days the weekly baseline won validation.",
+    "product": "The next-day model reduced average error by 31.4%, yet on its worst day it predicted about 5,748 rentals and saw just 22. I’d use it for systemwide planning with a separate check for exceptional days.",
     "inspect": "Switch from Tomorrow to 3 days. Why do both bars show the same error?",
     "stack": ["Python", "Ridge regression", "XGBoost", "Rolling validation"],
     "mode": "Capital Bikeshare history"
@@ -12,9 +12,9 @@ window.analyticsCases = {
   "tracegraph": {
     "title": "Do upstream transactions help flag illicit activity?",
     "intro": "Fraud analysts can trace Bitcoin transactions and compare two ways to prioritize a review queue.",
-    "decision": "Two neural networks score the same Bitcoin transfers. One uses only the transaction. The other adds the number of incoming transfers and their average features. Each model sets its alert threshold on earlier labeled data.",
-    "technical": "Averaging incoming transfers keeps the input size fixed regardless of how many parents a transaction has. It can hide outliers. In this test the simpler model caught 127 more illicit labels with 412 fewer false alarms.",
-    "product": "Analysts can prioritize reviews, but most transfers flagged by the graph model lack labels. That leaves the accuracy of the full queue uncertain.",
+    "decision": "I compared two neural classifiers on the Elliptic transaction graph. Both use 21 transaction features. The second adds the mean features of incoming neighbors and a log-scaled count of those neighbors. I selected each cutoff by validation F1.",
+    "technical": "Mean aggregation gives a fixed-size input even for many neighbors, but can dilute one unusual transfer. At the selected cutoffs the transaction-only model found 127 more labeled illicit transactions with 412 fewer false positives.",
+    "product": "I’d keep the transaction-only score for prioritization and use the graph to inspect connections. Unlabeled transactions still consume review time, so precision on the labeled subset does not describe the whole queue.",
     "inspect": "Compare Labels found with False alarms. Did adding parent transactions improve either measure?",
     "stack": ["PyTorch", "Graph aggregation", "Precision and recall"],
     "mode": "Elliptic Bitcoin benchmark"
@@ -22,9 +22,9 @@ window.analyticsCases = {
   "quantlab": {
     "title": "Can a transformer beat a fixed 50% forecast?",
     "intro": "QuantLab lets researchers compare market forecasts for US stocks, funds and Coinbase pairs.",
-    "decision": "QuantLab scores the same 15,840 historical forecasts across 22 instruments and three horizons. It uses earlier results to decide how much weight to give XGBoost, an LSTM and a transformer alongside the historical rate of price increases.",
-    "technical": "Refitting every 60 observations saves training work but delays adaptation. A second logistic model uses the same history and schedule as the neural networks to isolate the effect of architecture.",
-    "product": "Researchers can compare accuracy with confidence. The blend got direction right 52.24% of the time, yet a fixed 50% forecast had lower probability error. Neither score measures profit.",
+    "decision": "For each instrument and horizon, I used validation data to weight the historical rise rate against the average forecast from XGBoost, an LSTM and a transformer. I froze the weights before scoring 15,840 historical outcomes.",
+    "technical": "The windowed models share training dates and a refit schedule. This makes the comparison fairer than comparing each to a daily refit alone. Overlapping forecast windows mean the 15,840 outcomes are not independent trials.",
+    "product": "The blend got 52.24% of directions right, but its Brier score was 0.25885 versus 0.25 for a constant 50% probability. The extra complexity did not improve probability estimates on this sample. Neither measure accounts for trading costs.",
     "inspect": "Compare Probability error with Direction. Why does Fixed 50% have the lowest error but the fewest correct calls?",
     "stack": ["Python", "XGBoost", "PyTorch", "LSTM", "Transformer", "Walk-forward validation"],
     "mode": "Historical prices · overlapping forecast windows"
@@ -32,9 +32,9 @@ window.analyticsCases = {
   "querydesk": {
     "title": "Can you trace a plain-English answer back to SQL?",
     "intro": "City analysts can ask about transportation requests and inspect the calculation behind each answer.",
-    "decision": "MiniLM matches a question to examples. A planner selects approved metrics and filters, then runs parameterized SQL in a read-only SQLite database. Python checks the totals independently against the cleaned records.",
-    "technical": "A second pass over the records catches discrepancies that a successful SQL query alone would miss. It adds work to every answer, and both paths still depend on the same data cleanup.",
-    "product": "Analysts can trace a result to its query and row counts. Questions outside the supported measures and groupings need clarification.",
+    "decision": "MiniLM matches the question to examples. A constrained planner chooses a supported measure, grouping and filters. Python builds parameterized SQL for an in-memory SQLite database in query-only mode and independently recomputes the aggregate.",
+    "technical": "Restricting the query structure rules out arbitrary SQL but limits what people can ask. Recomputing totals in Python can catch a query error. It cannot detect a cleaning error shared by both paths.",
+    "product": "An analyst can trace the 437 traffic signal reports on March 6 to the underlying query and the 1,061 requests that day. A valid query still needs a human check that the chosen measure matches the question.",
     "inspect": "Open Cleanup to see which requests were excluded, then check how many March 6 reports involved signals.",
     "stack": ["MiniLM", "SQLite", "Python", "Cosine similarity"],
     "mode": "Local model · NYC 311 snapshot"
@@ -42,9 +42,9 @@ window.analyticsCases = {
   "current": {
     "title": "Which conversations are picking up speed?",
     "intro": "Current helps researchers follow topic activity across adjacent time windows in the public Bluesky stream.",
-    "decision": "A browser collects English-tagged posts from Bluesky, filters duplicate events and counts topic matches every ten seconds. Current compares adjacent windows only when both are complete, so a feed outage cannot masquerade as a sudden drop.",
-    "technical": "Saving counts instead of post text keeps the replay small and avoids storing individual posts. Adding a new keyword requires a new recording because the original text is gone.",
-    "product": "Researchers can spot a surge in mentions, but a post can match several topics. The counts cannot show sentiment or how many people participated.",
+    "decision": "I aggregate English-tagged Bluesky posts into ten-second bins and suppress duplicate events. The dashboard compares adjacent time windows only when both have complete data.",
+    "technical": "Keeping aggregate counts makes replay compact and avoids retaining post text. The counts cannot reconstruct past matches for a new keyword, so a new topic needs a new recording.",
+    "product": "I’d show an unavailable trend during a feed gap rather than a false decline. One post can match multiple topics. Adding their counts overstates distinct posts and says nothing about sentiment.",
     "inspect": "Compare Change with Overlap. The 15 posts about both games and film already count toward each topic.",
     "stack": ["JavaScript", "WebSockets", "Bluesky Jetstream", "Windowed aggregation"],
     "mode": "Aggregate replay · optional live feed"
@@ -52,9 +52,9 @@ window.analyticsCases = {
   "dispatch": {
     "title": "Which 50 requests should a team review today?",
     "intro": "Dispatch lets operations teams compare how many delayed NYC 311 cases each queue policy would have surfaced.",
-    "decision": "Dispatch estimates which NYC 311 requests will still be open after seven days using the problem, borough, weekday and time of day. It ranks each day's arrivals and compares policies under the same review limit.",
-    "technical": "I left a week between training and evaluation so every training case had time to reach its deadline. That avoids using future outcomes but discards a week of recent examples.",
-    "product": "With 50 reviews per day, logistic regression surfaced 1,992 delays versus 565 in arrival order. The replay cannot establish whether earlier review would have prevented delays.",
+    "decision": "I ranked each day’s NYC 311 requests by their estimated risk of staying open beyond seven days. I compared policies at the same 50 reviews per day, using only information available at intake.",
+    "technical": "I left seven days between training and evaluation so each training outcome had time to mature. That excluded 3,925 usable requests but prevented later closure information from leaking across the cutoff.",
+    "product": "Logistic regression found 1,992 delayed cases versus 565 in arrival order, yet selected no street condition cases despite 1,838 delays in that category. I’d audit coverage by request type before using the ranking to allocate reviews.",
     "inspect": "Compare Delays found with Review yield. How many of every 100 reviews found a delayed case?",
     "stack": ["Python", "Logistic regression", "Boosted trees", "Time-based holdout"],
     "mode": "Retrospective NYC 311 study"
@@ -63,8 +63,8 @@ window.analyticsCases = {
     "title": "Can a 0.01% fee reverse a backtest?",
     "intro": "Signal lets researchers see how trading costs change a currency strategy's historical performance.",
     "decision": "Python retrains a logistic model each year on earlier exchange rates. The browser replays its weekly forecasts, waits one week before acting and charges a fee whenever the simulated portfolio enters or exits a position.",
-    "technical": "Delaying execution avoids assuming a trade at the same price that produced the signal. The price can move during that week, and the Federal Reserve rates are indicative quotes.",
-    "product": "The euro model lost less before fees. With 158 orders against two for buy and hold, a 0.01% fee reversed the ranking. The simulation excludes interest, carry and taxes.",
+    "technical": "A one-week execution lag keeps the model from trading at the price used to form its signal. That delay exposes the strategy to price changes. The replay also assumes executions at indicative reference rates.",
+    "product": "The model lost 0.99% before costs and 2.54% at one basis point per order. Buy and hold lost 2.29% after the same fee. The model’s 158 orders made turnover more consequential than the gross advantage in this replay.",
     "inspect": "Switch from No fees to 0.01% fee and compare each strategy's loss.",
     "stack": ["Python", "JavaScript", "Logistic regression", "Walk-forward backtesting"],
     "mode": "Federal Reserve H.10 simulation"
@@ -73,8 +73,8 @@ window.analyticsCases = {
     "title": "Did faster learning improve test accuracy?",
     "intro": "Descent lets students replay two neural networks learning to classify wines from chemical measurements.",
     "decision": "Two networks start with identical weights and training examples. One follows the current gradient. The other carries part of its previous update forward. Python saves both training paths and the browser replays them side by side.",
-    "technical": "Momentum cut training loss from 0.5704 to 0.1548 at epoch 10 compared with gradient descent. Both networks later missed the same test wine, but momentum gave its true class just 0.38% probability, increasing the penalty.",
-    "product": "Students can rotate a two-dimensional slice through 139 parameters. That makes the path easier to see, but only the curves report the full model's loss.",
+    "technical": "At epoch 10, training cross-entropy was 0.1548 with momentum versus 0.5704 without it. Both networks later classified 35 of 36 test samples correctly. Faster progress per epoch did not improve test accuracy.",
+    "product": "The two-dimensional view helps students compare optimizer paths through 139 parameters. A slice leaves out most directions, so I show the full training loss alongside it and use held-out predictions to check generalization.",
     "inspect": "Compare Epoch 10 with Test. Why did faster training leave both networks at 35 correct classifications out of 36?",
     "stack": ["Python", "Backpropagation", "Momentum", "Cross-entropy"],
     "mode": "Recorded UCI Wine training runs"
@@ -83,8 +83,8 @@ window.analyticsCases = {
     "title": "What happens when a worker dies mid-sentence?",
     "intro": "Mesh lets inference engineers follow each GPT-2 token through a pair of local CPU pipelines.",
     "decision": "Four CPU workers form two GPT-2 pipelines on one host. Each worker runs six layers. The coordinator balances requests by output token budget and streams each token as the second stage finishes.",
-    "technical": "Keeping each key/value cache local avoids copying it between replicas. When a worker exits, the surviving pipeline replays the prompt and committed tokens to rebuild that cache. Median generation time for eight requests rose from 524.9 to 749.3 milliseconds.",
-    "product": "Readers can continue the same answer after a pause. All eight completions matched the unsplit model token for token, but losing the host would stop both pipelines.",
+    "technical": "Keeping the KV cache local avoids synchronizing it between replicas. A surviving pipeline must replay the prompt and committed tokens after a failure. Median time for eight requests rose from 524.9 to 749.3 ms after startup.",
+    "product": "All eight greedy completions matched the unsplit decoder token for token. That checks continuity after a worker exit. Both replicas share one machine, so a host outage would stop both.",
     "inspect": "Select Duration and compare Least work with Worker failure. Switch to Throughput to see how the failure changed the overall token rate.",
     "stack": ["GPT-2", "PyTorch", "Python multiprocessing", "Pipeline parallelism", "KV caching"],
     "mode": "Local CPU traces · optional rerun"

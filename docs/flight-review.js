@@ -5,7 +5,7 @@ function flightReview(after){
     ['Hand-set',0,'The starter varies thrust continuously using ten hand-set weights. Its weak settings make it brake too late or steer too little. This is a starting point, not an optimized baseline.'],
     ['Generation 10',10,'After 3,840 training flights, the controller has learned to slow down and steer toward the pad. Strong gusts still expose mistakes.'],
     ['Trained',32,'After 12,288 training flights, this controller balances braking, tilt and drift. It lost 35 stress flights, mostly because it tilted too far.'],
-    ['Fuel saver',null,'I made fuel more expensive in the score and trained for 6,144 more flights. It burns less on average but misses more landings in difficult conditions.']
+    ['Fuel saver',null,'Fuel saver trains for 6,144 more flights after round 32. The Trained replay stops at 32. Choose Fuel tradeoff to compare policies trained for the same number of flights.']
   ]
   const results=[landingModel.ruleScores(),...scores]
   const reason={
@@ -35,7 +35,7 @@ function flightReview(after){
       </div>
       <div class="flySummary" aria-live="polite"></div>
     </div>
-    <div class="flyLegend">2× replay · Dotted lines show the other controllers. Horizontal distances are enlarged.</div>
+    <div class="flyLegend">2× replay · Rules and direct policy search only. Dotted lines show alternatives. Horizontal distances are enlarged.</div>
     <details><summary>How did it learn? Explore 32 generations</summary>
       <p>Every round, 32 controllers try the same 12 starts. They earn points for landing and lose points for drift, speed, tilt, spin and fuel. The top seven shape the next round. Drag to select a saved round, then press Replay. The fuel saver starts at round 32 and trains separately.</p>
       <label>Training generation <output></output><input type="range" min="0" max="32" value="32" aria-label="Training generation"></label>
