@@ -50,7 +50,7 @@ connectButtons($$('.roleList button'),i=>{
 })
 
 const domains=[
-  ['AI agents','agentops',['Support ticket','Route request','Check source','Human review'],'When the agent cannot back a claim with evidence, approval stops. I designed the handoff so a support engineer can inspect the source before sending a reply.'],
+  ['AI agents','agentops',['Support ticket','Route request','Check source','Human review'],'A quote can be accurate and still answer the wrong question. I built a human review step so the reviewer can compare the draft with its source. When the manual has no answer, the system blocks approval and offers escalation.'],
   ['LLM inference','relay',['Requests','Scheduler','KV cache','Token stream'],'On a local CPU, I compared four scheduling policies. Continuous batching delivered 20.11 on-time completions per second at 36 requests per second, versus 13.33 for static batching.'],
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
@@ -60,10 +60,10 @@ const domains=[
   ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
 ]
 const decisions=[
-  ['A support engineer brings a question about a queue timeout. The reply needs a source.',
-   'The planner sends measurement questions to a calculator and policy questions to the manuals.',
-   'If Qwen returns an inaccurate quote, the tool looks for the exact sentence in the manual.',
-   'A reviewer can approve a sourced draft. A request for an undocumented GPU price goes to a person.'],
+  ['A customer asks how long a prompt can be. An incorrect limit could make their next request fail.',
+   'The prompt limit is a documented rule. The planner searches the manual and asks the model to quote the relevant passage.',
+   'The model’s quote failed verification. The system recovered the sentence about the 256-token limit directly from the manual.',
+   'The reviewer checks that the limit applies to the customer’s question before approving the draft. The demo records the decision locally and sends nothing.'],
   ['The load test sends short and long prompts to a local GPT-2 server at two different request rates.',
    'Continuous batching fills each free slot immediately. A long answer can keep streaming while a new prompt joins.',
    'The prefix cache reuses attention keys and values for identical leading tokens. Sharing 48 of 51 prompt tokens cut the first-token wait from 15.8 to 9.09 ms.',
@@ -108,7 +108,7 @@ function model(j){
 const expertise=document.createElement('section')
 expertise.id='Expertise'
 expertise.tabIndex=-1
-expertise.innerHTML=head('02 / Technical expertise','How I build','')+`<p class="principle">When I sit with a security analyst, I ask which decisions they’d trust an agent to make and what evidence they’d want to see first.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
+expertise.innerHTML=head('02 / Technical expertise','How I build','')+`<p class="principle">I ask customers to walk me through a real decision. With a CEO or product lead, I agree on what to improve and what a mistake would cost. With engineers, I turn past failures into test cases. For AI, I want people to see the evidence, challenge a recommendation and have the final say when the stakes are high.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
  <div id="workbench" aria-live="polite"></div>`
 const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs button')],i=>{
   const [,id,steps,decision]=domains[i]

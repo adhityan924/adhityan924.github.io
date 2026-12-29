@@ -24,7 +24,7 @@ cover.onpointermove=paintLens
 cover.onpointerleave=()=>cover.classList.remove('inspecting')
 
 const negatives=[
- ['About Adhi','I’m Adhi','I’ve spent over four years building software, from banking systems to AI agents. As a forward deployed engineer, I work at the intersection of product, engineering and customer needs.\nI think AI will bring software engineers closer to customers. If it saves me an afternoon of coding, I want to spend it with a security analyst, testing a prototype together and finding out what I missed.','Experience','See my experience','bay','Adhi'],
+ ['About Adhi','I’m Adhi','I’ve spent over four years building software, from banking systems to AI agents. As a forward deployed engineer, I work at the intersection of product, engineering and customer needs.\nI think AI will bring software engineers closer to customers. If AI saves me an afternoon of coding, I want to spend it watching a customer try the prototype. That’s when I find out what I missed.','Experience','See my experience','bay','Adhi'],
  ['AI infrastructure','Engineer','At work, I build agents that investigate security alerts. In Relay, my own model server, I tested how scheduling and caching affect the wait for a reply.','case/relay','Inside Relay','silicon','AI'],
  ['F1 racing','Race fan','I follow Formula 1 for the strategy. With Splitline, I can stop two laps at the same corner and see which driver brakes first.','case/splitline','Compare two laps','speed','F1'],
  ['Space','Explorer','I wanted to see where a nearby asteroid was coming from. OrbitWatch puts its predicted path and distance from Earth on the same clock.','case/orbitwatch','Track an asteroid','space','Space']
