@@ -13,8 +13,8 @@
   const releases=[
     ['agentops','I built a support agent that shows its sources. If it can’t back up a reply, the engineer can’t approve it.','#d1ff45'],
     ['strata','When a manual changes, what happens to the citations? I reuse unchanged embeddings and trace each answer to the new line numbers.','#efaeff'],
-    ['relay','At 72 requests per second, both schedulers finished 54 of 60 requests on time. Continuous batching finished six late. Adaptive scheduling rejected six.','#9ccaff'],
-    ['orbitwatch','I put JPL’s predicted asteroid paths and the distance from Earth on one clock. Scrub forward to see a close approach.','#ff9265'],
+    ['relay','At 72 requests per second, continuous batching served 54 of 60 requests on time and six late. Adaptive scheduling served 54 on time and rejected six.','#9ccaff'],
+    ['orbitwatch','OrbitWatch replays saved predictions from JPL. I can compare an asteroid’s distance from Earth at any point along its path with its closest approach.','#ff9265'],
     ['downrange','I scored thousands of simulated flights to teach a booster to land. On the same approach, it went from missing by 17.2 m to landing 9 cm from center.','#b7b5ff'],
     ['pitchvision','I mapped players from overhead footage onto a pitch and ranked passing lanes by the space defenders left open.','#ceff5a']
   ]
@@ -35,7 +35,7 @@
   const frames=[
     ['Introduction','filmIntro',8100,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer at Alaris. I work where product, engineering and customers meet.</p></div>${portrait}`],
     ['Background','filmSchool',5900,`<div class="copy">${label('Education')}<h2>Where I <br>learned<i>.</i></h2></div><div class="degrees">${schools.slice(0,2).map(([name,degree,date],i)=>`<div><div class="jobStamp">${mark(schoolMarks[i])}${label(date)}</div><h3>${name}</h3><p>${degree}</p></div>`).join('')}</div>`],
-    ['Background','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare two laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
+    ['Background','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare qualifying laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
     ...work.map(([stat,metric,body],i)=>['Experience','job job'+i,i===0?8200:6500,`
       <div class="copy"><div class="jobStamp">${mark(jobMarks[i])}${label(stories[i][0]+' &nbsp; / &nbsp; '+['San Francisco','Remote','Bangalore','Coimbatore'][i])}</div>
       <h2>${roleNames[i]}<i>.</i></h2><h3>${stories[i][1]}</h3><p>${body}</p>
@@ -294,12 +294,14 @@
     touch=null
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()})
+  function layoutProjects(){
+    if(reader.open&&frames[index][1]==='contactPrints')draw?.(elapsed)
+  }
   reduced.addEventListener('change',()=>{
     if(reduced.matches&&playing)pause()
+    layoutProjects()
   })
-  window.addEventListener('resize',()=>{
-    if(reader.open&&frames[index][1]==='contactPrints')draw?.(elapsed)
-  })
+  window.addEventListener('resize',layoutProjects)
   for(const [group,content] of [['.roleList','#roleDetail'],['.folio .selector','.projectInfo']]){
     $(group)?.addEventListener('click',e=>{
       if(reduced.matches||!e.target.closest('button'))return

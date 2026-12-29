@@ -4,7 +4,7 @@ function flightReview(after){
     ['On/off rules','rules','No training. Four altitude bands set speed limits. The engine fires above each limit and coasts below it. Side jets steer against drift.'],
     ['Hand-set',0,'The starter varies thrust continuously using ten hand-set weights. Its weak settings make it brake too late or steer too little. This is a starting point, not an optimized baseline.'],
     ['Generation 10',10,'After 3,840 training flights, the controller has learned to slow down and steer toward the pad. Strong gusts still expose mistakes.'],
-    ['Trained',32,'After 12,288 training flights, this controller balances braking, tilt and drift. It lost 35 stress flights, mostly because it tilted too far.'],
+    ['Trained',32,'After 12,288 training flights, this controller balances braking, tilt and drift. It landed 165 of 200 stress flights before fine-tuning. Excess tilt caused 27 of the 35 failures.'],
     ['Fuel saver',null,'Fuel saver trains for 6,144 more flights after round 32. The Trained replay stops at 32. Choose Fuel tradeoff to compare policies trained for the same number of flights.']
   ]
   const results=[landingModel.ruleScores(),...scores]

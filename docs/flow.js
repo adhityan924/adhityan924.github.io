@@ -165,6 +165,7 @@
     if(scene.contains(event.target))window.scrollTo({top:positions[1],behavior:'instant'})
   })
   const observer=new ResizeObserver(measure)
+  observer.observe(document.body)
   pages.forEach(el=>observer.observe(el))
   for(const event of ['resize','pageshow'])window.addEventListener(event,measure)
   window.addEventListener('scroll',schedule,{passive:true})

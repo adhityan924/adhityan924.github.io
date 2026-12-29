@@ -2,7 +2,7 @@ window.analyticsCases = {
   "fieldwork": {
     "title": "When does last week beat a forecast?",
     "intro": "Bike-share planners can compare daily rental forecasts and investigate the days each model missed.",
-    "decision": "I compared four forecasts and a blend using successive time windows. For each lead time I selected the lowest validation error, then evaluated that choice on the final 90 dates.",
+    "decision": "I compared four forecasts and a blend using successive time windows. For each forecast horizon, I chose the model with the lowest validation error and tested it on the final 90 days.",
     "technical": "Rolling validation takes more fits than a single split but keeps future observations out of training. For next-day demand, ridge regression reduced mean absolute error from 1,450.5 to 994.7 rentals. At three days the weekly baseline won validation.",
     "product": "The next-day model reduced average error by 31.4%, yet on its worst day it predicted about 5,748 rentals and saw just 22. I’d use it for systemwide planning with a separate check for exceptional days.",
     "inspect": "Switch from Tomorrow to 3 days. Why do both bars show the same error?",
@@ -54,7 +54,7 @@ window.analyticsCases = {
     "intro": "Dispatch lets operations teams compare how many delayed NYC 311 cases each queue policy would have surfaced.",
     "decision": "I ranked each day’s NYC 311 requests by their estimated risk of staying open beyond seven days. I compared policies at the same 50 reviews per day, using only information available at intake.",
     "technical": "I left seven days between training and evaluation so each training outcome had time to mature. That excluded 3,925 usable requests but prevented later closure information from leaking across the cutoff.",
-    "product": "Logistic regression found 1,992 delayed cases versus 565 in arrival order, yet selected no street condition cases despite 1,838 delays in that category. I’d audit coverage by request type before using the ranking to allocate reviews.",
+    "product": "Logistic regression found 1,992 delayed cases versus 565 in arrival order, yet selected no street-condition cases despite 1,838 delays in that category. I’d audit coverage by request type before using the ranking to allocate reviews.",
     "inspect": "Compare Delays found with Review yield. How many of every 100 reviews found a delayed case?",
     "stack": ["Python", "Logistic regression", "Boosted trees", "Time-based holdout"],
     "mode": "Retrospective NYC 311 study"
@@ -83,7 +83,7 @@ window.analyticsCases = {
     "title": "What happens when a worker dies mid-sentence?",
     "intro": "Mesh lets inference engineers follow each GPT-2 token through a pair of local CPU pipelines.",
     "decision": "Four CPU workers form two GPT-2 pipelines on one host. Each worker runs six layers. The coordinator balances requests by output token budget and streams each token as the second stage finishes.",
-    "technical": "Keeping the KV cache local avoids synchronizing it between replicas. A surviving pipeline must replay the prompt and committed tokens after a failure. Median time for eight requests rose from 524.9 to 749.3 ms after startup.",
+    "technical": "Keeping the KV cache local avoids synchronizing it between replicas. A surviving pipeline must replay the prompt and committed tokens after a failure. When a worker failed, median generation time for eight requests rose from 524.9 to 749.3 ms.",
     "product": "All eight greedy completions matched the unsplit decoder token for token. That checks continuity after a worker exit. Both replicas share one machine, so a host outage would stop both.",
     "inspect": "Select Duration and compare Least work with Worker failure. Switch to Throughput to see how the failure changed the overall token rate.",
     "stack": ["GPT-2", "PyTorch", "Python multiprocessing", "Pipeline parallelism", "KV caching"],

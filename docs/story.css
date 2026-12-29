@@ -48,7 +48,7 @@
 #story p{font:420 clamp(16px,min(1.6vw,3.1vh),32px)/1.44 G,Arial,sans-serif;color:inherit;letter-spacing:-.025em;max-width:35ch;margin:1.25em 0;text-wrap:pretty}
 #story .caption{color:var(--tint)}
 #story .filmIntro h2,#story .outro h2{font-size:min(13vw,20.4vh);margin:.1em 0 .15em}
-.portraitPrint{position:relative;width:min(47vw,72vh);aspect-ratio:1;align-self:end;justify-self:center}
+.portraitPrint{position:relative;overflow:clip;overflow-clip-margin:2vw;width:min(47vw,72vh);aspect-ratio:1;align-self:end;justify-self:center}
 .portraitPrint .bay{position:absolute;inset:0;border-radius:50% 50% 0 0;overflow:hidden;background:var(--acid)}
 .portraitPrint i{filter:grayscale(1) contrast(1.12);mix-blend-mode:multiply}
 .portraitPrint img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:91%;width:auto;transform-origin:0 0;filter:grayscale(1);mask-image:linear-gradient(to right,transparent 12%,#000 30% 73%,transparent 89%)}
@@ -176,10 +176,28 @@
   #story .filmIntro h2,#story .outro h2{font-size:16vh}
   .degrees>div{padding:1.5vh 0}
   #story .degrees h3{font-size:min(3vw,5vh)}
-  #story .project p{max-width:38ch}
-  .project .filmStack{font-size:11px;margin-bottom:.6em}
   .project a{padding:.7em 1em}
-  .project .screen img{max-height:55vh}
+}
+@media(max-height:510px){
+  #story .stillFrame{inset-block:var(--bar);padding-block:10px;overflow-y:auto;scroll-padding-block:10px}
+  #story .filmSchool{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center}
+  #story .filmSchool h2{font-size:clamp(26px,8vh,46px)}
+  #story .filmSchool h2 br{display:block}
+  #story .degrees h3{font-size:clamp(15px,4vh,20px);margin:0}
+  #story .degrees p{margin:.2em 0 0;line-height:1.2}
+  #story .degrees>div{padding:1.25vh 0}
+  #story .degrees .jobStamp{--size:26px}
+  #story .project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-content:safe center;row-gap:0}
+  #story .project .copy{display:contents}
+  #story .project .copy>*{grid-column:1;position:relative;justify-self:start}
+  #story .project h2{font-size:clamp(26px,8vh,42px);margin:.1em 0}
+  #story .project h2 br{display:none}
+  #story .project p{max-width:100%;font-size:14px;line-height:1.25;margin:.4em 0 .7em}
+  #story .project .copy .filmStack{grid-column:2;grid-row:4;align-self:start;font-size:12px;line-height:1.25;margin:0}
+  #story .project .screen{grid-column:2;grid-row:1/4;margin:0;width:100%;justify-items:center}
+  #story .project .screen img{max-height:40vh}
+  #story .project:before{clip-path:polygon(62% 0,100% 0,100% 100%,55% 100%)}
+  #story .contactPrints{justify-content:safe center}
 }
 @media(prefers-reduced-motion:reduce){
   #story *,#story :after{animation:none!important;transition:none!important}

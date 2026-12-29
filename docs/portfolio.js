@@ -134,10 +134,27 @@ function resetArchive(){
   list()
 }
 const projectLink=p=>p.repo?`href="${github}/${p.repo}" target="_blank" rel="noopener"`:`href="#case/${p.id}"`
+const searchTerms={
+  relay:'LLM inference GPT2 KV cache',mesh:'distributed LLM inference GPT2 KV cache',
+  strata:'RAG retrieval augmented generation',evallab:'RAG AI evaluation evals human in the loop',
+  agentops:'LLM human in the loop', 'incident-assistant':'LLM human in the loop',
+  callbench:'LLM fine tuning',fabric:'LLM GPU simulation',
+  fieldwork:'machine learning',splitline:'Formula 1',apexlab:'Formula 1'
+}
+const normalize=text=>text.toLowerCase().replace(/[-‐‑–\s]+/g,' ').trim()
+const searchIndex=new Map(allRows.map(p=>[p,normalize([
+  p.name,p.subject,topic(p),formatOf(p),p.mode,p.title,p.intro,...p.stack,
+  p.decision,p.technical,searchTerms[p.id]
+].join(' '))]))
 function matchesStudy(p,term){
-  const text=[p.name,p.subject,topic(p),formatOf(p),p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
-  if(term.length<=3&&/^[a-z0-9]+$/.test(term))return text.split(/[^a-z0-9]+/).includes(term)
-  return text.includes(term)
+  if(!term)return true
+  const text=searchIndex.get(p)
+  const query=normalize(term)
+  if(query==='f1')return text.includes('formula 1')
+  if(query==='ml')return text.includes('machine learning')
+  if(query==='rl')return text.includes('reinforcement learning')
+  if(/^[a-z0-9]{1,3}$/.test(query))return text.split(/[^a-z0-9]+/).includes(query)
+  return query.length>0&&text.includes(query)
 }
 function list(){
   const q=archiveSearch.value.trim().toLowerCase()
@@ -153,11 +170,21 @@ function list(){
   $('.expand').hidden=filtered.length<=6
   $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
 }
-$('.expand').onclick=()=>{expanded=!expanded;list();if(!expanded)$('#Archive').scrollIntoView()}
+$('.expand').onclick=()=>{
+  const previous=$$('.results a').length
+  expanded=!expanded
+  list()
+  if(expanded)$$('.results a')[previous]?.focus()
+  else{
+    archiveSearch.focus({preventScroll:true})
+    $('#Archive').scrollIntoView()
+  }
+}
 archiveSearch.oninput=()=>{expanded=false;list()}
 list()
 
 
+const portfolioTitle=document.title
 let current=null,studyPosition=null
 const closeButton='<button class="close" aria-label="Close">×</button>'
 function paintDialog(html){
@@ -180,6 +207,7 @@ const studyGroups=[
 ]
 function showCase(p){
   current=p
+  document.title=p.name+' | '+portfolioTitle
   const inStory=$('#story')?.open
   const group=studyGroups.find(ids=>ids.includes(p.id))
   const next=group&&find(group[(group.indexOf(p.id)+1)%group.length])
@@ -207,6 +235,7 @@ function closeDialog(){
     }
     history.replaceState(null,'',location.href.split('#')[0]+returnAnchor)
     current=null
+    document.title=portfolioTitle
   }
   panel.close()
 }
@@ -219,6 +248,7 @@ function navigate(){
   const p=hash.startsWith('#case/')&&find(hash.slice(6))
   if(p){showCase(p);return}
   if(panel.open)panel.close()
+  document.title=portfolioTitle
   current=null
   if(studyPosition!==null&&hash===returnAnchor){
     window.scrollTo({top:studyPosition,behavior:'instant'})

@@ -28,7 +28,7 @@ if(v===7)$('.cover h1').setAttribute('aria-label',home)
 
 const roles=[
   [v===7?'Alaris':'Security AI','San Francisco','Jan 2026 to present','22 min to under 6 min','per alert','I work directly with security analysts, from the first customer interview to deployment. My agents gather evidence for review, cutting triage from 22 minutes to under six.','Prompt caching and context compression cut inference costs by 80%, to under $2 per investigation.'],
-  ['Knex LLC','Remote','Jun to Aug 2025','<200 ms','to retrieve relevant passages','I built a search assistant that helped legal teams find clauses across thousands of documents by describing what they meant.','I also built a FastAPI service that extracted lease terms into structured JSON, cutting manual legal review by 90%.'],
+  ['Knex LLC','Remote','Jun to Aug 2025','<200 ms','to retrieve relevant passages','I built a search assistant that let legal teams describe a clause in plain language and find it across thousands of documents.','I also built a FastAPI service that extracted lease terms into structured JSON, cutting manual legal review by 90%.'],
   ['Deutsche Bank','Bangalore','Jul 2021 to Jul 2024','5M+','customer profiles supported','I helped move a customer data platform to cloud microservices. A Spring Boot search service cut lookups from 15 seconds to five.','Kafka and Elasticsearch handled more than 17 million records per day. Risk analysts saw query times fall from eight seconds to two.'],
   ['Goyotta Software Labs','Coimbatore','Dec 2019 to Apr 2020','30%','improvement in crop recommendation accuracy','I led an intern team building tools for farmers. We paired a decision tree with government agricultural data to recommend crops.','We connected soil moisture sensors to a mobile app so farmers could manage irrigation remotely.']
 ]
@@ -38,12 +38,12 @@ career.innerHTML=head('01 / Experience','Where I’ve worked',cv)+`<div class="i
  <div class="roleList">${roles.map(([name,city,date],i)=>`<button aria-controls="roleDetail"><span>${name}<small>${city} · ${date}</small></span>${arrow}</button>`).join('')}</div>
  <div id="roleDetail" aria-live="polite"></div>
 </div>`
-connectButtons($$('.roleList button'),i=>{
+connectButtons($$('.roleList button'),(i,activated)=>{
   const [name,,date,metric,unit,task,result]=roles[i]
   const box=$('#roleDetail')
   const highlight=metric.replace('<','&lt;')
   box.innerHTML=`<small class="roleDate">${name} · ${date}</small><div class="roleOutcome">${highlight} <span>${unit}</span></div><h3>${stories[i][1]}</h3><p>${task}</p><p>${result}</p>`
-  if(document.activeElement.closest('.roleList')&&innerWidth<=800){
+  if(activated&&innerWidth<=800){
     box.scrollIntoView({behavior:canMove()?'smooth':'instant',block:'nearest'})
   }
   animateScene(box,[{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0'}],340)
@@ -54,17 +54,17 @@ const domains=[
   ['AI evaluation','evallab',['Baseline','Error checks','Human review','Adoption'],'I tested two ways to answer questions from manuals. Adding keyword search and reranking raised the score from 13 to 21 passes on the same 21 questions. Median response time rose by 38 ms. I’d use that result to start a pilot and see whether people actually save time.'],
   ['LLM inference','relay',['Requests','Scheduler','KV cache','Token stream'],'On a local CPU, I compared four scheduling policies. Continuous batching delivered 20.11 on-time completions per second at 36 requests per second, versus 13.33 for static batching.'],
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
-  ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
+  ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. For three-day forecasts, using the previous week’s count gave the lowest validation error.'],
   ['Retrieval','strata',['Manuals','Chunking','Search','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. With sections kept intact, the top reranked passage contained the expected phrase for all 16 questions.'],
   ['Fine-tuning','callbench',['Define tools','Write examples','Tune Qwen','Grade calls'],'I compared prompting with fine-tuning on 48 finance requests. With LoRA adapters, Qwen got 34 calls exactly right, up from 29 with six examples in the prompt. It failed all eight clarification cases.'],
   ['Reinforcement learning','downrange',['Flight state','Decision','Reward','Stress test'],'I compared how different controllers brake on the same simulated descents. Harder conditions erased most of the advantage over a simple fixed choice.'],
-  ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
+  ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. Even with that layout, the last request waited about 64 seconds for its first token in the simulation.']
 ]
 const decisions=[
   ['A customer asks how long a prompt can be. An incorrect limit could make their next request fail.',
    'The prompt limit is a documented rule. The planner searches the manual and asks the model to quote the relevant passage.',
    'The model’s quote failed verification. The system recovered the sentence about the 256-token limit directly from the manual.',
-   'The reviewer checks that the limit applies to the customer’s question before approving the draft. The demo records the decision locally and sends nothing.'],
+   'The reviewer checks that the limit applies to the customer’s question before approving the draft. The local app records the decision without sending a reply.'],
   ['I ran both systems on the same questions. A correct result could be a supported answer or a refusal when the manuals had no answer.',
    'The new system correctly declined all five unsupported questions, up from two. It also passed every case the original system got right.',
    'A reviewer can inspect both answers and their sources side by side. Disagreeing with a score leaves the original test result intact.',

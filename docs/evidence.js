@@ -15,7 +15,7 @@ const braking=['Fixed A','PPO','Discrete SAC','Double DQN']
 const forecasts=['Fixed 50%','Frequency','Blend','Logistic','LSTM','Transformer','Window logistic','XGBoost']
 study('relay','Which requests finish on time?','Local GPT-2 on CPU. Goodput counts requests per second that meet both targets. The first token must arrive within 500 ms and later tokens must average at most 80 ms each. Rates are medians of three 20-request trials. Other tabs use separate experiments.',[
   metric('36 req/s','On-time completions per second · higher is better',schedulers,[13.33,20.11,12.57,19.56],'Static batching waits for the whole group. Continuous batching fills a slot as soon as it opens. At this load, that change delivered 51% more on-time completions per second.',22),
-  metric('72 req/s','On-time completions per second · higher is better',schedulers,[10.86,18.34,10.35,20.90],'Both schedulers met the latency targets on 54 of 60 requests across three trials. Adaptive admission rejected six requests and cleared the queue sooner. Continuous batching finished six late. These rates exclude retries.',22),
+  metric('72 req/s','On-time completions per second · higher is better',schedulers,[10.86,18.34,10.35,20.90],'Continuous batching and adaptive scheduling each met the latency targets on 54 of 60 requests across three trials. Adaptive admission rejected six requests and cleared the queue sooner. Continuous batching finished six late. These rates exclude retries.',22),
   metric('Prefix cache','Milliseconds to first token · lower is better',['Cold prefix','Shared prefix'],[15.8,9.09],'The prefix cache reused attention keys and values for 48 of 51 prompt tokens in complete pages. That cut the wait for the first token by 6.71 ms. Unrelated prompts cannot reuse that prefix.'),
   metric('Decoding','Milliseconds for 24 tokens · lower is better',['Greedy','Speculative'],[124.28,287.11],'A smaller draft proposes tokens and the full model checks them. Only 11 of 42 proposals survived. Checking them cost more than it saved.'),
   metric('Precision','Weight storage in MiB · lower uses less memory',['FP32','FP16','INT8'],[474.7,237.4,232],'I quantized 48 projection matrices to INT8. The CPU unpacked the weights before multiplication. Storage fell, but generation took 384 ms versus 118 ms with FP32.'),
@@ -69,7 +69,7 @@ study('quantlab','Does complexity improve a forecast?','15,840 settled forecasts
 ])
 study('fieldwork','When does a forecast help?','UCI Bike Sharing. Mean absolute error in daily rentals over the final 90 days. Models selected on earlier dates.',[
   metric('Tomorrow','Average miss in rentals · lower is better',['Last week','Demand ridge'],[1450.5,994.7],'A simple baseline copies last week. A ridge model fits a weighted combination of signals, shrinking extreme weights. It reduced the average miss by 456 rentals.',1500),
-  metric('3 days','Average miss in rentals · lower is better',['Last week','Selected model'],[1450.5,1450.5],'Repeating last week won validation. The two bars represent the same forecast, so there is no improvement.',1500),
+  metric('3 days','Average miss in rentals · lower is better',['Last week','Selected model'],[1450.5,1450.5],'Using the previous week’s count gave the lowest validation error. The two bars represent the same forecast, so there is no improvement.',1500),
   metric('7 days','Average miss in rentals · lower is better',['Last week','Calendar ridge'],[1450.5,1314.1],'Calendar features are known a week ahead. They helped by about 136 rentals per day on this test period.',1500)
 ])
 study('tracegraph','Does knowing the neighbors help?','16,670 labeled Elliptic test transactions. Each model uses its validation cutoff. A label does not establish fraud.',[
@@ -104,7 +104,7 @@ study('splitline','Where did Norris find 109 milliseconds?','Monza qualifying, 2
   metric('Lap','Lap time in seconds · lower is faster',['Norris','Piastri','Russell'],[79.327,79.436,79.44],'The fastest lap combines three sectors. Russell made the fastest start among these three but finished third.'),
   metric('Sector 1','Time in seconds',['Norris','Piastri','Russell'],[26.492,26.407,26.296],'Norris trailed Piastri by 85 milliseconds after the opening sector.'),
   metric('Sector 2','Time in seconds',['Norris','Piastri','Russell'],[26.579,26.643,26.844],'Norris recovered 64 milliseconds. Piastri still led by 21 milliseconds.'),
-  metric('Sector 3','Time in seconds',['Norris','Piastri','Russell'],[26.256,26.386,26.3],'A 130 millisecond gain in the final sector turned that deficit into a 109 millisecond win.')
+  metric('Sector 3','Time in seconds',['Norris','Piastri','Russell'],[26.256,26.386,26.3],'Norris gained 130 milliseconds in the final sector and finished 109 milliseconds ahead of Piastri in qualifying.')
 ])
 study('apexlab','How different are the reference laps?','2024 OpenF1 qualifying. Seven comparison laps at Monza and five at Silverstone. Gaps are observations, not setup prediction errors.',[
   metric('Lap gap','Mean absolute difference from reference in ms',['Monza','Silverstone'],[302,375],'Subtract the fastest time from each other lap. Average those gaps to see the scale of differences the setup model tries to explain.'),
@@ -121,8 +121,8 @@ study('transit','What survives cleaning the light curve?','One archived Kepler q
   metric('Orbit','Published period in days',stars,[2.47063,3.5484657,2.20474,4.8854892],'Fold the observations at a trial period. When repeated dips line up, the planet becomes easier to spot. These are catalog values for comparison.')
 ],'Kepler snapshot')
 study('pitchvision','What can the tracker see?','Offline evaluation on the last 110 frames of a sampled SoccerTrack clip. Matches require a location within eight pixels. The first 40 frames informed tuning.',[
-  metric('Position checks','Labeled player positions',['Matched','Missed'],[2332,88],'Of 2,420 labeled positions the tracker located 2,332. That measures position detection, not whether a suggested pass was good.',2420),
-  metric('Quality','Detection rates (%)',['Precision','Recall'],[93.9,96.4],'Precision asks how often detections are real. Recall asks how many players were found. Ten identity changes show that finding a player is easier than tracking the same person.',100)
+  metric('Position checks','Labeled player positions',['Matched','Missed'],[2332,88],'Of 2,420 labeled positions, the tracker located 2,332. That measures position detection, not whether a suggested pass was good.',2420),
+  metric('Quality','Player detection rates (%)',['Precision','Recall'],[93.9,96.4],'Precision asks how often detections are real. Recall asks how many players were found. Ten identity changes show that finding a player is easier than tracking the same person.',100)
 ])
 study('flowcam','What counts as a crossing?','Offline audit of 300 predecoded frames. Camera direction describes movement on the image. These counts lack independent traffic labels.',[
   metric('Direction','Estimated crossings',['Down','Up'],[35,61],'Count a track only when it changes sides of a line. A vehicle visible for several frames should still contribute one crossing.'),
@@ -133,8 +133,8 @@ study('querydesk','Which rows reach the report?','NYC 311 transportation extract
   example('March 6','1,061 total requests','437 signal reports','Restrict the day’s full count to one complaint type. Check that a subgroup never exceeds the total before using the chart.')
 ])
 study('money-planner','Why does paying a bill leave spending room unchanged?','Fictional example ledger. Each change starts with the same opening balance.',[
-  metric('Cash','Account balance after each choice',['Opening','Pay phone','Buy coffee'],[1294,1266,1289.5],'Both payments reduce cash. The phone bill costs 28 and coffee costs 4.50.'),
-  metric('Available','Cash after commitments',['Opening','Pay phone','Buy coffee'],[594,594,589.5],'The phone bill was already reserved. Paying it reduces cash and the commitment by the same amount. Coffee comes out of unreserved money.')
+  metric('Cash','Account balance after each choice (USD)',['Opening','Pay phone','Buy coffee'],[1294,1266,1289.5],'Both payments reduce cash. The phone bill costs $28 and coffee costs $4.50.'),
+  metric('Available','Cash after commitments (USD)',['Opening','Pay phone','Buy coffee'],[594,594,589.5],'The phone bill was already reserved. Paying it reduces cash and the commitment by the same amount. Coffee comes out of unreserved money.')
 ],'Worked example')
 study('touchline','When should a goal count?','Recorded match example at 80:41. Event timestamps and tracking positions share a 25-frame-per-second clock.',[
   metric('Before shot','Score before the goal',['Home','Away'],[2,2],'Home 6 recovers the ball. The pass sequence goes through 5, 3 and 13 to 12. Keep the score level until the shot event finishes.',3),
@@ -186,7 +186,7 @@ function plot(id,i){
   const {values,labels,unit,scale,from,to,lesson}=item
   const lab=document.querySelector('.lab')
   for(const b of lab.querySelectorAll('[data-chart]'))b.setAttribute('aria-pressed',+b.dataset.chart===i)
-  const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:6})
+  const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:7})
   const rows=values?`<div class="labUnit">${unit}</div>${values.map((n,k)=>`<div class="reading">
     <span>${labels[k]}</span><i aria-hidden="true"><em style="--score:${n/(scale||Math.max(...values))*100}%;--row:${k}"></em></i><strong>${format(n)}</strong>
     </div>`).join('')}`:`<div class="steps"><strong>${from}</strong><svg aria-hidden="true" viewBox="0 0 85 20"><path d="M1 10h80m-9-8 9 8-9 8"/></svg><strong>${to}</strong></div>`

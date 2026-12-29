@@ -5,7 +5,7 @@ window.operationsCases = {
     "decision": "Two local clients select tools on one MCP server. The server validates the OAuth access token. Reading a report requires both the read scope and an assignment to that report.",
     "technical": "I enforced authorization on the server so a model’s tool choice cannot grant access. That adds a per-request check and makes the assignment list part of the security boundary.",
     "product": "The client with list access could see its assigned report name but could not read its contents. Two of five calls succeeded. The login-only comparison is hypothetical.",
-    "inspect": "Compare Tool calls with Code reuse. One checks report access, the other checks whether a sign-in code works twice.",
+    "inspect": "Compare Tool calls with Code reuse. The first checks report access. The second checks whether a sign-in code works twice.",
     "stack": [
       "OAuth",
       "MCP",
@@ -140,7 +140,7 @@ window.operationsCases = {
     "title": "Does the citation survive an edit?",
     "intro": "I built a retrieval system that lets readers check a generated answer against the current revision of a manual.",
     "decision": "I built a retrieval-augmented generation (RAG) pipeline that masks common sensitive patterns and splits manuals by section. Role filtering precedes retrieval. Reciprocal rank fusion combines BM25 and MiniLM results before a cross-encoder reranks up to 20 passages.",
-    "technical": "The cross-encoder scores each question and passage together, adding a model pass. On 16 known questions, reranking raised top-ranked passages containing the expected phrase from 13 to 16. That score measures retrieval alone.",
+    "technical": "The cross-encoder scores each question and passage together, adding a model pass. Reranking increased the number of questions whose first result contained the expected phrase from 13 to 16 out of 16. That score measures retrieval alone.",
     "product": "Reusing embeddings for unchanged passages saves work on edits, but citations still need fresh line numbers. Readers can inspect the source or get an abstention. The local role switch demonstrates filtering and supplies no authentication.",
     "inspect": "Open Compare splits to hold ranking constant. Then check By section to isolate the effect of reranking.",
     "stack": [
@@ -171,7 +171,7 @@ window.operationsCases = {
     "intro": "Support engineers can trace a proposed reply from the ticket to its evidence before approving or escalating it.",
     "decision": "I route benchmark questions to calculations and manual questions to retrieval. If Qwen fails to supply a verifiable quote, the system tries extracting a source sentence. An unresolved case can be escalated but cannot be approved.",
     "technical": "Matching a draft against the source catches invented quotes but can reject valid paraphrases. Extracting a sentence recovers some failures. A verbatim match still cannot establish whether the passage answers the question.",
-    "product": "The reviewer could approve a sourced 256-token limit. The missing GPU price required escalation. This adds a human step but keeps unsupported replies out of the approval path. The demo records decisions locally and sends nothing.",
+    "product": "The reviewer could approve a sourced 256-token limit. The missing GPU price required escalation. This adds a human step but keeps unsupported replies out of the approval path. The local app records the decision without sending a reply.",
     "inspect": "Compare Fallback and Escalation. Why can an operator approve the prompt limit but not the GPU price?",
     "stack": [
       "Python",
