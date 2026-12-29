@@ -41,8 +41,8 @@ scene.innerHTML=`<div class="darkroom">
   </div>
   <div class="filmCopy">
     <div class="kicker">02 / About me</div><div class="exposure" aria-live="polite"></div>
-    <div class="contactStrip"><p>Choose a frame to meet another side of me.</p>
-    <div class="proofs">${negatives.map(([tag,,,,,key,caption])=>`<button class="${key}" aria-label="${tag}"><i class="photoBackdrop"></i><small>${caption}</small></button>`).join('')}</div></div>
+    <div class="contactStrip"><p id="frameHint">Four sides of me. <strong>Pick a frame.</strong></p>
+    <div class="proofs" role="group" aria-labelledby="frameHint">${negatives.map(([tag,,,,,key,caption])=>`<button class="${key}" aria-label="${tag}"><i class="photoBackdrop"></i><small>${caption}</small></button>`).join('')}</div></div>
   </div>
 </div>
 <div class="bioDetails">
@@ -81,7 +81,19 @@ lightBox.onpointerdown=event=>{
     lightBox.onpointermove=lightBox.onpointerup=lightBox.onlostpointercapture=null
   }
 }
-const selectPortrait=connectButtons($$('.proofs button'),i=>{
+const frames=$$('.proofs button')
+if(canMove()){
+  const hint=new IntersectionObserver(([entry])=>{
+    if(entry.intersectionRatio<.8)return
+    hint.disconnect()
+    if(!canMove()||$('.proofs').matches(':focus-within'))return
+    frames.forEach((button,i)=>button.animate([
+      {translate:'0 0'},{translate:'0 -5px'},{translate:'0 0'}
+    ],{duration:440,delay:i*95,easing:'ease-in-out'}))
+  },{threshold:.8})
+  hint.observe($('.proofs'))
+}
+const selectPortrait=connectButtons(frames,i=>{
   const [subject,title,copy,target,action,key]=negatives[i]
   lightBox.className='lightbox '+key
   $('.filmLabel span').textContent='AA / 35 MM  ·  '+num(i)

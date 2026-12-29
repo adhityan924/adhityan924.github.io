@@ -1,10 +1,38 @@
-.theme7{--acid:#cdff39}
+.theme7{
+  --acid:#cdff39;
+  --caption:clamp(13px,.95vw,16px);
+  --label:clamp(14px,1.06vw,18px);
+  --reading:clamp(16px,1.22vw,22px);
+  --action:clamp(16px,1.3vw,22px)
+}
+.theme7 article,.theme7 #About{font-size:var(--reading)}
+.theme7 .heading>div>h2{font-size:clamp(38px,5.2vw,110px)}
+.theme7 :is(.heading .cv,.more,.go,.expand,.chips button,.sceneLink){font-size:var(--label);min-height:44px}
+.theme7 :is(.tags span,.engineering small,.folio .selector small,.projectInfo small){font-size:var(--caption);line-height:1.4}
+.theme7 .social a,.theme7 .byline a,.theme7 .offTrack{min-height:44px}
+.theme7 .social{font-size:var(--action)}
+.theme7 .byline{font-size:var(--label);flex-wrap:wrap;gap:8px 16px}
+.theme7 .v7 .storyPlay,.theme7 .v7 .primary,.theme7 .smallmenu{font-size:clamp(14px,1.14vw,20px);min-height:44px}
+.theme7 .v7 aside p{font-size:clamp(14px,1.16vw,21px);line-height:1.4}
+.theme7 .v7 .eyebrow{font-size:var(--caption)}
+.theme7 #About .filmLabel{font-size:var(--caption);padding:.75em;letter-spacing:.035em}
+.theme7 .v7 .cv{font-size:clamp(14px,1.12vw,20px)}
+.theme7 .count{font-size:var(--label)}
+.theme7 .v7 footer.stripFilm a{font-size:clamp(13px,1.22vw,24px)}
+.theme7 #About .contactStrip p{font-size:clamp(17px,1.35vw,22px);letter-spacing:-.025em;line-height:1.35;margin:0 0 12px}
+.theme7 .contactStrip strong{font-weight:650}
+#About .proofs button{min-height:48px;transition:transform .22s,box-shadow .22s}
+#About .proofs button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--acid)}
+#About .proofs button:focus-visible{outline:3px solid #151711;outline-offset:3px}
+@media(hover:hover){
+  #About .proofs button:hover{transform:translateY(-4px);box-shadow:0 5px 10px #15171122}
+}
 #About{--acid:#cdff39}
 .theme7 #About{background:#e9e8df;padding-block:clamp(50px,6vw,120px);overflow:clip}
 .theme7 #About .darkroom{padding-top:0}
 .theme7 #About .kicker,.theme7 #About .bioDetails small{font:500 .82em/1.35 monospace;text-transform:uppercase;letter-spacing:.09em;color:#45473d}
 #About .exposure>small{display:none}
-#About .proofs small{z-index:1;background:#151711;letter-spacing:.04em}
+#About .proofs small{z-index:1;background:#151711;font-size:var(--caption);letter-spacing:.025em;font-weight:650;padding:.3em .5em}
 #About:has(.proofs .speed[aria-pressed=true]) .offTrack{display:none}
 .theme7 #About .exposure h2{margin:.16em 0 .22em}
 .theme7 #About .exposure p{max-width:43ch;font-size:clamp(16px,1.32vw,23px)}
@@ -19,8 +47,8 @@
 .impact div{display:flex;gap:1.3em;align-items:center;flex:1}
 .impact b{font:400 clamp(38px,4.7vw,94px)/1 A}
 .impact span{max-width:14ch;font-size:1em;line-height:1.25}
-.impact small{display:block;margin-top:.5em;font:500 clamp(10px,.8vw,14px)/1.3 monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
-#Expertise .principle{max-width:55ch;letter-spacing:-.04em;font-size:clamp(20px,2vw,36px);line-height:1.35;margin:-.25em 0 1.8em}
+.impact small{display:block;margin-top:.5em;font:500 var(--caption)/1.3 monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+#Expertise .principle{max-width:55ch;letter-spacing:-.028em;font-size:clamp(18px,1.72vw,28px);line-height:1.42;margin:0 0 1.35em;text-wrap:pretty}
 #Contact{isolation:isolate;overflow:hidden}
 .farewell{position:absolute;right:6vw;top:10%;width:21vw;aspect-ratio:1;overflow:hidden;border-radius:50%;background:var(--acid);z-index:-1}
 .farewell img{position:absolute;top:5%;height:131%;left:50%;translate:-50%;filter:grayscale(1) contrast(1.1)}
@@ -66,6 +94,7 @@
   .developing #top :is(header,h1){opacity:var(--title)}
   .developing .opening #About{position:sticky;top:0;margin-top:calc(-1 * var(--run));transform:none;background:transparent;opacity:1;pointer-events:none}
   .developing #About .lightbox{pointer-events:var(--touch);clip-path:circle(var(--iris) at 50% 50%)}
+  .theme7 #About .filmGuide{padding-top:35vw}
   .theme7 #About .lightbox{border-width:1.2em;box-shadow:0 0 0 .32em #151711}
   .theme7 #About .lightbox:before,.theme7 #About .lightbox:after{height:.62em}
   .theme7 #About .lightbox:before{top:-.91em}
@@ -101,12 +130,20 @@
 @media(max-width:800px){
   .theme7 #About .filmCopy{flex-direction:column;gap:14px}
   .theme7 #About .contactStrip{order:-1;padding:0;margin:0 0 10px;border:0}
-  .theme7 #About .contactStrip p{font-size:13px;margin-bottom:8px}
+  .theme7 .heading{flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .theme7 .heading>div>h2{font-size:clamp(38px,10vw,52px)}
+  .theme7 .folio .projectInfo p{font-size:var(--reading)}
+  .theme7 .social{gap:4px 20px;margin:24px 0}
+  .theme7 .roleList button{font-size:19px}
+  .theme7 .roleList small{font-size:var(--label)}
+  .theme7 .folio .selector button{font-size:clamp(18px,5.5vw,28px);min-height:48px;gap:12px}
+  .theme7 .folio .projectInfo a span b{font-size:14px}
+  .theme7 .bioDetails .school{font-size:16px}
+  .theme7 .bioDetails .school span{font-size:14px}
+  .theme7 .bioDetails .school time{font-size:13px}
   .theme7 #About .darkroom{gap:20px}
   .theme7 #About .exposure h2{margin:.24em 0}
   .bioDetails{grid-template-columns:1fr;gap:40px;padding-top:28px}
-  .bioDetails .school{font-size:14px}
-  .bioDetails .school time{font-size:11px}
   .impact{margin-bottom:1.8em}
   .impact b{font-size:clamp(28px,8vw,48px)}
   #Contact .hello{max-width:70%}
@@ -114,10 +151,12 @@
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  #About .proofs button,#About .proofs .photoBackdrop,.domainTabs i,.pipeline .diagram g{transition:none}
+  #About .proofs button:hover{transform:none}
   .chapterRail,.chapterButton,.railLinks,.chapterRail span{transition:none}
 }
 
-.theme7 .heading>div>small{display:block;margin-bottom:12px;letter-spacing:.09em;font:500 clamp(12px,.93vw,16px)/1.35 monospace;text-transform:uppercase}
+.theme7 .heading>div>small{display:block;margin-bottom:12px;letter-spacing:.09em;font:500 var(--caption)/1.35 monospace;text-transform:uppercase}
 #roleDetail .roleDate{display:block;font:500 13px/1.4 monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--faint)}
 #roleDetail h3{margin-top:.45em}
 .roleOutcome{display:flex;align-items:center;gap:.6em;font:400 clamp(26px,3.1vw,62px)/1.08 A;letter-spacing:-.015em;border-bottom:1px solid var(--edge);padding:.48em 0}
@@ -133,9 +172,15 @@
   main#top.v7{min-height:100svh}
   .v7 .cover .cv{position:relative}
   .v7 .cover .cv:before{content:"";position:absolute;inset:-11px 0}
-  .v7 .cover{--photo:min(86vw,40svh,420px);--start:min(18vw,9svh);min-height:calc(var(--start) + var(--photo) + clamp(224px,65vw,280px))}
+  .v7 .cover{--photo:min(86vw,40svh,420px);--start:min(18vw,9svh);min-height:calc(var(--start) + var(--photo) + max(244px,32vw + 132px))}
   .v7 .cover .face{height:var(--photo);top:var(--start)}
   .v7 .storyPlay{top:calc(var(--start) + var(--photo) - 34px);bottom:auto;min-height:44px}
+}
+@media(max-width:380px){
+  .theme7 #About .filmLabel{font-size:12px;gap:8px;padding:8px;letter-spacing:.01em}
+  .theme7 .v7 .eyebrow{font-size:12px;letter-spacing:.03em}
+  .theme7 .v7 .primary{padding-inline:12px}
+  .theme7 .v7 .cover aside{width:39%}
 }
 @media(max-width:355px){
   .v7 header .brand{font-size:14px;white-space:nowrap;gap:5px}
@@ -159,7 +204,12 @@
   #Archive .chips select{grid-column:1/-1;min-height:44px;font-size:16px}
   #Archive .results a{grid-template-columns:1fr 16px;gap:8px}
   #Archive .results a>span{grid-row:3;grid-column:1/-1}
-  #Archive .discipline{grid-row:2;grid-column:1/-1;max-width:none;font-size:13px;font-weight:600}
+  #Archive .discipline{grid-row:2;grid-column:1/-1;max-width:none;font-weight:600}
+  #Archive .results a strong{font-size:18px}
+  #Archive .results a span{font-size:15px}
+  #Archive .results a em{font-size:14px}
+  #Archive .results .labLink{font-size:12px}
+  #Archive .chips button{padding-inline:10px}
   #Archive .results a>svg{grid-column:2;grid-row:1}
   .theme7 .folio .projectInfo a span{align-items:start;line-height:1.35}
 }

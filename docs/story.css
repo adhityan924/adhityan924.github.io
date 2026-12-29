@@ -63,7 +63,7 @@
 .metricArt div{text-align:center}
 .metricArt s{font-size:clamp(14px,1.5vw,25px);color:#b4b4ac}
 .metricArt strong{display:block;font:400 min(6.1vw,9vh)/1.35 A;letter-spacing:-.03em}
-#story .metricArt .caption{max-width:20ch;font-size:min(.85vw,1.33vh);margin:auto}
+#story .metricArt .caption{max-width:20ch;font-size:clamp(12px,min(.95vw,1.6vh),18px);margin:auto}
 .filmSchool{background:var(--acid);color:var(--black)}
 #story :is(.filmSchool,.outro) :is(.caption,h2 i){color:inherit}
 .degrees a{display:block;width:100%}
@@ -129,7 +129,7 @@
   .filmIntro,.outro{justify-content:end;gap:5vh}
   .metricArt{align-self:center;width:min(93vw,42vh);flex-shrink:0}
   .metricArt strong{font-size:min(10vw,5vh)}
-  #story .metricArt .caption{font-size:9px;max-width:16ch}
+  #story .metricArt .caption{font-size:12px;max-width:16ch}
   .jobReel{justify-content:space-between;font-size:13px}
   #story .degrees h3{font-size:7vw}
   .project:before{clip-path:polygon(0 64%,100% calc(64% - 14vw),100% 100%,0 100%)}
@@ -162,9 +162,9 @@
 @media(max-height:660px){
   .stillFrame{justify-content:safe center;overflow:hidden auto;padding-block:calc(var(--bar) + 12px)}
   .jobReel{display:none}
-  #story .caption{font-size:10px}
+  #story .caption{font-size:12px}
   .metricArt{width:min(46vw,63vh)}
-  #story .metricArt .caption{font-size:8px}
+  #story .metricArt .caption{font-size:11px}
   .filmHead div{display:none}
   .portraitPrint{width:min(66vw,32vh);align-self:center}
 }
@@ -249,7 +249,7 @@ b.institution{display:grid;place-items:center;font:750 calc(var(--size,44px)*.65
 .flightHeader,.flyControl,.flyTabs,.flightReview label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .flightHeader{justify-content:space-between}
 .flightReview h3{font-size:clamp(22px,2vw,34px);letter-spacing:-.045em}
-.flightReview select,.flyTabs button,.flyControl button{font:inherit;font-size:14px;border:1px solid #ffffff50;color:inherit;background:#252821;border-radius:30px;padding:.6em .88em}
+.flightReview select,.flyTabs button,.flyControl button{font:inherit;font-size:14px;min-height:44px;border:1px solid #ffffff50;color:inherit;background:#252821;border-radius:30px;padding:.6em .88em}
 .flyTabs{margin-block:1em}
 .flyTabs button[aria-pressed=true],.flyControl button{color:#141510;background:var(--lit)}
 .flightGrid{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
@@ -272,7 +272,8 @@ b.institution{display:grid;place-items:center;font:750 calc(var(--size,44px)*.65
   .flightGrid{grid-template-columns:100%;gap:18px}
   .flyTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .flyTabs button:last-child{grid-column:1/-1}
-  .flyTabs button{padding:.65em .1em;font-size:13px}
+  .flyTabs button{padding:.6em .1em}
+  .flightReview select{font-size:16px}
   .flightReview label input{flex-basis:100%}
 }
 

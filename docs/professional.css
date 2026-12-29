@@ -58,6 +58,7 @@
 .theme6 .roleList button,.theme6 .engineering h3{font-family:P}
 .theme6 .pipeline div,.theme6 .domainTabs button,.theme6 .evidenceShot{display:block;position:relative;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:9px}
 .theme6 .domainTabs button[aria-pressed=true]{background:#ffc068;color:var(--ink)}
+.theme7 .roleList small{font-size:var(--caption)}
 .theme7 .roleList button[aria-pressed=true]{background:#cdff39;padding-inline:.6em}
 .theme7 .pipeline div{background:#181817;color:var(--paper)}
 .theme7 .pipeline small{color:#cdff39}
@@ -112,6 +113,25 @@
 }
 @media(prefers-reduced-motion:reduce){.pipeline div:after{animation:none!important}}
 .domainTabs{position:relative;gap:.55em 1.9em}
+.theme7 .domainTabs{display:grid;grid-template-columns:repeat(9,auto);gap:0 8px;align-items:stretch;border-block:1px solid var(--edge)}
+.theme7 #Expertise .domainTabs button{min-height:52px;color:#464841;font-size:var(--action);font-weight:540;line-height:1.18;letter-spacing:-.025em;text-wrap:balance;padding:10px 8px;transition:background .2s,color .2s}
+.theme7 #Expertise .domainTabs button:is(:hover,:focus-visible){background:#1517110b;color:var(--ink)}
+.theme7 #Expertise .domainTabs button[aria-pressed=true]{background:var(--acid);color:var(--ink)}
+.theme7 .domainTabs i{height:3px}
+.theme7 .pipeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+.theme7 .pipeline div{min-width:0}
+.theme7 .pipeline button{font-size:var(--action);line-height:1.25;font-weight:520;letter-spacing:-.02em;text-wrap:balance}
+.theme7 #stepResult{font-size:var(--reading);line-height:1.5}
+@media(max-width:1100px){
+  .theme7 .domainTabs{grid-template-columns:repeat(3,1fr);gap:4px 8px}
+  .theme7 #Expertise .domainTabs button{border-bottom:1px solid var(--edge)}
+}
+@media(max-width:520px){
+  .theme7 .domainTabs{gap:4px}
+  .theme7 #Expertise .domainTabs button{font-size:clamp(14px,4.1vw,16px);padding:6px 2px}
+  .theme7 .pipeline button{font-size:clamp(13px,3.65vw,16px);padding:12px 2px;gap:8px}
+  .theme7 .pipeline .diagram{width:clamp(32px,10vw,42px)}
+}
 #Expertise .domainTabs button{border:none;background:none;color:var(--faint);border-radius:0;box-shadow:none;padding:.55em .1em;transform:none}
 #Expertise .domainTabs button[aria-pressed=true]{color:var(--accent);font-weight:620}
 .domainTabs i{position:absolute;left:0;top:0;pointer-events:none;background:var(--accent);height:2px;transition:transform .36s cubic-bezier(.2,.85,.23,1),width .36s}
