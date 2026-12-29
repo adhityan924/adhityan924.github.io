@@ -20,15 +20,26 @@ const featuredStudies=[...agentWorks,'callbench','fraudlens','relay','strata','d
 const published=new Set([...featuredStudies,'day-planner','money-planner','fieldwork','tracegraph','querydesk','quantlab',
   'mesh','resonance','fabric','flowcam','evallab','harbor','fireline','transit','dispatch','current',
   'incident-assistant','splitline','descent','touchline','signal','apexlab'])
-const demos={callbench:'callbench/',coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
+const experiences={
+  callbench:{format:'Recorded run',action:'Inspect saved predictions',path:'callbench/'},
+  coil:{format:'Browser simulation',action:'Try Snake policies',path:'coil/web/'},
+  downrange:{format:'Browser simulation',action:'Run landing simulator',path:'downrange/web/'},
+  orbitwatch:{format:'Interactive replay',action:'Replay saved orbits',path:'orbitwatch/'},
+  pitchvision:{format:'Interactive replay',action:'Replay tracked positions',path:'pitchvision/web/'}
+}
+for(const id of agentWorks){
+  experiences[id]={format:'Recorded run',action:'Inspect recorded run',path:'agent-works/#'+id}
+}
+const formatOf=p=>p.repo?'GitHub only':experiences[p.id]?.format||'Visual study'
+function launch(p){
+  const experience=experiences[p.id]
+  return experience?external(experience.action,'https://adhityan924.github.io/'+experience.path):''
+}
 const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
 function projectLinks(p){
   if(!published.has(p.id))return ''
-  const suite=agentWorks.includes(p.id)
-  const path=suite?'agent-works/#'+p.id:demos[p.id]
-  const source=suite?'agent-works/tree/main/'+p.id:p.id
-  const demo=path?external(suite?'Inspect recorded run':'Open live demo','https://adhityan924.github.io/'+path):''
-  return `<div class="studyLinks">${demo}${external('View source on GitHub',github+'/'+source)}</div>`
+  const source=agentWorks.includes(p.id)?'agent-works/tree/main/'+p.id:p.id
+  return `<div class="studyLinks">${launch(p)}${external('View source on GitHub',github+'/'+source)}</div>`
 }
 const topic=p=>`${p.domain} / ${p.field}`
 const art=(i,kind='film')=>`<span aria-hidden="true" class="artwork ${kind} pos${i}"></span>`
@@ -64,7 +75,8 @@ function choose(i){
   }
   if(v===7){
     info.setAttribute('aria-live','polite')
-    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span><strong>${p.name}</strong><b>Read case study ${ne}</b></span></a><small>${topic(p)}</small><p>${p.intro}</p>${skills(p)}`
+    const action=launch(p)
+    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span><strong>${p.name}</strong><b>Read case study ${ne}</b></span></a><small>${topic(p)} · ${formatOf(p)}</small><p>${p.intro}</p>${action?`<div class="studyLinks">${action}</div>`:""}${skills(p)}`
   }
   else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p,p.name+" interface")}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
   else info.innerHTML=intro(p)
@@ -79,6 +91,7 @@ root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
 <section id="Archive" tabindex="-1">${head('02 / Directory','All projects','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
 <div class="chips"><select aria-label="Domain" id="domain"><option value="">All domains</option></select>
 <select aria-label="Technical field" id="field"><option value="">All technical fields</option></select>
+<select aria-label="Project format" id="format"><option value="">All formats</option></select>
 <button id="onGitHub" aria-pressed="false">Public code only</button><button data-reset hidden>Clear filters</button></div>
 <div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
 <section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
@@ -98,12 +111,13 @@ const repositoryDetails={
   huggingfacecode:{domain:'Research',field:'Natural language processing',stack:['Python','Transformers','PyTorch','Jupyter']},
   'Multivariate-time-series-auto-labeling-agent':{domain:'Research',field:'AI agents',stack:['Python','LangChain','FastAPI','ChromaDB','NumPy']}
 }
-const allRows=[...featuredStudies.map(find),...labs.filter(p=>!featuredStudies.includes(p.id)),...repositories.filter(([,,repo])=>v!==7||repo!=='resume-analyzer')
+const directoryIds=[...new Set([...primaryIds,...featuredStudies])]
+const allRows=[...directoryIds.map(find),...labs.filter(p=>!directoryIds.includes(p.id)),...repositories.filter(([,,repo])=>v!==7||repo!=='resume-analyzer')
   .map(([name,subject,repo])=>({name,subject,repo,...repositoryDetails[repo]}))]
-const domain=$('#domain'),field=$('#field'),onGitHub=$('#onGitHub')
+const domain=$('#domain'),field=$('#field'),formatFilter=$('#format'),onGitHub=$('#onGitHub')
 let expanded=false
-for(const select of [domain,field]){
-  const options=[...new Set(allRows.map(p=>p[select.id]))].sort()
+for(const select of [domain,field,formatFilter]){
+  const options=[...new Set(allRows.map(p=>select===formatFilter?formatOf(p):p[select.id]))].sort()
   for(const value of options)select.add(new Option(value,value))
   select.onchange=()=>{expanded=false;list()}
 }
@@ -114,14 +128,14 @@ onGitHub.onclick=()=>{
 }
 const archiveSearch=$('#Archive input[type=search]')
 function resetArchive(){
-  domain.value=field.value=archiveSearch.value=''
+  domain.value=field.value=formatFilter.value=archiveSearch.value=''
   onGitHub.setAttribute('aria-pressed','false')
   expanded=false
   list()
 }
 const projectLink=p=>p.repo?`href="${github}/${p.repo}" target="_blank" rel="noopener"`:`href="#case/${p.id}"`
 function matchesStudy(p,term){
-  const text=[p.name,p.subject,topic(p),p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
+  const text=[p.name,p.subject,topic(p),formatOf(p),p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
   if(term.length<=3&&/^[a-z0-9]+$/.test(term))return text.split(/[^a-z0-9]+/).includes(term)
   return text.includes(term)
 }
@@ -130,11 +144,12 @@ function list(){
   const publishedOnly=onGitHub.getAttribute('aria-pressed')==='true'
   const filtered=allRows.filter(p=>(!domain.value||domain.value===p.domain)
     &&(!field.value||field.value===p.field)
+    &&(!formatFilter.value||formatFilter.value===formatOf(p))
     &&(!publishedOnly||p.repo||published.has(p.id))&&matchesStudy(p,q))
-  $('.chips [data-reset]').hidden=!(domain.value||field.value||publishedOnly||q)
+  $('.chips [data-reset]').hidden=!(domain.value||field.value||formatFilter.value||publishedOnly||q)
   const visible=expanded?filtered:filtered.slice(0,6)
   $('.count').textContent=filtered.length===1?'1 result':visible.length===filtered.length?`${filtered.length} results`:`${visible.length} of ${filtered.length} results`
-  $('.results').innerHTML=visible.map(p=>`<a ${projectLink(p)}><strong>${p.name}<br><span class="labLink">${p.repo?'GitHub':'Case study'}</span></strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
+  $('.results').innerHTML=visible.map(p=>`<a ${projectLink(p)}><strong>${p.name}<br><span class="labLink">${formatOf(p)}</span></strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
   $('.expand').hidden=filtered.length<=6
   $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
 }
@@ -151,22 +166,35 @@ function paintDialog(html){
   panel.scrollTop=0
   panel.querySelector('.close').focus({preventScroll:true})
 }
+const studyGroups=[
+  ['agentops','evallab','strata','relay','mesh','fabric','harbor','incident-assistant'],
+  ['access','recall','daily','forge'],
+  ['feedback','callbench','fraudlens','tracegraph'],
+  ['downrange','coil','descent','resonance'],
+  ['pitchvision','touchline','flowcam'],
+  ['orbitwatch','transit','meridian','fireline'],
+  ['signal','quantlab','fieldwork'],
+  ['apexlab','splitline'],
+  ['querydesk','dispatch','current'],
+  ['day-planner','money-planner']
+]
 function showCase(p){
   current=p
   const inStory=$('#story')?.open
-  const next=labs[(labs.indexOf(p)+1)%labs.length]
-  const caption=p.id==='fraudlens'?'Held-out evaluation':['splitline','descent','evallab'].includes(p.id)?'Earlier interface':'Overview'
+  const group=studyGroups.find(ids=>ids.includes(p.id))
+  const next=group&&find(group[(group.indexOf(p.id)+1)%group.length])
+  const caption=p.id==='fraudlens'?'Evaluation screenshot':['splitline','descent','evallab'].includes(p.id)?'Earlier screenshot':'Screenshot'
   const image=p.images.Overview
   const overview=image?`<a class="shot" href="media/${image}" target="_blank" rel="noopener">
     <span><small>${caption}</small>Full image ${ne}</span><img src="media/${image}" alt="${p.name} ${caption.toLowerCase()}"></a>`:''
-  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${comparison(p)}${projectLinks(p)}${skills(p)}
+  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)} · ${formatOf(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${projectLinks(p)}${comparison(p)}${skills(p)}
   <div class="notes">
     <div><h3>Architecture</h3><p>${p.decision}</p><small>${p.mode}</small></div>
     <div><h3>Technical trade-off</h3><p>${p.technical}</p></div>
     <div><h3>Product trade-off</h3><p>${p.product}</p></div>
   </div>
   ${overview}
-  <div class="readerend"><button data-close>${inStory?'Back to story':'Return to portfolio'}</button>${inStory?'':goCase(next,'Next · '+next.name)}</div></section>`)
+  <div class="readerend"><button data-close>${inStory?'Back to story':'Return to portfolio'}</button>${inStory||!next?'':goCase(next,'Related · '+next.name)}</div></section>`)
   if(inStory)panel.querySelector('.close').setAttribute('aria-label','Close study and return to story')
   if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.lab'))
   plot(p.id,0)

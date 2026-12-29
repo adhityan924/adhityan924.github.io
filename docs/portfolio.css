@@ -110,8 +110,8 @@ article>section+section{border-top:1px solid var(--edge)}
 .folio .selector small{font:500 .3em monospace}
 .folio .projectInfo small{display:block;margin-top:2.2em;line-height:1.5}
 .folio .projectInfo strong{font-weight:600;font-size:1.1em}
-.folio .projectInfo a{display:block;background:#181818;color:white;padding:.75em;rotate:2deg;box-shadow:14px 14px #b0d839}
-.folio .projectInfo a>span:last-child{display:flex;padding:.94em .3em .3em;align-items:center;justify-content:space-between}
+.folio .projectInfo>a{display:block;background:#181818;color:white;padding:.75em;rotate:2deg;box-shadow:14px 14px #b0d839}
+.folio .projectInfo>a>span:last-child{display:flex;padding:.94em .3em .3em;align-items:center;justify-content:space-between}
 
 .search{display:flex;align-items:center;gap:.7em;border:1px solid var(--edge);border-radius:var(--r);padding:.85em 1em}
 .search:focus-within{outline:2px solid var(--accent)}
@@ -243,7 +243,7 @@ dialog:has(.mobileMenu){max-width:390px}
   .folio .selector{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .folio button{font-size:5.2vw;min-height:44px}
   .folio .selector small{font-size:10px}
-  .folio .projectInfo a{rotate:1deg;box-shadow:6px 6px #b0d839}
+  .folio .projectInfo>a{rotate:1deg;box-shadow:6px 6px #b0d839}
   .search{width:100%;margin-top:10px}
   .chips button,.tags span{font-size:12px}
   .chips button{min-height:40px}

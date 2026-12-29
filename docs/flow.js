@@ -156,6 +156,7 @@
     event.preventDefault()
     event.stopPropagation()
     if(rail.contains(link)&&event.detail)rail.classList.add('dismissed')
+    if(link.classList.contains('coverImpact'))$('.roleList button').click()
     go(target)
   },true)
   document.addEventListener('focusin',event=>{

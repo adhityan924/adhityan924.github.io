@@ -23,7 +23,7 @@
     field.oninput=()=>{
       const term=field.value.trim().toLowerCase()
       const hits=term?allRows.filter(p=>matchesStudy(p,term)):suggested
-      matches.innerHTML=hits.map(p=>`<a ${projectLink(p)}>${p.images?.Overview?photo(p):''}<span>${p.name}<small>${topic(p)}${p.repo?' · GitHub':''}</small></span>${ne}</a>`).join('')||'<p role="status">No projects found. Try a project name or a tool like Python.</p>'
+      matches.innerHTML=hits.map(p=>`<a ${projectLink(p)}>${p.images?.Overview?photo(p):''}<span>${p.name}<small>${topic(p)} · ${formatOf(p)}</small></span>${ne}</a>`).join('')||'<p role="status">No projects found. Try a project name or a tool like Python.</p>'
       matches.scrollTop=0
     }
     field.oninput()

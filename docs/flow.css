@@ -14,6 +14,18 @@
 .theme7 .byline{font-size:var(--label);flex-wrap:wrap;gap:8px 16px}
 .theme7 .v7 .storyPlay,.theme7 .v7 .primary,.theme7 .smallmenu{font-size:clamp(14px,1.14vw,20px);min-height:44px}
 .theme7 .v7 aside p{font-size:clamp(14px,1.16vw,21px);line-height:1.4}
+.coverImpact{display:flex;align-items:center;gap:.55em;margin:0 0 max(16px,1.25vw);min-height:44px;font-size:var(--label);line-height:1.25;font-weight:550}
+@media(min-width:671px){
+  .v7 .cover :is(a,button){scroll-margin-block-start:80svh}
+}
+@media(max-width:440px){
+  .coverImpact{display:block;line-height:1.2}
+  .coverImpact strong{display:table;margin-bottom:5px}
+  .coverImpact span{display:block}
+}
+.coverImpact strong{font:400 clamp(29px,2.6vw,52px)/1 A;box-shadow:inset 0 -.32em var(--acid)}
+.coverImpact span{max-width:10em;text-wrap:balance}
+.coverImpact:hover span,.coverImpact:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .theme7 .v7 .eyebrow{font-size:var(--caption)}
 .theme7 #About .filmLabel{font-size:var(--caption);padding:.75em;letter-spacing:.035em}
 .theme7 .v7 .cv{font-size:clamp(14px,1.12vw,20px)}
@@ -137,7 +149,7 @@
   .theme7 .roleList button{font-size:19px}
   .theme7 .roleList small{font-size:var(--label)}
   .theme7 .folio .selector button{font-size:clamp(18px,5.5vw,28px);min-height:48px;gap:12px}
-  .theme7 .folio .projectInfo a span b{font-size:14px}
+  .theme7 .folio .projectInfo>a span b{font-size:14px}
   .theme7 .bioDetails .school{font-size:16px}
   .theme7 .bioDetails .school span{font-size:14px}
   .theme7 .bioDetails .school time{font-size:13px}
@@ -172,7 +184,7 @@
   main#top.v7{min-height:100svh}
   .v7 .cover .cv{position:relative}
   .v7 .cover .cv:before{content:"";position:absolute;inset:-11px 0}
-  .v7 .cover{--photo:min(86vw,40svh,420px);--start:min(18vw,9svh);min-height:calc(var(--start) + var(--photo) + max(244px,32vw + 132px))}
+  .v7 .cover{--photo:min(86vw,40svh,420px);--start:min(18vw,9svh);min-height:calc(var(--start) + var(--photo) + max(264px,32vw + 132px))}
   .v7 .cover .face{height:var(--photo);top:var(--start)}
   .v7 .storyPlay{top:calc(var(--start) + var(--photo) - 34px);bottom:auto;min-height:44px}
 }
@@ -211,5 +223,5 @@
   #Archive .results .labLink{font-size:12px}
   #Archive .chips button{padding-inline:10px}
   #Archive .results a>svg{grid-column:2;grid-row:1}
-  .theme7 .folio .projectInfo a span{align-items:start;line-height:1.35}
+  .theme7 .folio .projectInfo>a span{align-items:start;line-height:1.35}
 }

@@ -15,7 +15,7 @@ const copy={
   3:'I build AI agents for security teams and the model servers behind them.',
   5:'I build AI systems for security analysts. Off the clock, I use race telemetry to understand Formula 1 strategy.',
   6:'I build AI tools with security teams, from the first customer interview to the production rollout.',
-  7:'I work with security analysts to build AI agents that investigate alerts.'
+  7:'I work with customers to build AI they can trust and control.'
 }
 if(v===3){
   $('.hero h1').innerHTML='Adhityan<br>Arvind<span>.</span>'
@@ -119,7 +119,7 @@ const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs bu
   const [,id,steps,decision]=domains[i]
   const project=find(id)
   const bench=expertise.querySelector('#workbench')
-  const imageLabel=id==='evallab'?'Earlier run':'Full image'
+  const imageLabel=id==='evallab'?'Earlier screenshot':'Screenshot'
   bench.innerHTML=`<div class="pipeline" aria-label="System flow">
     ${steps.map((step,j)=>`<div><button aria-controls="stepResult">${model(j)}${step}</button></div>`).join('')}
     </div>

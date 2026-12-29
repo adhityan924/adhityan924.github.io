@@ -35,7 +35,7 @@ const gallery = [['OrbitWatch','orbitwatch','Near-Earth asteroid tracking'],['Do
 page.innerHTML = `<header><span class="brand">${aa} ${home}</span>${links(['Work','Experience','About'])}${btn('Contact '+ne,'Contact','contact')}${menu}</header>
 <div class="cover"><h1>Adhityan</h1><img class="face" width="1800" height="1200" fetchpriority="high" alt="Adhityan Arvind" src="media/portrait-1800.png">
 <section><div class="eyebrow"><i></i>${place}</div><h2>Forward<br>Deployed<br>Engineer<span>.</span></h2>${btn('Selected work '+arrow)}</section>
-<aside><div class="about"><i aria-hidden="true"></i>At Alaris</div><p></p>${cv}</aside></div>
+<aside><p></p><a class="coverImpact" href="#Experience"><strong>${stats[0][0]}</strong><span>less triage time at ${stats[0][2]}</span></a>${cv}</aside></div>
 <footer class="stripFilm"></footer>`
 page.addEventListener('pointermove',e=>{
   if(reduced.matches||e.pointerType==='touch')return
