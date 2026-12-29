@@ -10,11 +10,16 @@ if(matchMedia('(max-width:800px)').matches&&performance.getEntriesByType('naviga
   if(location.hash)history.replaceState(null,'',location.pathname+location.search)
   const root=document.documentElement
   root.classList.add('reloadingCover')
-  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+  const inputs=['pointerdown','keydown','wheel','click']
+  function releaseCover(){
+    if(!root.classList.contains('reloadingCover'))return
+    for(const input of inputs)window.removeEventListener(input,releaseCover,true)
     root.classList.remove('reloadingCover')
     window.scrollTo({top:0,behavior:'instant'})
     history.scrollRestoration='auto'
-  }),{once:true})
+  }
+  for(const input of inputs)window.addEventListener(input,releaseCover,{capture:true,passive:true})
+  window.addEventListener('pageshow',()=>requestAnimationFrame(releaseCover),{once:true})
 }
 </script>
 <style>

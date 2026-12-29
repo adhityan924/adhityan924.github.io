@@ -55,7 +55,7 @@ Open [the local preview](http://127.0.0.1:3034/). Edit [flow.js](docs/flow.js) f
 
 At 390 × 844, tap the 70% result on the cover. Scroll back to the title without using the chapter menu, then refresh. The title should stay in place without flashing Experience. Repeat after scrolling down from the plain home URL. Open [Experience](https://adhityan924.github.io/#Experience) in a new tab to check direct navigation. Refresh [Relay](https://adhityan924.github.io/#case/relay) and check that the study stays open.
 
-After a phone refresh, tap the 70% result again. The section bar should show **03 Experience**. Check that the 17 story frames keep their text and buttons clear of playback controls in portrait and landscape. Pause on **Selected work**, turn reduced motion on and off, and check that all ten projects remain distinct.
+After a phone refresh, tap the 70% result again as soon as it appears, including on a slow connection. The section bar should show **03 Experience**. Check that the 17 story frames keep their text and buttons clear of playback controls in portrait and landscape. Pause on **Selected work**, turn reduced motion on and off, and check that all ten projects remain distinct.
 
 Try **RAG**, **KV cache**, **fine tuning** and **F1** in both search boxes. Check that the results include Strata, Relay, CallBench and Splitline respectively. In the directory, expand the unfiltered results with the keyboard. Focus should move to the seventh project. Open a filtered study, follow a related link and press Escape. Check the original filter, reading position, focus and browser title.
 
