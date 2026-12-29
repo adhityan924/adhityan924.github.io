@@ -60,42 +60,56 @@
     const remaining=positions[1]-scrollY
     const t=1-remaining/height
 
-    if(!canMove()||t<=0||t>=1||source.y<0||!source.w||!destination.w){
+    const mobile=compact.matches
+    const edge=windowBox.y+windowBox.h
+    if(!canMove()||t<=0||t>=1||source.y<0||!source.w||!destination.w||(mobile&&edge>=height)){
       document.body.classList.remove('developing')
       return
     }
-    const move=smooth(clamp(t/.66))
-    const reveal=smooth(clamp((t-.78)/.17))
+    const move=smooth(clamp(t/(mobile ? .58 : .66)))
+    const reveal=mobile ? smooth(clamp((t-.58)/.34)) : smooth(clamp((t-.78)/.17))
     document.body.classList.add('developing')
-    if(!compact.matches){
+    if(mobile){
+      const iris=smooth(clamp(t/.34))
+      page.style.setProperty('--title',1-smooth(clamp(t/.18)))
+      const travel=height-edge
+      const slide=travel*smooth(clamp((t-.18)/.64))
+      page.style.setProperty('--lift',-slide+'px')
+      page.style.setProperty('--cut',t<.18 ? '-80px' : edge+slide+'px')
+      scene.style.setProperty('--rise',travel-slide+'px')
+      scene.style.setProperty('--iris',iris*80+'%')
+      scene.style.setProperty('--finish',move===1 ? 1 : 0)
+    }else{
       page.style.setProperty('--lift',(height-remaining)+'px')
       scene.style.setProperty('--lift',-remaining+'px')
+      scene.style.setProperty('--rise',(1-move)*34+'px')
+      page.style.setProperty('--fade',1-smooth(clamp(t/.29)))
+      scene.style.setProperty('--fade',smooth(clamp((t-.17)/.28)))
+      scene.style.setProperty('--ink',smooth(clamp((t-.29)/.30)))
+      scene.style.setProperty('--finish',smooth(clamp((t-.66)/.12)))
     }
-    page.style.setProperty('--fade',1-smooth(clamp(t/.29)))
-    scene.style.setProperty('--fade',smooth(clamp((t-.17)/.28)))
-    scene.style.setProperty('--ink',smooth(clamp((t-.29)/.30)))
-    scene.style.setProperty('--finish',smooth(clamp((t-.66)/.12)))
     scene.style.setProperty('--reveal',reveal)
-    scene.style.setProperty('--rise',(1-move)*34+'px')
-    page.style.setProperty('--touch',t<.22?'auto':'none')
+    page.style.setProperty('--touch',mobile||t<.22?'auto':'none')
     scene.style.setProperty('--touch',t<.45?'none':'auto')
     const x=mix(source.x,destination.x,move)
     const settle=source.y<windowBox.y?smooth(clamp(t/.3)):move
     const y=mix(source.y,destination.y,settle)
     const h=mix(source.h,destination.h,move)
     const scale=h/source.h
-    const crop=smooth(clamp((t-.04)/.34))
+    const crop=mobile ? smooth(clamp(t/.22)) : smooth(clamp((t-.04)/.34))
     const edges=[windowBox.y-y,x+source.w*scale-windowBox.x-windowBox.w,
       y+h-windowBox.y-windowBox.h,windowBox.x-x]
     floating.style.transform=`translate3d(${x}px,${y}px,0) scale(${scale})`
     floating.style.clipPath='inset('+edges.map(v=>Math.max(0,v)*crop/scale+'px').join(' ')+')'
-    floating.style.opacity=1-reveal
-    floating.style.filter=`grayscale(1) contrast(${1.15+move*.05})`
-    if(compact.matches){
+    if(mobile){
+      floating.style.opacity=move===1 ? 0 : 1
+      floating.style.filter=`grayscale(${1-move}) contrast(${1.15-move*.15})`
       const bottom=100*(1-Math.max(0,edges[2])*crop/h)
-      const feather=30*(1-smooth(clamp((t-.18)/.24)))
+      const feather=30*(1-smooth(clamp((t-.08)/.13)))
       floating.style.maskImage=`linear-gradient(black ${bottom-feather}%,transparent ${bottom}%)`
     }else{
+      floating.style.opacity=1-reveal
+      floating.style.filter=`grayscale(1) contrast(${1.15+move*.05})`
       floating.style.maskImage=`linear-gradient(90deg,black ${67+move*34}%,transparent ${91+move*14}%)`
     }
   }

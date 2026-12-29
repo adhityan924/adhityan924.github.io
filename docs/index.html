@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if(matchMedia('(max-width:800px)').matches&&performance.getEntriesByType('navigation')[0]?.type==='reload'
+    &&['','#top','#About','#Explore'].includes(location.hash)){
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+  history.scrollRestoration='manual'
+  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    window.scrollTo({top:0,behavior:'instant'})
+    history.scrollRestoration='auto'
+  }),{once:true})
+}
+</script>
 <title>Adhityan Arvind | Forward Deployed Engineer</title>
 <link rel="preload" href="media/portrait-1800.png" as="image" fetchpriority="high">
 <link rel="icon" href="fav.png">
@@ -14,7 +25,7 @@
 <link rel="stylesheet" href="professional.css?v=8aca33112">
 <link rel="stylesheet" href="edition.css?v=e707eebd1">
 <link rel="stylesheet" href="story.css?v=3b3fa935d">
-<link rel="stylesheet" href="flow.css?v=4f9aa021b">
+<link rel="stylesheet" href="flow.css?v=0fbccc63f">
 <link rel="stylesheet" href="evidence.css?v=6ac8391f7">
 </head>
 <body class="professional theme7">
@@ -37,10 +48,10 @@
 <script src="flight-review.js?v=823a2e02d"></script>
 <script src="portfolio.js?v=1278d8251"></script>
 <script src="scenes.js?v=527f3f124"></script>
-<script src="portrait.js?v=c1995514a"></script>
+<script src="portrait.js?v=eb23113a4"></script>
 <script src="professional.js?v=32b70e2c2"></script>
 <script src="edition.js?v=b607bb98f"></script>
-<script src="flow.js?v=23865d588"></script>
+<script src="flow.js?v=6800129f3"></script>
 <script src="story.js?v=d8f9b37b4"></script>
 </body>
 </html>

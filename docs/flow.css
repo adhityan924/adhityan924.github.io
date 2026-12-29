@@ -55,8 +55,22 @@
 @media(max-width:800px){
   .opening{display:flow-root;overflow-anchor:none;background:#e9e8df}
   .developing .opening:after{content:"";display:block;height:var(--run)}
-  .developing .opening #top{position:sticky;top:var(--pin);transform:none}
-  .developing .opening #About{position:sticky;top:0;margin-top:calc(-1 * var(--run));transform:none}
+  .developing .opening #top{
+    position:sticky;top:var(--pin);opacity:1;
+    --edgeY:calc(var(--cut) - var(--pin));
+    clip-path:inset(var(--edgeY) 0 0);
+    mask-image:linear-gradient(transparent calc(var(--edgeY) + 20px),black calc(var(--edgeY) + 68px))
+  }
+  .developing #About .filmCopy{opacity:1;pointer-events:auto}
+  .developing #top :is(header,h1){opacity:var(--title)}
+  .developing .opening #About{position:sticky;top:0;margin-top:calc(-1 * var(--run));transform:none;background:transparent;opacity:1;pointer-events:none}
+  .developing #About .lightbox{pointer-events:var(--touch);clip-path:circle(var(--iris) at 50% 50%)}
+  .developing #About .positive{clip-path:inset(0 calc((100% - var(--division))*var(--reveal)) 0 0)}
+  .developing #About .filmGuide{left:calc(100% - (100% - var(--division))*var(--reveal))}
+  .theme7 #About .lightbox{border-width:1.2em;box-shadow:0 0 0 .32em #151711}
+  .theme7 #About .lightbox:before,.theme7 #About .lightbox:after{height:.62em}
+  .theme7 #About .lightbox:before{top:-.91em}
+  .theme7 #About .lightbox:after{bottom:-.91em}
 }
 .theme7 #About .exposure p+p{margin-top:.85em}
 .developing .positive{clip-path:inset(0 calc(100% - var(--division)*var(--ink)) 0 0)}

@@ -36,8 +36,8 @@ scene.innerHTML=`<div class="darkroom">
     <div class="positive" aria-hidden="true"><div class="photoBackdrop"></div><img src="media/portrait-1800.png" alt=""></div>
     <div class="reticle" aria-hidden="true"></div>
     <span class="filmGuide" aria-hidden="true">${arrow}${arrow}</span>
-    <input type="range" min="0" max="100" value="62" aria-label="Reveal photograph in color">
-    <div class="filmLabel"><span></span><span>Drag to reveal color</span></div>
+    <input type="range" min="0" max="100" value="${matchMedia('(max-width:800px)').matches?82:62}" aria-label="Reveal photograph in color">
+    <div class="filmLabel"><span></span><span>Drag to compare</span></div>
   </div>
   <div class="filmCopy">
     <div class="kicker">02 / About me</div><div class="exposure" aria-live="polite"></div>
@@ -71,7 +71,7 @@ const selectPortrait=connectButtons($$('.proofs button'),i=>{
     const remaining=document.body.classList.contains('developing')?page.offsetHeight-scrollY:0
     const distance=remaining+Math.max(0,delta)
     if(distance>0)window.scrollBy({top:distance,behavior:canMove()?'smooth':'instant'})
+    animateScene($('.positive'),[{opacity:0},{opacity:1}],650)
   }
-  animateScene($('.positive'),[{opacity:0},{opacity:1}],650)
   animateScene(exposure,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0'}])
 })
