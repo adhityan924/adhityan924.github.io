@@ -8,7 +8,7 @@
     ['<6 min','Alert triage','I built investigation agents with security analysts. The agents gathered evidence. Analysts kept the final say.'],
     ['<200 ms','Semantic queries','I built a search assistant for legal teams. They could find a clause across thousands of documents by describing its meaning.'],
     ['5M+','Customer profiles','I helped move a banking platform to cloud microservices. A lookup that took 15 seconds came down to five.'],
-    ['30%','Gain in crop accuracy','I led a team building tools for farmers. We used agricultural data to recommend crops and soil sensors to guide irrigation.']
+    ['30%','Gain in crop accuracy','My team used a decision tree to recommend crops and soil moisture sensors to guide irrigation.']
   ]
   const releases=[
     ['agentops','I built a support agent that shows its sources. If it can’t back up a reply, the engineer can’t approve it.','#d1ff45'],
@@ -31,11 +31,11 @@
   reader.setAttribute('aria-label','Adhityan Arvind, a portfolio in motion')
   document.body.append(reader)
   const label=t=>`<div class="caption">${t}</div>`
-  const portrait=`<div class="portraitPrint"><div class="bay"><i class="photoBackdrop"></i></div><img src="media/portrait-1800.png" alt="Adhityan Arvind"></div>`
+  const portrait=`<div class="portraitPrint"><div class="bay"><i class="photoBackdrop"></i></div><img width="1800" height="1200" src="media/portrait-1800.png" alt="Adhityan Arvind"></div>`
   const frames=[
     ['Introduction','filmIntro',8100,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer. I work with customers to decide what to build, then write the code and see it through to launch.</p></div>${portrait}`],
-    ['About','filmSchool',5900,`<div class="copy">${label('Education')}<h2>Where I<br>learned<i>.</i></h2></div><div class="degrees">${schools.slice(0,2).map(([name,degree,date],i)=>`<div><div class="jobStamp">${mark(schoolMarks[i])}${label(date)}</div><h3>${name}</h3><p>${degree}</p></div>`).join('')}</div>`],
-    ['About','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare two laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
+    ['Background','filmSchool',5900,`<div class="copy">${label('Education')}<h2>Where I <br>learned<i>.</i></h2></div><div class="degrees">${schools.slice(0,2).map(([name,degree,date],i)=>`<div><div class="jobStamp">${mark(schoolMarks[i])}${label(date)}</div><h3>${name}</h3><p>${degree}</p></div>`).join('')}</div>`],
+    ['Background','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare two laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
     ...work.map(([stat,metric,body],i)=>['Experience','job job'+i,i===0?8200:6500,`
       <div class="copy"><div class="jobStamp">${mark(jobMarks[i])}${label(stories[i][0]+' &nbsp; / &nbsp; '+['San Francisco','Remote','Bangalore','Coimbatore'][i])}</div>
       <h2>${roleNames[i]}<i>.</i></h2><h3>${stories[i][1]}</h3><p>${body}</p>
@@ -48,20 +48,24 @@
       return ['Projects','project',6800,`<div class="copy">${label(num(i)+' / '+num(releases.length-1)+' &nbsp; '+topic(project))}<h2>${project.name}<i>.</i></h2><p>${desc}</p><div class="filmStack">${project.stack.join(' · ')}</div>
         <a href="#case/${id}">Read the study ${ne}</a></div><figure class="screen"><img src="media/${project.images.Overview}" alt="${project.name} desktop"><img src="media/${project.images.Phone}" alt="${project.name} mobile"></figure>`,tint]
     }),
-    ['Archive','filmSchool',5600,`<div class="copy">${label('Project archive')}<h2>Keep<br>exploring<i>.</i></h2><p>Search ${labs.length} studies, from distributed inference to racing strategy.</p><a href="#Archive">Browse all projects ${ne}</a></div><div class="degrees">${['mesh','tracegraph','splitline'].map(id=>`<div><a href="#case/${id}"><h3>${find(id).name} ${ne}</h3><p>${find(id).title}</p></a></div>`).join('')}</div>`],
+    ['All projects','filmSchool',5600,`<div class="copy">${label('Project archive')}<h2>Keep <br>exploring<i>.</i></h2><p>Search ${allRows.length} projects, from distributed inference to racing strategy.</p><a href="#Archive">Browse all projects ${ne}</a></div><div class="degrees">${['mesh','tracegraph','splitline'].map(id=>`<div><a href="#case/${id}"><h3>${find(id).name} ${ne}</h3><p>${find(id).title}</p></a></div>`).join('')}</div>`],
     ['Contact','outro',7300,`<div class="copy">${label('Adhityan Arvind / San Francisco')}<h2>Let’s <br>talk<i>.</i></h2><a class="address" href="mailto:${mail}">${mail} ${ne}</a><div class="links">${socials.slice(0,2).map(([k,url])=>external(k,url)).join('')}${cv}</div></div>${portrait}`]
   ]
   const seconds=Math.round(frames.reduce((total,f)=>total+f[2],0)/1000)
   play.innerHTML=`<i aria-hidden="true"></i>Play my story <span>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</span>`
   play.setAttribute('aria-haspopup','dialog')
   const chapters=[...new Set(frames.map(f=>f[0]))]
+  const frameNames=['Introduction','Education','Off the clock',...roleNames,'How I build','Selected work',
+    ...releases.map(([id])=>find(id).name),'All projects','Contact']
   reader.innerHTML=`<div class="filmStage"></div>
     <div class="filmHead"><b>Adhityan Arvind</b><div>${chapters.map(name=>`<button data-frame="${frames.findIndex(f=>f[0]===name)}">${name}</button>`).join('')}</div><button class="exitFilm">Exit story</button></div>
-    <div class="filmFoot"><button class="transport"></button><div class="tracks">${frames.map(([chapter],i)=>`<button data-frame="${i}" aria-label="Frame ${i+1}, ${chapter}"><i></i></button>`).join('')}</div>
+    <div class="filmFoot"><button class="transport"></button><select aria-label="Jump to a story chapter">${frameNames.map((name,i)=>`<option value="${i}">${num(i)} · ${name.replace(' Software Labs','')}</option>`).join('')}</select>
+    <div class="tracks">${frameNames.map((name,i)=>`<button data-frame="${i}" aria-label="Frame ${i+1}, ${name}" title="${name}"><i></i></button>`).join('')}</div>
     <output></output><button class="backFrame" aria-label="Previous frame">${arrow}</button><button class="nextFrame" aria-label="Next frame">${arrow}</button></div>`
   const stage=reader.querySelector('.filmStage')
   const tracks=$$('#story .tracks button')
   const transport=$('#story .transport')
+  const picker=$('#story select')
   const last=frames.length-1
   let index=0,elapsed=0,start=0,playing=false,raf,draw
   function weave(canvas,shape,tint){
@@ -94,22 +98,17 @@
   function dissolve(target){
     const face=$('.cover .face')
     if(reduced.matches||!face.naturalWidth||!target)return
-    const from=face.getBoundingClientRect(),to=target.getBoundingClientRect()
+    const moving=$('.travelPrint')
+    const source=moving.getBoundingClientRect()
+    const from=source.width?source:face.getBoundingClientRect(),to=target.getBoundingClientRect()
     if(matchMedia('(max-width:800px)').matches){
-      const print=face.cloneNode()
-      print.className='filmTransfer'
-      print.alt=''
-      print.style.width=from.width+'px'
-      print.style.height=from.height+'px'
-      reader.append(print)
-      const timing={duration:920,easing:'cubic-bezier(.42,0,.16,1)'}
-      const end=`translate3d(${to.x}px,${to.y}px,0) scale(${to.width/from.width})`
-      print.animate([
-        {transform:`translate3d(${from.x}px,${from.y}px,0)`,opacity:1},
-        {transform:end,opacity:1,offset:.76},
-        {transform:end,opacity:0}
-      ],timing).onfinish=()=>print.remove()
-      target.animate([{opacity:0},{opacity:0,offset:.65},{opacity:1}],timing)
+      const dx=from.x-to.x,dy=from.y-to.y
+      target.animate([{maskSize:'100% 100%,100% 100%'},{maskSize:'100% 100%,100% 145%'}],
+        {delay:575,duration:215,fill:'backwards'})
+      target.animate([
+        {transform:`translate3d(${dx}px,${dy}px,0) scale(${from.height/to.height})`},
+        {transform:'none'}
+      ],{duration:790,easing:'cubic-bezier(.4,0,.2,1)'})
       return
     }
     const surface=document.createElement('canvas')
@@ -141,7 +140,7 @@
     target.animate([{opacity:0,offset:0},{opacity:0,offset:.67},{opacity:1}],{duration:1700})
     function scatter(t){
       const f=Math.max(0,Math.min(1,(t-begin)/1700))
-      if(f===1||!reader.open||!target.isConnected||reduced.matches){surface.remove();return}
+      if(f===1||!reader.open||!target.isConnected||target.closest('[inert]')||reduced.matches){surface.remove();return}
       const wave=Math.sin(Math.PI*f),p=f*f*(3-2*f)
       ctx.clearRect(0,0,surface.width,surface.height)
       ctx.globalAlpha=Math.min(1,(1-f)*5)*(1-.2*wave)
@@ -182,6 +181,7 @@
   function display(i){
     const back=i<index
     index=i
+    picker.value=i
     elapsed=0
     const [chapter,style,,body,tint='#d1ff45']=frames[i]
     const incoming=document.createElement('div')
@@ -192,7 +192,6 @@
     if(outgoing)stage.style.background='#161713'
     stage.append(incoming)
     if(outgoing)outgoing.inert=true
-    reader.querySelector('.filmTransfer')?.remove()
     if(!reduced.matches){
       const side=back?-1:1
       const options={duration:920,easing:'cubic-bezier(.75,0,.12,1)',fill:'both'}
@@ -203,7 +202,8 @@
       const dir=wipe?side:side*(style.startsWith('job')?1:-1)
       const enter=intro?{clipPath:'circle(0% at 50% 44%)'}:{transform:`translate${axis}(${dir*100}%)`}
       if(!outgoing&&matchMedia('(max-width:800px)').matches){
-        incoming.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'})
+        incoming.animate([{backgroundColor:'#dfded6'},{backgroundColor:'#161713'}],{duration:540})
+        incoming.querySelector('.bay').animate([{opacity:0},{opacity:1}],{duration:550})
       }else{
         incoming.animate([enter,intro?{clipPath:'circle(92% at 50% 44%)'}:{transform:'none'}],options).finished.then(a=>a.cancel())
       }
@@ -265,25 +265,24 @@
   }
   reader.onclose=()=>{
     pause()
-    reader.querySelector('.filmTransfer')?.remove()
     stage.replaceChildren()
     stage.style.background=''
     draw=null
   }
   $('#story .exitFilm').onclick=()=>reader.close()
+  picker.onpointerdown=picker.onfocus=pause
+  picker.onchange=()=>go(+picker.value)
   transport.onclick=()=>playing?pause():run()
   $('#story .backFrame').onclick=()=>go(index-1)
   $('#story .nextFrame').onclick=()=>go(index+1)
   reader.addEventListener('click',e=>{
     const b=e.target.closest('[data-frame]')
     if(b)go(+b.dataset.frame)
-    if(e.target.closest('a')){
-      pause()
-      if(e.target.closest('a[href^="#"]'))reader.close()
-    }
+    if(e.target.closest('a'))pause()
   })
   stage.onfocusin=e=>{if(playing&&e.target.matches(':focus-visible'))pause()}
   reader.onkeydown=e=>{
+    if(e.target===picker)return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault()
       go(index+(e.key==='ArrowLeft'?-1:1))

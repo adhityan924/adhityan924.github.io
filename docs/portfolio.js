@@ -149,6 +149,7 @@ function readCase(id){
 }
 function showCase(p){
   current=p
+  const inStory=$('#story')?.open
   const selection=Object.keys(p.images)
   const next=labs[(labs.indexOf(p)+1)%labs.length]
   const archive=['touchline','splitline','descent','evallab'].includes(p.id)
@@ -156,7 +157,8 @@ function showCase(p){
   paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${comparison(p.id)}${projectLinks(p)}${skills(p)}${shots}
   <div class="notes"><div><h3>How it works</h3><p>${p.decision}</p></div><div><h3>Tradeoff</h3><p>${p.limit}</p></div></div>
   <div class="inspect"><small>Try it yourself</small><p>${p.inspect}</p><p>Source · ${p.mode}</p></div>
-  <div class="readerend"><button data-close>Return to portfolio</button>${goCase(next,'Next · '+next.name)}</div></section>`)
+  <div class="readerend"><button data-close>${inStory?'Back to story':'Return to portfolio'}</button>${inStory?'':goCase(next,'Next · '+next.name)}</div></section>`)
+  if(inStory)panel.querySelector('.close').setAttribute('aria-label','Close study and return to story')
   if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.lab'))
   plot(p.id,0)
   if(selection.length)viewShot(selection[0])

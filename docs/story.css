@@ -16,6 +16,7 @@
 #story{width:100%;height:100%;max-width:none;max-height:none;inset:0;padding:0;border:0;margin:0;overflow:hidden;background:transparent;animation:none!important;transition:none!important;--acid:#d1ff45;--base:#ecece3;--black:#161713;color:var(--black);--margin:4.6vw;--bar:clamp(56px,9vh,84px);font-family:G,Arial,sans-serif}
 #story::backdrop{background:transparent;animation:none!important}
 @media(max-width:800px){
+  #story .filmIntro .portraitPrint img{mask-image:linear-gradient(90deg,transparent 12%,black 30% 73%,transparent 89%),linear-gradient(black 70%,transparent);mask-composite:intersect;mask-size:100% 100%,100% 145%}
   #story::backdrop{background:#ecece3;backdrop-filter:none}
 }
 #story button{font-weight:550;min-height:42px}
@@ -50,7 +51,7 @@
 .portraitPrint{position:relative;width:min(47vw,72vh);aspect-ratio:1;align-self:end;justify-self:center}
 .portraitPrint .bay{position:absolute;inset:0;border-radius:50% 50% 0 0;overflow:hidden;background:var(--acid)}
 .portraitPrint i{filter:grayscale(1) contrast(1.12);mix-blend-mode:multiply}
-.portraitPrint img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:91%;filter:grayscale(1);mask-image:linear-gradient(to right,transparent 12%,#000 30% 73%,transparent 89%)}
+.portraitPrint img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:91%;width:auto;transform-origin:0 0;filter:grayscale(1);mask-image:linear-gradient(to right,transparent 12%,#000 30% 73%,transparent 89%)}
 .portraitPrint:after{content:"";position:absolute;inset:0 0 93% 90%;width:11%;aspect-ratio:1;background:repeating-conic-gradient(var(--acid) 0deg 12deg,transparent 12deg 24deg);border-radius:50%;animation:spinStamp 24s linear infinite}
 @keyframes spinStamp{to{rotate:360deg}}
 #story .job2 h2,#story .job3 h2{font-size:min(6.25vw,11vh);text-wrap:balance;max-width:11ch}
@@ -69,24 +70,24 @@
 .degrees>div{border-top:1px solid;padding:3vh 0}
 #story .degrees h3{font-size:3.3vw;margin-top:.34em}
 #story .degrees p{margin:.5em 0 0}
-.project{grid-template-columns:37% 63%;background:var(--base);color:var(--black)}
+.project{grid-template-columns:37% 61%;column-gap:2%;background:var(--base);color:var(--black)}
 #story .project h2{font-size:min(6.1vw,12vh);margin-top:.35em}
 #story .project .caption,#story .project h2 i{color:inherit}
 #story .project p{max-width:26ch}
 .project a{background:var(--black);color:white;border-radius:44px;padding:1em 1.5em;font-size:clamp(14px,1.15vw,20px)}
 .project a:hover{background:var(--tint);color:var(--black)}
-.project:before{content:"";position:absolute;width:60vw;height:100%;background:var(--tint);right:-9vw;transform:skewX(-12deg)}
+.project:before{content:"";position:absolute;inset:0;background:var(--tint);clip-path:polygon(calc(49% + 10vh) 0,100% 0,100% 100%,calc(49% - 10vh) 100%)}
 .screen{position:relative;display:grid;align-items:center;justify-items:start;padding-right:6%;width:100%}
 .screen img{display:block;box-shadow:0 3vw 4vw -1.2vw #11131a55,0 1px 3px #0004}
 .screen img:first-child{width:100%;max-height:60vh;object-fit:contain;border:5px solid #171815;border-radius:1vw;background:#171815}
-.screen img+img{position:absolute;right:0;width:20%;max-height:52vh;object-fit:contain;border:.35vw solid #151612;border-radius:1.5vw;bottom:-6%;background:#151612}
+.screen img+img{position:absolute;right:0;width:20%;height:94%;max-height:52vh;object-fit:cover;object-position:top;border:.35vw solid #151612;border-radius:1.5vw;bottom:-6%;background:#151612}
 .outro{background:var(--acid);color:var(--black)}
 .outro .portraitPrint .bay{background:#fff}
 .outro .portraitPrint:after{filter:brightness(.1)}
 #story .address{font-size:clamp(18px,2vw,48px);letter-spacing:-.04em;border-bottom:1px solid}
 #story .links{display:flex;gap:1.6em;margin-top:1.3em;font-size:clamp(14px,1.23vw,24px)}
 #story .links a{margin:0}
-.filmTransfer{position:absolute;top:0;left:0;z-index:1;pointer-events:none;transform-origin:0 0;filter:grayscale(1);mask-image:linear-gradient(black 70%,transparent)}
+.filmFoot select{display:none}
 #story .dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;clip-path:inset(var(--bar) 0)}
 #story.stopped .portraitPrint:after{animation-play-state:paused}
 .contactPrints{background:var(--base);color:var(--black);display:grid;place-items:center;grid-template-columns:100%}
@@ -106,15 +107,20 @@
   #story .contactPrints h2 br{display:none}
   #story .contactPrints h2{font-size:8vh}
 }
+@media(max-width:1000px){
+  .filmHead div{display:none}
+}
 @media(max-width:740px){
   .v7 .storyPlay{font-size:13px}
   #story{--bar:58px}
-  .filmHead div{display:none}
   .filmFoot{gap:4px}
-  .tracks{gap:2px}
+  .tracks{position:absolute;inset:4px 0 auto;gap:2px;height:3px;margin:0;pointer-events:none;overflow:hidden}
+  #story .tracks button{min-height:0;visibility:hidden}
+  #story .tracks button:before,#story .tracks i{visibility:visible}
+  .filmFoot select{display:block;min-width:0;flex:1;height:42px;padding:0 8px;background:#252622;color:var(--base);border:1px solid #42433f;border-radius:10px;font:500 16px G,sans-serif}
   .filmFoot .transport{min-width:48px}
   .filmFoot output{display:none}
-  .stillFrame{display:flex;flex-direction:column;justify-content:center;align-items:stretch;overflow-y:auto;gap:2vh}
+  .stillFrame{display:flex;flex-direction:column;justify-content:safe center;align-items:stretch;overflow:hidden auto;gap:2vh}
   .stillFrame .copy{flex-shrink:0}
   #story h2,#story .job2 h2,#story .job3 h2,#story .project h2{font-size:min(14vw,8vh);margin:.22em 0;max-width:none}
   #story h3{font-size:5.4vw}
@@ -128,8 +134,8 @@
   #story .metricArt .caption{font-size:9px;max-width:16ch}
   .jobReel{justify-content:space-between;font-size:13px}
   #story .degrees h3{font-size:7vw}
-  .project:before{inset:auto 0 0;width:100%;height:36%;transform:skewY(-8deg);transform-origin:left}
-  .screen{margin:3vh 0;width:100%}
+  .project:before{clip-path:polygon(0 64%,100% calc(64% - 14vw),100% 100%,0 100%)}
+  .screen{margin:2vh 0;width:100%;flex-shrink:0}
   .screen img:first-child{border-radius:9px;max-height:30vh;border-width:3px}
   .screen img+img{width:22%;border:2px solid #151612;border-radius:10px}
   .reelPhotos{grid-template-columns:repeat(2,1fr);gap:1.35vh}
@@ -138,15 +144,45 @@
   .contactPrints{flex-direction:column-reverse}
   #story .contactPrints h2{font-size:min(6.5vh,13.2vw)}
 }
+@media(max-width:740px) and (max-height:740px){
+  #story{--bar:50px}
+  .jobReel{display:none}
+  .job .metricArt{width:min(76vw,35vh)}
+  #story .filmSchool h2{font-size:min(11vw,6vh)}
+  #story .filmSchool h2 br{display:none}
+  #story .degrees h3{font-size:min(6.5vw,3.6vh);margin:0}
+  .degrees>div{padding:1.6vh 0}
+  #story .degrees p{margin:.35em 0 0}
+}
+@media(max-width:740px) and (max-height:625px){
+  .job .metricArt{width:29vh}
+  #story .project h2{font-size:6.5vh;margin:.13em 0}
+  #story .project p{line-height:1.32;margin:.65em 0}
+  .project .screen{margin:1vh auto;width:min(100%,41vh)}
+  .project a{padding:.75em 1.2em}
+  .project .screen img:first-child{max-height:24vh}
+}
 @media(max-height:660px){
-  .stillFrame{justify-content:safe center;overflow-y:auto;padding-block:calc(var(--bar) + 12px)}
+  .stillFrame{justify-content:safe center;overflow:hidden auto;padding-block:calc(var(--bar) + 12px)}
   .jobReel{display:none}
   #story .caption{font-size:10px}
   .metricArt{width:min(46vw,63vh)}
   #story .metricArt .caption{font-size:8px}
   .filmHead div{display:none}
-  .reelPhotos{grid-template-columns:repeat(5,1fr)}
   .portraitPrint{width:min(66vw,32vh);align-self:center}
+}
+@media(min-width:741px) and (max-height:510px){
+  #story{--bar:46px}
+  #story :is(.project,.job,.offDuty) h2,#story .job2 h2,#story .job3 h2{font-size:9vh;margin:.12em 0}
+  #story :is(.job,.offDuty) h3{margin:.5em 0}
+  #story p{font-size:14px;line-height:1.3;margin:.65em 0}
+  #story .filmIntro h2,#story .outro h2{font-size:16vh}
+  .degrees>div{padding:1.5vh 0}
+  #story .degrees h3{font-size:min(3vw,5vh)}
+  #story .project p{max-width:38ch}
+  .project .filmStack{font-size:11px;margin-bottom:.6em}
+  .project a{padding:.7em 1em}
+  .project .screen img:first-child{max-height:55vh}
 }
 @media(prefers-reduced-motion:reduce){
   #story *,#story :after{animation:none!important;transition:none!important}

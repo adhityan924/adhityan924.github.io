@@ -91,7 +91,13 @@
     floating.style.clipPath='inset('+edges.map(v=>Math.max(0,v)*crop/scale+'px').join(' ')+')'
     floating.style.opacity=1-reveal
     floating.style.filter=`grayscale(1) contrast(${1.15+move*.05})`
-    floating.style.maskImage=`linear-gradient(${compact.matches?'180deg':'90deg'},black ${(compact.matches?70:67)+move*34}%,transparent ${(compact.matches?100:91)+move*14}%)`
+    if(compact.matches){
+      const bottom=100*(1-Math.max(0,edges[2])*crop/h)
+      const feather=30*(1-smooth(clamp((t-.18)/.24)))
+      floating.style.maskImage=`linear-gradient(black ${bottom-feather}%,transparent ${bottom}%)`
+    }else{
+      floating.style.maskImage=`linear-gradient(90deg,black ${67+move*34}%,transparent ${91+move*14}%)`
+    }
   }
   function paint(){
     frame=0
