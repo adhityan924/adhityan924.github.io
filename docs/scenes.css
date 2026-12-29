@@ -235,7 +235,7 @@
 
 .theme7 #About{background:#e9e8df;--acid:#cdff39}
 .darkroom{display:grid;grid-template-columns:51% 43%;gap:6%;flex:1;padding-top:3.3vw;align-items:center}
-.lightbox{position:relative;height:min(70svh,49vw);min-height:465px;background:#131410;border-block:2.5em solid #151711;box-shadow:0 0 0 .48em #151711}
+.lightbox{position:relative;touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none;height:min(70svh,49vw);min-height:465px;background:#131410;border-block:2.5em solid #151711;box-shadow:0 0 0 .48em #151711}
 .lightbox:before,.lightbox:after{content:"";position:absolute;top:-1.85em;height:1.2em;width:100%;background:repeating-linear-gradient(90deg,#e9e8df 0 3%,transparent 3% 5%);background-position:1% 0}
 .lightbox:after{top:auto;bottom:-1.85em}
 .positive,.negative,.photoBackdrop{position:absolute;inset:0;overflow:hidden}
@@ -250,12 +250,12 @@
 .speed .photoBackdrop{background-image:url(media/art.png);background-position:100% 0}
 .lightbox img{position:absolute;top:7%;height:118%;left:50%;translate:-50%;pointer-events:none}
 .reticle{position:absolute;inset:5%;background:linear-gradient(white,white) left top/22px 2px,linear-gradient(white,white) left top/2px 22px,linear-gradient(white,white) right bottom/22px 2px,linear-gradient(white,white) right bottom/2px 22px;background-repeat:no-repeat}
-.filmGuide{position:absolute;left:var(--division);top:0;height:100%;width:2px;background:var(--acid);display:flex;align-items:center;justify-content:center;padding-top:calc(min(70svh,49vw)*.56)}
-.filmGuide:before{content:"";position:absolute;width:2.65em;aspect-ratio:1;border-radius:50%;background:var(--acid);box-shadow:0 3px 22px #0004}
+.filmGuide{position:absolute;touch-action:none;left:var(--division);top:0;height:100%;width:2px;background:var(--acid);display:flex;align-items:center;justify-content:center;padding-top:calc(min(70svh,49vw)*.56)}
+.filmGuide:before{content:"";position:absolute;width:max(44px,2.65em);aspect-ratio:1;border-radius:50%;background:var(--acid);box-shadow:0 3px 22px #0004}
 .filmGuide svg{position:relative;flex-shrink:0;width:1.1em}
 .filmGuide svg:first-child{rotate:180deg}
-.lightbox input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize}
-.lightbox:focus-within{outline:3px solid #3c7213;outline-offset:13px}
+.lightbox input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;pointer-events:none}
+.lightbox:has(input:focus-visible){outline:3px solid #3c7213;outline-offset:13px}
 .filmLabel{position:absolute;bottom:0;left:0;display:flex;align-items:center;gap:1em;font:500 .76em monospace;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;padding:1em;background:var(--acid)}
 .theme7 #About .exposure h2{font:400 7.4vw/1 A;letter-spacing:-.025em;text-transform:uppercase;margin:.26em 0}
 .exposure i{color:#161614;font-style:normal}

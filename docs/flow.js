@@ -67,7 +67,7 @@
       return
     }
     const move=smooth(clamp(t/(mobile ? .58 : .66)))
-    const reveal=mobile ? smooth(clamp((t-.58)/.34)) : smooth(clamp((t-.78)/.17))
+    const reveal=mobile ? smooth(clamp((t-.58)/.15)) : smooth(clamp((t-.78)/.17))
     document.body.classList.add('developing')
     if(mobile){
       const iris=smooth(clamp(t/.34))
@@ -90,7 +90,7 @@
     }
     scene.style.setProperty('--reveal',reveal)
     page.style.setProperty('--touch',mobile||t<.22?'auto':'none')
-    scene.style.setProperty('--touch',t<.45?'none':'auto')
+    scene.style.setProperty('--touch',t<(mobile ? .58 : .45) ? 'none' : 'auto')
     const x=mix(source.x,destination.x,move)
     const settle=source.y<windowBox.y?smooth(clamp(t/.3)):move
     const y=mix(source.y,destination.y,settle)

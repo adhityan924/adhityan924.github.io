@@ -56,10 +56,31 @@ function develop(){
   lightBox.style.setProperty('--division',revealSlide.value+'%')
   revealSlide.setAttribute('aria-valuetext',revealSlide.value+'% color')
 }
-revealSlide.oninput=()=>{
-  develop()
-}
+revealSlide.oninput=develop
 develop()
+
+lightBox.onpointerdown=event=>{
+  if(!event.isPrimary||event.button!==0)return
+  const {left,width}=lightBox.getBoundingClientRect()
+  const handle=event.target.closest('.filmGuide')
+  const offset=handle ? event.clientX-left-width*revealSlide.valueAsNumber/100 : 0
+  let dragging=!!handle
+  lightBox.setPointerCapture(event.pointerId)
+  lightBox.onpointermove=lightBox.onpointerup=point=>{
+    if(point.pointerId!==event.pointerId)return
+    if(!dragging&&point.type==='pointermove'){
+      const dx=Math.abs(point.clientX-event.clientX)
+      if(dx<5||dx<Math.abs(point.clientY-event.clientY))return
+      dragging=true
+    }
+    revealSlide.valueAsNumber=(point.clientX-left-offset)*100/width
+    develop()
+  }
+  lightBox.onlostpointercapture=point=>{
+    if(point.pointerId!==event.pointerId)return
+    lightBox.onpointermove=lightBox.onpointerup=lightBox.onlostpointercapture=null
+  }
+}
 const selectPortrait=connectButtons($$('.proofs button'),i=>{
   const [subject,title,copy,target,action,key]=negatives[i]
   lightBox.className='lightbox '+key
