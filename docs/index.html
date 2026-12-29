@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 if(matchMedia('(max-width:800px)').matches&&performance.getEntriesByType('navigation')[0]?.type==='reload'
-    &&['','#top','#About','#Explore'].includes(location.hash)){
-  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+    &&!location.hash.startsWith('#case/')){
   history.scrollRestoration='manual'
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+  const root=document.documentElement
+  root.classList.add('reloadingCover')
   window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    root.classList.remove('reloadingCover')
     window.scrollTo({top:0,behavior:'instant'})
     history.scrollRestoration='auto'
   }),{once:true})
 }
 </script>
+<style>
+.reloadingCover body{position:fixed;inset:0;overflow:clip}
+</style>
 <title>Adhityan Arvind | Forward Deployed Engineer</title>
 <link rel="preload" href="media/portrait-1800.png" as="image" fetchpriority="high">
 <link rel="icon" href="fav.png">
