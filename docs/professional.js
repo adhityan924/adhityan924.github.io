@@ -51,6 +51,7 @@ connectButtons($$('.roleList button'),i=>{
 
 const domains=[
   ['AI agents','agentops',['Support ticket','Route request','Check source','Human review'],'A quote can be accurate and still answer the wrong question. I built a human review step so the reviewer can compare the draft with its source. When the manual has no answer, the system blocks approval and offers escalation.'],
+  ['AI evaluation','evallab',['Baseline','Error checks','Human review','Adoption'],'I tested two ways to answer questions from manuals. Adding keyword search and reranking raised the score from 13 to 21 passes on the same 21 questions. Median response time rose by 38 ms. I’d use that result to start a pilot and see whether people actually save time.'],
   ['LLM inference','relay',['Requests','Scheduler','KV cache','Token stream'],'On a local CPU, I compared four scheduling policies. Continuous batching delivered 20.11 on-time completions per second at 36 requests per second, versus 13.33 for static batching.'],
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
@@ -64,6 +65,10 @@ const decisions=[
    'The prompt limit is a documented rule. The planner searches the manual and asks the model to quote the relevant passage.',
    'The model’s quote failed verification. The system recovered the sentence about the 256-token limit directly from the manual.',
    'The reviewer checks that the limit applies to the customer’s question before approving the draft. The demo records the decision locally and sends nothing.'],
+  ['I ran both systems on the same questions. A correct result could be a supported answer or a refusal when the manuals had no answer.',
+   'The new system correctly declined all five unsupported questions, up from two. It also passed every case the original system got right.',
+   'A reviewer can inspect both answers and their sources side by side. Disagreeing with a score leaves the original test result intact.',
+   'In a pilot, I’d track how many first-time users return the next week, then compare time per task and correction rates with the previous workflow.'],
   ['The load test sends short and long prompts to a local GPT-2 server at two different request rates.',
    'Continuous batching fills each free slot immediately. A long answer can keep streaming while a new prompt joins.',
    'The prefix cache reuses attention keys and values for identical leading tokens. Sharing 48 of 51 prompt tokens cut the first-token wait from 15.8 to 9.09 ms.',
@@ -108,26 +113,30 @@ function model(j){
 const expertise=document.createElement('section')
 expertise.id='Expertise'
 expertise.tabIndex=-1
-expertise.innerHTML=head('02 / Technical expertise','How I build','')+`<p class="principle">I ask customers to walk me through a real decision. With a CEO or product lead, I agree on what to improve and what a mistake would cost. With engineers, I turn past failures into test cases. For AI, I want people to see the evidence, challenge a recommendation and have the final say when the stakes are high.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
+expertise.innerHTML=head('02 / Technical expertise','How I build','')+`<p class="principle">I start with a customer’s workflow. With a CEO or product lead, I define what better looks like, such as faster replies without more errors. With engineers, I turn past failures into tests. To earn trust, I show people the evidence and let them overrule the AI. Then I check whether they keep using it and spend less time on rework.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
  <div id="workbench" aria-live="polite"></div>`
 const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs button')],i=>{
   const [,id,steps,decision]=domains[i]
   const project=find(id)
   const bench=expertise.querySelector('#workbench')
+  const imageLabel=id==='evallab'?'Earlier run':'Full image'
   bench.innerHTML=`<div class="pipeline" aria-label="System flow">
     ${steps.map((step,j)=>`<div><button aria-controls="stepResult">${model(j)}${step}</button></div>`).join('')}
     </div>
     <p id="stepResult"></p>
     <div class="engineering"><div><small>${project.name} / ${project.mode}</small><h3>${project.title}</h3>
     <p>${decision}</p>${skills(project)}${goCase(project,'Compare results')}</div>
-    <a class="evidenceShot" target="_blank" rel="noopener" href="media/${project.images.Overview}" aria-label="Open full image of ${project.name}">${photo(project)}<span>Full image ${ne}</span></a></div>`
+    <a class="evidenceShot" target="_blank" rel="noopener" href="media/${project.images.Overview}" aria-label="${imageLabel} of ${project.name}">${photo(project)}<span>${imageLabel} ${ne}</span></a></div>`
   connectButtons([...bench.querySelectorAll('.pipeline button')],j=>{
     bench.querySelector('#stepResult').textContent=decisions[i][j]
   })
   bench.querySelector('img').loading='eager'
   animateScene(bench,[{opacity:.3,translate:'0 14px'},{opacity:1,translate:'0'}],400)
 })
-if(v!==7)selectDomain(({1:2,2:3,3:1,5:4,6:0})[v])
+if(v!==7){
+  const initial={1:'mesh',2:'fieldwork',3:'relay',5:'strata',6:'agentops'}[v]
+  selectDomain(domains.findIndex(([,id])=>id===initial))
+}
 
 root.prepend(career,expertise)
 if(v!==7)expertise.after(scene)
