@@ -150,25 +150,22 @@ function readCase(id){
 function showCase(p){
   current=p
   const inStory=$('#story')?.open
-  const selection=Object.keys(p.images)
   const next=labs[(labs.indexOf(p)+1)%labs.length]
-  const archive=['touchline','splitline','descent','evallab'].includes(p.id)
-  const shots=selection.length?`<div class="views"><div class="tabs">${selection.map((key,i)=>`<button aria-pressed="${!i}" data-view="${key}">${key}</button>`).join('')}</div><a class="full" target="_blank" rel="noopener">Full image ${ne}</a></div><a class="shot" target="_blank" rel="noopener"><img alt=""></a><small>${p.id==='fraudlens'?'Held-out evaluation':archive?'Earlier interface capture':'Browser capture'} · ${p.name}</small>`:''
-  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${comparison(p.id)}${projectLinks(p)}${skills(p)}${shots}
-  <div class="notes"><div><h3>How it works</h3><p>${p.decision}</p></div><div><h3>Tradeoff</h3><p>${p.limit}</p></div></div>
-  <div class="inspect"><small>Try it yourself</small><p>${p.inspect}</p><p>Source · ${p.mode}</p></div>
+  const caption=p.id==='fraudlens'?'Held-out evaluation':['splitline','descent','evallab'].includes(p.id)?'Earlier interface':'Overview'
+  const image=p.images.Overview
+  const overview=image?`<a class="shot" href="media/${image}" target="_blank" rel="noopener">
+    <span><small>${caption}</small>Full image ${ne}</span><img src="media/${image}" alt="${p.name} ${caption.toLowerCase()}"></a>`:''
+  paintDialog(`<section class="reader"><small>${p.name} · ${topic(p)}</small><h2 id="dialogTitle">${p.title}</h2><p>${p.intro}</p>${comparison(p)}${projectLinks(p)}${skills(p)}
+  <div class="notes">
+    <div><h3>Architecture</h3><p>${p.decision}</p><small>${p.mode}</small></div>
+    <div><h3>Technical trade-off</h3><p>${p.technical}</p></div>
+    <div><h3>Product trade-off</h3><p>${p.product}</p></div>
+  </div>
+  ${overview}
   <div class="readerend"><button data-close>${inStory?'Back to story':'Return to portfolio'}</button>${inStory?'':goCase(next,'Next · '+next.name)}</div></section>`)
   if(inStory)panel.querySelector('.close').setAttribute('aria-label','Close study and return to story')
   if(p.id==='downrange'&&v===7)flightReview(panel.querySelector('.lab'))
   plot(p.id,0)
-  if(selection.length)viewShot(selection[0])
-}
-function viewShot(key){
-  const url='media/'+current.images[key]
-  $('.shot').href=$('.full').href=url
-  $('.shot img').src=url
-  $('.shot img').alt=current.name+' · '+key
-  $$('.views .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===key))
 }
 function closeDialog(){
   if(current){
@@ -204,7 +201,7 @@ document.addEventListener('click',e=>{
   }
   const b=e.target.closest('button')
   if(!b)return
-  const {choose:pos,open,view}=b.dataset
+  const {choose:pos,open}=b.dataset
   if(pos!==undefined){
     choose(+pos)
     if(v===7&&e.detail&&innerWidth<=670){
@@ -212,7 +209,6 @@ document.addEventListener('click',e=>{
       if(preview.getBoundingClientRect().top<50)preview.scrollIntoView({behavior:canMove()?'smooth':'instant'})
     }
   }
-  if(view)viewShot(view)
   if(b.hasAttribute("data-chart"))plot(current.id,+b.dataset.chart)
   if(b.hasAttribute('data-reset')){
     domain.value=field.value=$('input[type=search]').value=''

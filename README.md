@@ -29,7 +29,7 @@ Scroll from the portrait into **About me**. Drag the divider to develop the phot
 
 Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. On phones, choose a named chapter from the playback bar. **My philosophy** explains why I think AI will bring engineers closer to customers. **Explore my approach** opens an example of how a person reviews an agent’s work. Open a project from the film and choose **Back to story** to return to the same frame, paused. Press **/** to find a technology. Each project pairs its domain with a technical field. Filter the archive by either or both, and select **On GitHub** for public repositories. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
 
-Every portfolio case study has a comparison. Choose **Compare results** under a technical field or open an archive study. Each view identifies the data or scenario and explains the tradeoff. External links to older repositories lead straight to GitHub.
+Every portfolio case study has a comparison. Choose **Compare results** under a technical field or open an archive study. Each study explains the architecture, the technical trade-off and what it costs or saves the user. The prompt above the controls points out what to compare. Where a capture is available, select the image to open it at full size. External links to older repositories lead straight to GitHub.
 
 ## How the site works
 

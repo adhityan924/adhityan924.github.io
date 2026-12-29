@@ -77,10 +77,8 @@
 .project a{background:var(--black);color:white;border-radius:44px;padding:1em 1.5em;font-size:clamp(14px,1.15vw,20px)}
 .project a:hover{background:var(--tint);color:var(--black)}
 .project:before{content:"";position:absolute;inset:0;background:var(--tint);clip-path:polygon(calc(49% + 10vh) 0,100% 0,100% 100%,calc(49% - 10vh) 100%)}
-.screen{position:relative;display:grid;align-items:center;justify-items:start;padding-right:6%;width:100%}
-.screen img{display:block;box-shadow:0 3vw 4vw -1.2vw #11131a55,0 1px 3px #0004}
-.screen img:first-child{width:100%;max-height:60vh;object-fit:contain;border:5px solid #171815;border-radius:1vw;background:#171815}
-.screen img+img{position:absolute;right:0;width:20%;height:94%;max-height:52vh;object-fit:cover;object-position:top;border:.35vw solid #151612;border-radius:1.5vw;bottom:-6%;background:#151612}
+.screen{position:relative;display:grid;align-items:center;justify-items:start;width:100%}
+.screen img{display:block;box-shadow:0 3vw 4vw -1.2vw #11131a55,0 1px 3px #0004;width:100%;max-height:60vh;object-fit:contain;border:5px solid #171815;border-radius:1vw;background:#171815}
 .outro{background:var(--acid);color:var(--black)}
 .outro .portraitPrint .bay{background:#fff}
 .outro .portraitPrint:after{filter:brightness(.1)}
@@ -136,8 +134,7 @@
   #story .degrees h3{font-size:7vw}
   .project:before{clip-path:polygon(0 64%,100% calc(64% - 14vw),100% 100%,0 100%)}
   .screen{margin:2vh 0;width:100%;flex-shrink:0}
-  .screen img:first-child{border-radius:9px;max-height:30vh;border-width:3px}
-  .screen img+img{width:22%;border:2px solid #151612;border-radius:10px}
+  .screen img{border-radius:9px;max-height:30vh;border-width:3px}
   .reelPhotos{grid-template-columns:repeat(2,1fr);gap:1.35vh}
   .reelPhotos img{height:min(10vh,23vw)}
   .reelPhotos b{font-size:11px}
@@ -160,7 +157,7 @@
   #story .project p{line-height:1.32;margin:.65em 0}
   .project .screen{margin:1vh auto;width:min(100%,41vh)}
   .project a{padding:.75em 1.2em}
-  .project .screen img:first-child{max-height:24vh}
+  .project .screen img{max-height:24vh}
 }
 @media(max-height:660px){
   .stillFrame{justify-content:safe center;overflow:hidden auto;padding-block:calc(var(--bar) + 12px)}
@@ -182,7 +179,7 @@
   #story .project p{max-width:38ch}
   .project .filmStack{font-size:11px;margin-bottom:.6em}
   .project a{padding:.7em 1em}
-  .project .screen img:first-child{max-height:55vh}
+  .project .screen img{max-height:55vh}
 }
 @media(prefers-reduced-motion:reduce){
   #story *,#story :after{animation:none!important;transition:none!important}

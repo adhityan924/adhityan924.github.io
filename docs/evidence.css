@@ -10,6 +10,7 @@ dialog:has(.reader) .close{margin-left:-62px;z-index:3}
 .labTitle:before{content:"";width:19px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);transform:skewX(-20deg)}
 .labTitle b{color:#c0c4bf;margin-left:auto;font-weight:400;white-space:nowrap}
 .reader .lab h3{color:inherit;margin:12px 0 18px;font:560 clamp(23px,3.3cqw,36px)/1.1 G,Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.reader .lab .prompt{color:#d8ddd3;line-height:1.45;font-size:clamp(14px,1.6cqw,17px);margin:-6px 0 18px;max-width:70ch}
 .labMenu{display:flex;gap:6px;flex-wrap:wrap}
 .labMenu button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;background:#303330;border:1px solid #434842;border-radius:32px;color:#e1e4dc;font:550 14px/1.2 G,Arial,sans-serif;letter-spacing:-.012em;transition:background .22s,color .22s,transform .22s}
 .labMenu button:hover{background:#40473d;transform:translateY(-2px)}

@@ -54,10 +54,10 @@ study('coil','Can a table learn to play Snake?','200 paired test starts after 5,
   metric('Wall crashes','Games ending at the wall',['Random','Q-learning'],[184,13],'Wall crashes fell, but the longer snake ran into its own body 181 times. The next challenge is planning beyond the next turn.',200)
 ])
 study('mesh','Where should the next prompt go?','Eight prompts and 184 output tokens per run. Medians of five local CPU runs on one host.',[
-  metric('Throughput','Output tokens per second · higher is better',['One pipeline','Round robin','Least work','Worker failure'],[245.86,285.8,350.54,245.56],'Round robin takes turns. Least work picks the shorter queue of remaining tokens. Balancing by work helped until a process had to rebuild the cache.'),
-  metric('Duration','Total milliseconds · lower is better',['One pipeline','Round robin','Least work','Worker failure'],[748.4,643.8,524.9,749.3],'After a worker failed, its surviving partner replayed committed tokens. Recovery took 224.4 ms longer than the intact least-work run, preserving all eight outputs.')
+  metric('Throughput','Output tokens per second · higher is better',['One pipeline','Round robin','Least work','Worker failure'],[245.86,285.8,350.54,245.56],'Round robin takes turns. Least work sends each prompt to the pipeline with the smaller total output budget assigned so far. Balancing by work helped until a process had to rebuild the cache.'),
+  metric('Duration','Total milliseconds · lower is better',['One pipeline','Round robin','Least work','Worker failure'],[748.4,643.8,524.9,749.3],'After a worker failed, the surviving pipeline replayed the prompt and committed tokens. Recovery took 224.4 ms longer than the intact least-work run, preserving all eight outputs.')
 ])
-study('evallab','Would this change pass the release check?','21 known regression questions. The comparison uses the refreshed run. The earlier interface capture documents a previous result.',[
+study('evallab','How much latency did eight fixes add?','21 known regression questions. The comparison uses the refreshed run. The earlier interface capture documents a previous result.',[
   metric('Passed','Correct outcomes out of 21',['Dense search','Hybrid pipeline'],[13,21],'Dense search uses meaning. Hybrid retrieval adds keyword matching and a second ranking step. It corrected eight failures without breaking an existing pass.',21),
   metric('Refusals','Unsupported questions correctly declined',['Dense search','Hybrid pipeline'],[2,5],'When a manual lacks evidence, declining is the correct outcome. The new pipeline declined all five unsupported requests.',5),
   metric('Latency','Median milliseconds per question',['Dense search','Hybrid pipeline'],[244.85,282.9],'Better evidence came at a cost. The typical response took about 38 ms longer.')
@@ -120,7 +120,7 @@ study('transit','What survives cleaning the light curve?','One archived Kepler q
   metric('Usable samples','Observations retained after filtering',stars,[3515,3734,2037,3637],'Reject bad measurements without closing the gaps in time. Stacking by orbit depends on the timestamps, even where observations are missing.',4354),
   metric('Orbit','Published period in days',stars,[2.47063,3.5484657,2.20474,4.8854892],'Fold the observations at a trial period. When repeated dips line up, the planet becomes easier to spot. These are catalog values for comparison.')
 ],'Kepler snapshot')
-study('pitchvision','What can the tracker see?','Last 110 frames of a sampled SoccerTrack clip. Matches require a location within eight pixels. The first 40 frames informed tuning.',[
+study('pitchvision','What can the tracker see?','Offline evaluation on the last 110 frames of a sampled SoccerTrack clip. Matches require a location within eight pixels. The first 40 frames informed tuning.',[
   metric('Position checks','Labeled player positions',['Matched','Missed'],[2332,88],'Of 2,420 labeled positions the tracker located 2,332. That measures position detection, not whether a suggested pass was good.',2420),
   metric('Quality','Detection rates (%)',['Precision','Recall'],[93.9,96.4],'Precision asks how often detections are real. Recall asks how many players were found. Ten identity changes show that finding a player is easier than tracking the same person.',100)
 ])
@@ -160,7 +160,7 @@ study('resonance','How does a wave bounce back?','Idealized boundary conditions 
 study('current','Can you trust the trend?','Saved five-minute sample. Overlapping topics can count the same post. Missing samples are not zeros.',[
   example('Change','Games','20 more posts','Compare two complete windows of equal length. The difference tells you how much the count changed.'),
   example('Overlap','Games and Film','15 shared posts','Count posts carrying both topics. These 15 posts describe overlap, not another increase to add to the trend.'),
-  example('Missing window','No earlier data','Change unavailable','Without a full comparison window, a zero would invent a baseline. Leave the change undefined.')
+  example('Missing window','No earlier data','Change unavailable','A missing window tells us nothing about the earlier count. Treating it as zero would exaggerate growth.')
 ],'Recorded example')
 study('incident-assistant','When is a rollback still valid?','Local incident workflow. The assistant suggests diagnostic actions. A human controls approval.',[
   example('Current revision','Same deployment','Review allowed','Check that the deployment under review is still current. The operator can make a decision and record the reason.'),
@@ -168,12 +168,13 @@ study('incident-assistant','When is a rollback still valid?','Local incident wor
   example('After approval','New observation','Compare error rate','A reading taken before approval cannot establish recovery. Check the time and revision before comparing error rates.')
 ],'Decision walkthrough')
 
-function comparison(id){
+function comparison({id,inspect}){
   const chart=charts[id]
   if(!chart)return ''
   return `<div class="lab" aria-label="Compare outcomes" role="group">
     <div class="labTitle"><span>${chart.kind}</span><b>${chart.options.length} views</b></div>
     <h3>${chart.question}</h3>
+    <p class="prompt">${inspect}</p>
     <div class="labMenu">${chart.options.map(({name},i)=>`<button data-chart="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
     <div class="labBody" aria-live="polite" aria-atomic="true"></div>
     <div class="labSource">${chart.source}</div>

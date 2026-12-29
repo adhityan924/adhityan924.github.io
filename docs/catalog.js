@@ -56,9 +56,7 @@ window.catalog = [
     "field": "Reinforcement learning",
     "subject": "Reinforcement learning for booster landing",
     "images": {
-      "Overview": "downrange.jpg",
-      "Detail": "downrange-detail.jpg",
-      "Phone": "downrange-phone.jpg"
+      "Overview": "downrange.jpg"
     }
   },
   {
@@ -68,9 +66,7 @@ window.catalog = [
     "field": "Scheduling algorithms",
     "subject": "Adaptive scheduling",
     "images": {
-      "Overview": "day-planner.jpg",
-      "Detail": "day-planner-detail.jpg",
-      "Phone": "day-planner-phone.jpg"
+      "Overview": "day-planner.jpg"
     }
   },
   {
@@ -80,9 +76,7 @@ window.catalog = [
     "field": "Financial modeling",
     "subject": "Personal budgeting",
     "images": {
-      "Overview": "money-planner.jpg",
-      "Detail": "money-planner-detail.jpg",
-      "Phone": "money-planner-phone.jpg"
+      "Overview": "money-planner.jpg"
     }
   },
   {
@@ -92,9 +86,7 @@ window.catalog = [
     "field": "Data engineering",
     "subject": "Near-Earth encounters",
     "images": {
-      "Overview": "orbitwatch.jpg",
-      "Detail": "orbitwatch-detail.jpg",
-      "Phone": "orbitwatch-phone.jpg"
+      "Overview": "orbitwatch.jpg"
     }
   },
   {
@@ -104,9 +96,7 @@ window.catalog = [
     "field": "Time series forecasting",
     "subject": "Demand forecasting",
     "images": {
-      "Overview": "fieldwork.jpg",
-      "Detail": "fieldwork-detail.jpg",
-      "Phone": "fieldwork-phone.jpg"
+      "Overview": "fieldwork.jpg"
     }
   },
   {
@@ -116,9 +106,7 @@ window.catalog = [
     "field": "Inference engineering",
     "subject": "Token scheduling",
     "images": {
-      "Overview": "relay.jpg",
-      "Detail": "relay-detail.jpg",
-      "Phone": "relay-phone.jpg"
+      "Overview": "relay.jpg"
     }
   },
   {
@@ -128,9 +116,7 @@ window.catalog = [
     "field": "Graph machine learning",
     "subject": "Graph fraud detection",
     "images": {
-      "Overview": "tracegraph.jpg",
-      "Detail": "tracegraph-detail.jpg",
-      "Phone": "tracegraph-phone.jpg"
+      "Overview": "tracegraph.jpg"
     }
   },
   {
@@ -140,9 +126,7 @@ window.catalog = [
     "field": "AI agents",
     "subject": "Natural language SQL",
     "images": {
-      "Overview": "querydesk.jpg",
-      "Detail": "querydesk-detail.jpg",
-      "Phone": "querydesk-phone.jpg"
+      "Overview": "querydesk.jpg"
     }
   },
   {
@@ -152,9 +136,7 @@ window.catalog = [
     "field": "Machine learning",
     "subject": "Market forecasting",
     "images": {
-      "Overview": "quantlab.jpg",
-      "Detail": "quantlab-detail.jpg",
-      "Phone": "quantlab-phone.jpg"
+      "Overview": "quantlab.jpg"
     }
   },
   {
@@ -164,9 +146,7 @@ window.catalog = [
     "field": "Distributed systems",
     "subject": "Distributed inference",
     "images": {
-      "Overview": "mesh.jpg",
-      "Detail": "mesh-detail.jpg",
-      "Phone": "mesh-phone.jpg"
+      "Overview": "mesh.jpg"
     }
   },
   {
@@ -176,9 +156,7 @@ window.catalog = [
     "field": "Retrieval engineering",
     "subject": "Local document retrieval",
     "images": {
-      "Overview": "strata.jpg",
-      "Detail": "strata-detail.jpg",
-      "Phone": "strata-phone.jpg"
+      "Overview": "strata.jpg"
     }
   },
   {
@@ -188,9 +166,7 @@ window.catalog = [
     "field": "Numerical simulation",
     "subject": "Wave equation",
     "images": {
-      "Overview": "resonance.jpg",
-      "Detail": "resonance-detail.jpg",
-      "Phone": "resonance-phone.jpg"
+      "Overview": "resonance.jpg"
     }
   },
   {
@@ -200,9 +176,7 @@ window.catalog = [
     "field": "AI agents",
     "subject": "Agent review",
     "images": {
-      "Overview": "agentops.jpg",
-      "Detail": "agentops-detail.jpg",
-      "Phone": "agentops-phone.jpg"
+      "Overview": "agentops.jpg"
     }
   },
   {
@@ -212,9 +186,7 @@ window.catalog = [
     "field": "Geospatial analytics",
     "subject": "Air and ocean signals",
     "images": {
-      "Overview": "meridian.jpg",
-      "Detail": "meridian-detail.jpg",
-      "Phone": "meridian-phone.jpg"
+      "Overview": "meridian.jpg"
     }
   },
   {
@@ -224,9 +196,7 @@ window.catalog = [
     "field": "Computer vision",
     "subject": "Player tracking",
     "images": {
-      "Overview": "pitchvision.jpg",
-      "Detail": "pitchvision-detail.jpg",
-      "Phone": "pitchvision-phone.jpg"
+      "Overview": "pitchvision.jpg"
     }
   },
   {
@@ -236,9 +206,7 @@ window.catalog = [
     "field": "Performance modeling",
     "subject": "GPU simulation",
     "images": {
-      "Overview": "fabric.jpg",
-      "Detail": "fabric-detail.jpg",
-      "Phone": "fabric-phone.jpg"
+      "Overview": "fabric.jpg"
     }
   },
   {
@@ -256,9 +224,7 @@ window.catalog = [
     "field": "Model evaluation",
     "subject": "Retrieval evaluation",
     "images": {
-      "Overview": "evallab.jpg",
-      "Detail": "evallab-detail.jpg",
-      "Phone": "evallab-phone.jpg"
+      "Overview": "evallab.jpg"
     }
   },
   {
@@ -268,9 +234,7 @@ window.catalog = [
     "field": "Scheduling algorithms",
     "subject": "Workload placement",
     "images": {
-      "Overview": "harbor.jpg",
-      "Detail": "harbor-detail.jpg",
-      "Phone": "harbor-phone.jpg"
+      "Overview": "harbor.jpg"
     }
   },
   {
@@ -280,9 +244,7 @@ window.catalog = [
     "field": "Geospatial analytics",
     "subject": "Satellite detections",
     "images": {
-      "Overview": "fireline.jpg",
-      "Detail": "fireline-detail.jpg",
-      "Phone": "fireline-phone.jpg"
+      "Overview": "fireline.jpg"
     }
   },
   {
@@ -292,9 +254,7 @@ window.catalog = [
     "field": "Signal processing",
     "subject": "Exoplanet photometry",
     "images": {
-      "Overview": "transit.jpg",
-      "Detail": "transit-detail.jpg",
-      "Phone": "transit-phone.jpg"
+      "Overview": "transit.jpg"
     }
   },
   {
@@ -304,9 +264,7 @@ window.catalog = [
     "field": "Machine learning",
     "subject": "Service request triage",
     "images": {
-      "Overview": "dispatch.jpg",
-      "Detail": "dispatch-detail.jpg",
-      "Phone": "dispatch-phone.jpg"
+      "Overview": "dispatch.jpg"
     }
   },
   {
@@ -316,9 +274,7 @@ window.catalog = [
     "field": "Natural language processing",
     "subject": "Topic discovery",
     "images": {
-      "Overview": "current.jpg",
-      "Detail": "current-detail.jpg",
-      "Phone": "current-phone.jpg"
+      "Overview": "current.jpg"
     }
   },
   {
@@ -327,7 +283,9 @@ window.catalog = [
     "domain": "IT operations",
     "field": "AI agents",
     "subject": "Incident review",
-    "images": {}
+    "images": {
+      "Overview": "incident-assistant.jpg"
+    }
   },
   {
     "name": "Splitline",
@@ -336,8 +294,7 @@ window.catalog = [
     "field": "Data engineering",
     "subject": "Qualifying telemetry",
     "images": {
-      "Overview": "splitline.jpg",
-      "Phone": "splitline-phone.jpg"
+      "Overview": "splitline.jpg"
     }
   },
   {
@@ -347,9 +304,7 @@ window.catalog = [
     "field": "Machine learning",
     "subject": "Neural optimization",
     "images": {
-      "Overview": "descent.jpg",
-      "Detail": "descent-detail.jpg",
-      "Phone": "descent-phone.jpg"
+      "Overview": "descent.jpg"
     }
   },
   {
@@ -383,8 +338,7 @@ window.catalog = [
     "field": "Model fine-tuning",
     "subject": "Language models for tool calling",
     "images": {
-      "Overview": "callbench.jpg",
-      "Phone": "callbench-phone.jpg"
+      "Overview": "callbench.jpg"
     }
   },
   {

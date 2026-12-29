@@ -13,7 +13,7 @@
   const releases=[
     ['agentops','I built a support agent that shows its sources. If it can’t back up a reply, the engineer can’t approve it.','#d1ff45'],
     ['strata','When a manual changes, what happens to the citations? I reuse unchanged embeddings and trace each answer to the new line numbers.','#efaeff'],
-    ['relay','I ran four scheduling policies on one CPU. The tradeoff gets interesting when a new prompt arrives halfway through someone else’s answer.','#9ccaff'],
+    ['relay','At 72 requests per second, two schedulers met the same 54 deadlines out of 60. One finished six replies late. The other rejected six requests.','#9ccaff'],
     ['orbitwatch','I put JPL’s predicted asteroid paths and the distance from Earth on one clock. Scrub forward to see a close approach.','#ff9265'],
     ['downrange','I scored thousands of simulated flights to teach a booster to land. On the same approach, it went from missing by 17.2 m to landing 9 cm from center.','#b7b5ff'],
     ['pitchvision','I mapped players from overhead footage onto a pitch and ranked passing lanes by the space defenders left open.','#ceff5a']
@@ -41,12 +41,12 @@
       <h2>${roleNames[i]}<i>.</i></h2><h3>${stories[i][1]}</h3><p>${body}</p>
       <div class="jobReel">${roleNames.map((name,j)=>`<button data-frame="${j+3}" aria-pressed="${j===i}">${name.split(' ')[0]}</button>`).join('')}</div></div>
       <div class="metricArt"><canvas aria-hidden="true"></canvas><div>${!i?'<s>22 min</s>':''}<strong>${stat.replace('<','&lt;')}</strong>${label(metric)}</div></div>`,palette[i]]),
-    ['My philosophy','project',9900,`<div class="copy">${label('The future of software engineering')}<h2>Closer to <br>customers<i>.</i></h2><p>When AI speeds up coding, engineers can test ideas with customers sooner. I want the person using my software to help shape it while I’m still building it.</p><a href="#Expertise">Explore my approach ${ne}</a></div><figure class="screen"><img src="media/agentops.jpg" alt="AgentOps evidence review"><img src="media/agentops-phone.jpg" alt="Mobile review"></figure>`,'#ceff45'],
+    ['My philosophy','project',9900,`<div class="copy">${label('The future of software engineering')}<h2>Closer to <br>customers<i>.</i></h2><p>When AI speeds up coding, engineers can test ideas with customers sooner. I want the person using my software to help shape it while I’m still building it.</p><a href="#Expertise">Explore my approach ${ne}</a></div><figure class="screen"><img src="media/agentops.jpg" alt="AgentOps evidence review"></figure>`,'#ceff45'],
     ['Projects','contactPrints',5200,`<div class="reelPhotos">${[...releases.map(([id])=>id),'tracegraph','splitline','fieldwork','mesh'].map(id=>`<a href="#case/${id}" aria-label="${find(id).name}"><img src="media/${find(id).images.Overview}" alt=""><b>${find(id).name}</b></a>`).join('')}</div><h2>Selected <br>work<i>.</i></h2>`],
     ...releases.map(([id,desc,tint],i)=>{
       const project=find(id)
       return ['Projects','project',6800,`<div class="copy">${label(num(i)+' / '+num(releases.length-1)+' &nbsp; '+topic(project))}<h2>${project.name}<i>.</i></h2><p>${desc}</p><div class="filmStack">${project.stack.join(' · ')}</div>
-        <a href="#case/${id}">Read the study ${ne}</a></div><figure class="screen"><img src="media/${project.images.Overview}" alt="${project.name} desktop"><img src="media/${project.images.Phone}" alt="${project.name} mobile"></figure>`,tint]
+        <a href="#case/${id}">Read the study ${ne}</a></div><figure class="screen"><img src="media/${project.images.Overview}" alt="${project.name} desktop"></figure>`,tint]
     }),
     ['All projects','filmSchool',5600,`<div class="copy">${label('Project archive')}<h2>Keep <br>exploring<i>.</i></h2><p>Search ${allRows.length} projects, from distributed inference to racing strategy.</p><a href="#Archive">Browse all projects ${ne}</a></div><div class="degrees">${['mesh','tracegraph','splitline'].map(id=>`<div><a href="#case/${id}"><h3>${find(id).name} ${ne}</h3><p>${find(id).title}</p></a></div>`).join('')}</div>`],
     ['Contact','outro',7300,`<div class="copy">${label('Adhityan Arvind / San Francisco')}<h2>Let’s <br>talk<i>.</i></h2><a class="address" href="mailto:${mail}">${mail} ${ne}</a><div class="links">${socials.slice(0,2).map(([k,url])=>external(k,url)).join('')}${cv}</div></div>${portrait}`]
@@ -213,10 +213,7 @@
       })
     }else outgoing?.remove()
     if(i===0&&innerWidth>800){
-      for(const [id] of releases){
-        const preview=find(id).images
-        for(const image of [preview.Overview,preview.Phone])new Image().src='media/'+image
-      }
+      for(const [id] of releases)new Image().src='media/'+find(id).images.Overview
     }
     const canvas=incoming.querySelector('canvas')
     draw=canvas?weave(canvas,i-3,tint):style==='contactPrints'?orbit([...incoming.querySelectorAll('a')]):null
