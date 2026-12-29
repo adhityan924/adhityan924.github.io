@@ -24,10 +24,10 @@ cover.onpointermove=paintLens
 cover.onpointerleave=()=>cover.classList.remove('inspecting')
 
 const negatives=[
- ['San Francisco','I’m Adhi','I’ve spent over four years building software, from banking systems to AI agents. Today I work at the intersection of product, engineering and customer needs.\nAs AI makes it faster to write code, I think more of an engineer’s job is figuring out what’s worth building. That’s why I sit with security analysts at Alaris. Together, we decide what an agent can handle and when a person should step in.','Experience','See my experience','bay'],
- ['AI infrastructure','Engineer','I build agents that investigate alerts. Then I work on the less visible part of the job, making the models behind those agents faster and cheaper to run.','case/relay','Inside Relay','silicon'],
- ['Formula 1','Race fan','I follow Formula 1 for the strategy. With Splitline, I can stop two laps at the same corner and see which driver brakes first.','case/splitline','Compare two laps','speed'],
- ['Orbital mechanics','Explorer','I wanted to see where a nearby asteroid was coming from. OrbitWatch puts its predicted path and distance from Earth on the same clock.','case/orbitwatch','Track an asteroid','space']
+ ['About Adhi','I’m Adhi','I’ve spent over four years building software, from banking systems to AI agents. As a forward deployed engineer, I work at the intersection of product, engineering and customer needs.\nI think AI will bring software engineers closer to customers. If it saves me an afternoon of coding, I want to spend it with a security analyst, testing a prototype together and finding out what I missed.','Experience','See my experience','bay','Adhi'],
+ ['AI infrastructure','Engineer','I build agents that investigate alerts. Then I work on the less visible part of the job, making the models behind those agents faster and cheaper to run.','case/relay','Inside Relay','silicon','AI'],
+ ['F1 racing','Race fan','I follow Formula 1 for the strategy. With Splitline, I can stop two laps at the same corner and see which driver brakes first.','case/splitline','Compare two laps','speed','F1'],
+ ['Space','Explorer','I wanted to see where a nearby asteroid was coming from. OrbitWatch puts its predicted path and distance from Earth on the same clock.','case/orbitwatch','Track an asteroid','space','Space']
 ]
 scene.setAttribute('aria-label','About me')
 scene.innerHTML=`<div class="darkroom">
@@ -42,12 +42,12 @@ scene.innerHTML=`<div class="darkroom">
   <div class="filmCopy">
     <div class="kicker">02 / About me</div><div class="exposure" aria-live="polite"></div>
     <div class="contactStrip"><p>Choose a frame to meet another side of me.</p>
-    <div class="proofs">${negatives.map(([tag,,,,,key],i)=>`<button class="${key}" aria-label="${tag}"><i class="photoBackdrop"></i><small>${num(i)}</small></button>`).join('')}</div></div>
+    <div class="proofs">${negatives.map(([tag,,,,,key,caption])=>`<button class="${key}" aria-label="${tag}"><i class="photoBackdrop"></i><small>${caption}</small></button>`).join('')}</div></div>
   </div>
 </div>
 <div class="bioDetails">
   <div><small>Off the clock</small><h3>Beyond the keyboard.</h3>
-  <p>I love helping people get past stage fright. On weekends, I’m usually working on my tennis backhand or second-guessing a Formula 1 pit stop.</p>
+  <p>I love public speaking. My favorite part is helping someone else get past stage fright. On weekends, I’m usually working on my tennis backhand or second-guessing a Formula 1 pit stop.</p>
   <a class="offTrack" href="#case/splitline">Compare two laps at Monza ${ne}</a></div>
   <div><small>Education</small>${schools.map(([name,study,when])=>`<div class="school"><div>${name}<span>${study}</span></div><time>${when}</time></div>`).join('')}</div>
 </div>`
@@ -60,13 +60,17 @@ revealSlide.oninput=()=>{
   develop()
 }
 develop()
-connectButtons($$('.proofs button'),i=>{
+const selectPortrait=connectButtons($$('.proofs button'),i=>{
   const [subject,title,copy,target,action,key]=negatives[i]
   lightBox.className='lightbox '+key
   $('.filmLabel span').textContent='AA / 35 MM  ·  '+num(i)
   exposure.innerHTML=`<small>Frame ${num(i)} / ${subject}</small><h2>${title}<i>.</i></h2><p>${copy.replace('\n','</p><p>')}</p>${sceneLink(target,action)}`
-  if(scene.contains(document.activeElement)&&document.activeElement.matches('.proofs button')&&lightBox.getBoundingClientRect().top<44){
-    window.scrollTo({top:page.offsetHeight,behavior:canMove()?'smooth':'instant'})
+  if(document.activeElement.matches('.proofs button')){
+    const strip=$('.contactStrip').getBoundingClientRect()
+    const delta=Math.min(exposure.getBoundingClientRect().bottom+16-innerHeight,strip.top-56)
+    const remaining=document.body.classList.contains('developing')?page.offsetHeight-scrollY:0
+    const distance=remaining+Math.max(0,delta)
+    if(distance>0)window.scrollBy({top:distance,behavior:canMove()?'smooth':'instant'})
   }
   animateScene($('.positive'),[{opacity:0},{opacity:1}],650)
   animateScene(exposure,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0'}])

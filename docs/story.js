@@ -33,7 +33,7 @@
   const label=t=>`<div class="caption">${t}</div>`
   const portrait=`<div class="portraitPrint"><div class="bay"><i class="photoBackdrop"></i></div><img width="1800" height="1200" src="media/portrait-1800.png" alt="Adhityan Arvind"></div>`
   const frames=[
-    ['Introduction','filmIntro',8100,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer. I work with customers to decide what to build, then write the code and see it through to launch.</p></div>${portrait}`],
+    ['Introduction','filmIntro',8100,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer at Alaris. I work where product, engineering and customers meet.</p></div>${portrait}`],
     ['Background','filmSchool',5900,`<div class="copy">${label('Education')}<h2>Where I <br>learned<i>.</i></h2></div><div class="degrees">${schools.slice(0,2).map(([name,degree,date],i)=>`<div><div class="jobStamp">${mark(schoolMarks[i])}${label(date)}</div><h3>${name}</h3><p>${degree}</p></div>`).join('')}</div>`],
     ['Background','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare two laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
     ...work.map(([stat,metric,body],i)=>['Experience','job job'+i,i===0?8200:6500,`
@@ -41,7 +41,7 @@
       <h2>${roleNames[i]}<i>.</i></h2><h3>${stories[i][1]}</h3><p>${body}</p>
       <div class="jobReel">${roleNames.map((name,j)=>`<button data-frame="${j+3}" aria-pressed="${j===i}">${name.split(' ')[0]}</button>`).join('')}</div></div>
       <div class="metricArt"><canvas aria-hidden="true"></canvas><div>${!i?'<s>22 min</s>':''}<strong>${stat.replace('<','&lt;')}</strong>${label(metric)}</div></div>`,palette[i]]),
-    ['Expertise','project',6900,`<div class="copy">${label('How I build')}<h2>Follow the<br>evidence<i>.</i></h2><p>I watch an analyst make a decision, then trace the steps back to the data. That’s how I decide what an agent can do and when a person needs to review it.</p><a href="#Expertise">Explore my approach ${ne}</a></div><figure class="screen"><img src="media/agentops.jpg" alt="AgentOps evidence review"><img src="media/agentops-phone.jpg" alt="Mobile review"></figure>`,'#ceff45'],
+    ['My philosophy','project',9900,`<div class="copy">${label('The future of software engineering')}<h2>Closer to <br>customers<i>.</i></h2><p>When AI speeds up coding, engineers can test ideas with customers sooner. I want the person using my software to help shape it while I’m still building it.</p><a href="#Expertise">Explore my approach ${ne}</a></div><figure class="screen"><img src="media/agentops.jpg" alt="AgentOps evidence review"><img src="media/agentops-phone.jpg" alt="Mobile review"></figure>`,'#ceff45'],
     ['Projects','contactPrints',5200,`<div class="reelPhotos">${[...releases.map(([id])=>id),'tracegraph','splitline','fieldwork','mesh'].map(id=>`<a href="#case/${id}" aria-label="${find(id).name}"><img src="media/${find(id).images.Overview}" alt=""><b>${find(id).name}</b></a>`).join('')}</div><h2>Selected <br>work<i>.</i></h2>`],
     ...releases.map(([id,desc,tint],i)=>{
       const project=find(id)
@@ -55,7 +55,7 @@
   play.innerHTML=`<i aria-hidden="true"></i>Play my story <span>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</span>`
   play.setAttribute('aria-haspopup','dialog')
   const chapters=[...new Set(frames.map(f=>f[0]))]
-  const frameNames=['Introduction','Education','Off the clock',...roleNames,'How I build','Selected work',
+  const frameNames=['Introduction','Education','Off the clock',...roleNames,'My philosophy','Selected work',
     ...releases.map(([id])=>find(id).name),'All projects','Contact']
   reader.innerHTML=`<div class="filmStage"></div>
     <div class="filmHead"><b>Adhityan Arvind</b><div>${chapters.map(name=>`<button data-frame="${frames.findIndex(f=>f[0]===name)}">${name}</button>`).join('')}</div><button class="exitFilm">Exit story</button></div>

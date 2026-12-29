@@ -4,6 +4,8 @@
 .theme7 #About .darkroom{padding-top:0}
 .theme7 #About .kicker,.theme7 #About .bioDetails small{font:500 .82em/1.35 monospace;text-transform:uppercase;letter-spacing:.09em;color:#45473d}
 #About .exposure>small{display:none}
+#About .proofs small{z-index:1;background:#151711;letter-spacing:.04em}
+#About:has(.proofs .speed[aria-pressed=true]) .offTrack{display:none}
 .theme7 #About .exposure h2{margin:.16em 0 .22em}
 .theme7 #About .exposure p{max-width:43ch;font-size:clamp(16px,1.32vw,23px)}
 #About .sceneLink{margin-top:1em}

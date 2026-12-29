@@ -122,7 +122,12 @@
     const idx=pages.indexOf(target)
     if(idx<0)return
     if(panel.open)panel.close()
-    if($('#story')?.open)$('#story').close()
+    const story=$('#story')
+    if(story?.open){
+      story.close()
+      if(target.id==='Expertise')target.querySelector('.domainTabs button').click()
+    }
+    if((target===scene||target===page)&&!$('.proofs button:first-child[aria-pressed=true]'))selectPortrait(0)
     if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id)
     navigate()
     window.scrollTo({top:positions[idx],behavior:canMove()?'smooth':'instant'})

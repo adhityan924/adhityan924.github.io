@@ -81,7 +81,7 @@ function model(j){
 const expertise=document.createElement('section')
 expertise.id='Expertise'
 expertise.tabIndex=-1
-expertise.innerHTML=head('02 / Technical expertise','How I build',external('GitHub',github))+`<p class="principle">I start by watching someone do the work. Then I build the smallest change that helps and measure what happens when they use it.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
+expertise.innerHTML=head('02 / Technical expertise','How I build',external('GitHub',github))+`<p class="principle">When I sit with a security analyst, I ask which decisions they’d trust an agent to make and what evidence they’d want to see first.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
  <div id="workbench" aria-live="polite"></div>`
 const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs button')],i=>{
   const [,id,steps,decision]=domains[i]
@@ -100,7 +100,7 @@ const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs bu
   bench.querySelector('img').loading='eager'
   animateScene(bench,[{opacity:.3,translate:'0 14px'},{opacity:1,translate:'0'}],400)
 })
-selectDomain(({1:2,2:3,3:1,5:4,6:0,7:1})[v])
+if(v!==7)selectDomain(({1:2,2:3,3:1,5:4,6:0})[v])
 
 root.prepend(career,expertise)
 if(v!==7)expertise.after(scene)
