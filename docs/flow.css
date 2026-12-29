@@ -94,7 +94,7 @@
   .chapterButton:not(.present){translate:0 -100%}
   .chapterButton .menuWord{margin-left:auto}
   .chapterButton:active{scale:1}
-  .theme7 #About,.theme7 article>section{padding-top:70px}
+  .theme7 #About,.theme7 #Experience,.theme7 #Expertise,.theme7 article>section{padding-top:70px}
   .theme7 article>section{scroll-margin-top:0}
   .theme7 article>section :is(button,a,input){scroll-margin-top:58px}
 }

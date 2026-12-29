@@ -136,6 +136,7 @@
     const idx=pages.indexOf(target)
     if(idx<0)return
     if(panel.open)panel.close()
+    if(target.id==='Archive')resetArchive()
     const story=$('#story')
     if(story?.open){
       story.close()

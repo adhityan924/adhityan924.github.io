@@ -3,7 +3,7 @@ const nav=['About','Experience','Expertise','Archive']
 const bar=page.querySelector('header')
 const brand=bar.querySelector('.brand')
 brand.innerHTML=`<span class="avatar"><img src="media/portrait-1800.png" alt=""></span>${home}`
-bar.querySelector('nav').innerHTML=nav.map(item=>btn(item==='Archive'?'All projects':item,item,'')).join('')+(v===3?btn('Contact','Contact',''):'')
+bar.querySelector('nav').innerHTML=nav.map(item=>btn(item==='Archive'?'All projects':item==='About'?'About me':item,item,'')).join('')+(v===3?btn('Contact','Contact',''):'')
 const menuButton=bar.querySelector('.smallmenu')
 menuButton.removeAttribute('data-open')
 menuButton.onclick=()=>paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>
@@ -43,6 +43,9 @@ connectButtons($$('.roleList button'),i=>{
   const box=$('#roleDetail')
   const highlight=metric.replace('<','&lt;')
   box.innerHTML=`<small class="roleDate">${name} · ${date}</small><div class="roleOutcome">${highlight} <span>${unit}</span></div><h3>${stories[i][1]}</h3><p>${task}</p><p>${result}</p>`
+  if(document.activeElement.closest('.roleList')&&innerWidth<=800){
+    box.scrollIntoView({behavior:canMove()?'smooth':'instant',block:'nearest'})
+  }
   animateScene(box,[{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0'}],340)
 })
 
@@ -51,20 +54,44 @@ const domains=[
   ['LLM inference','relay',['Requests','Scheduler','KV cache','Token stream'],'On a local CPU, I compared four scheduling policies. Continuous batching delivered 20.11 on-time completions per second at 36 requests per second, versus 13.33 for static batching.'],
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
-  ['Retrieval','strata',['Manuals','Chunking','Retrieval','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. Keeping sections together found every expected passage after reranking.'],
+  ['Retrieval','strata',['Manuals','Chunking','Search','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. Keeping sections together found every expected passage after reranking.'],
   ['Fine-tuning','callbench',['Define tools','Write examples','Tune Qwen','Grade calls'],'I compared prompting with fine-tuning on 48 finance requests. Small adapters got five more calls exactly right than six worked examples. The biggest failure was guessing missing details.'],
   ['Reinforcement learning','downrange',['Flight state','Decision','Reward','Stress test'],'I compared how different controllers brake on the same simulated descents. Harder conditions erased most of the advantage over a simple fixed choice.'],
   ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
 ]
 const decisions=[
-  ['What did the customer ask, and what evidence is available?', 'Which tool can answer this request?', 'Does the source support the proposed reply?', 'Can the reviewer verify every claim before sending?'],
-  ['How often do new prompts arrive?', 'Can a waiting prompt join as soon as another one finishes?', 'How much context can stay in memory for the next token?', 'How many requests finish before their deadline?'],
-  ['Which tokens must both versions process?', 'Where do the decoder layers split?', 'What happens when a worker stops mid-request?', 'Does the recovered output match the unsplit decoder?'],
-  ['How many rentals should we expect tomorrow?', 'Which observations were available at prediction time?', 'Which method wins at each forecast horizon?', 'Does it beat last week’s count on unseen days?'],
-  ['Which manuals can this reader see?', 'Should a passage stop at a word limit or a section boundary?', 'Do keywords or meaning find the right text?', 'Does reading the question and passage together improve the first result?'],
-  ['What information does each tool need?', 'When should the model ask for more details?', 'Which weights should learn the output format?', 'Did it get the tool and every value right?'],
-  ['How fast is the booster falling?', 'How much braking should the controller apply?', 'What happens when fuel costs more?', 'Does the policy hold up in gusts?'],
-  ['How are the layers divided across eight devices?', 'Which device holds the most state?', 'Does each stage fit within its memory budget?', 'How long could a user wait for the first token?']
+  ['A support engineer brings a question about a queue timeout. The reply needs a source.',
+   'The planner sends measurement questions to a calculator and policy questions to the manuals.',
+   'If Qwen returns an inaccurate quote, the tool looks for the exact sentence in the manual.',
+   'A reviewer can approve a sourced draft. A request for an undocumented GPU price goes to a person.'],
+  ['The load test sends short and long prompts to a local GPT-2 server at two different request rates.',
+   'Continuous batching fills each free slot immediately. A long answer can keep streaming while a new prompt joins.',
+   'The server reuses attention calculations. Sharing 48 of 51 prompt tokens cut the first-token wait from 15.8 to 9.09 ms.',
+   'The HTTP stream sends updated text and elapsed time after every token. The benchmark also checks the gaps between tokens.'],
+  ['Eight prompts produce 184 tokens per run. Each layout receives the same workload.',
+   'The coordinator assigns a prompt to the pipeline with the smaller total output budget so far.',
+   'Each pipeline uses two workers. Each worker runs six GPT-2 layers and keeps its own attention cache.',
+   'After a failure, the surviving pipeline replays the prompt and saved tokens. Rebuilding that state added 224.4 ms to the run.'],
+  ['The target is the total number of daily rentals. Station-level demand needs a different dataset.',
+   'I chose models on earlier dates and saved the final 90 days for testing.',
+   'The selection changes with the forecast horizon. At three days, repeating last week beat the more complex alternatives in validation.',
+   'The next-day model missed by 995 rentals per day on average, compared with 1,451 for the weekly baseline.'],
+  ['Strata masks sensitive text and filters passages by reader role before it ranks them.',
+   'With the same reranker, splitting by section found the right passage first on 16 questions. Fixed windows got 15.',
+   'BM25 looks for exact words. MiniLM finds related meanings. The search combines their rankings.',
+   'A second model scores up to 20 passages against the question. First-place hits rose from 13 to 16 on this test.'],
+  ['Each tool defines the arguments it accepts. The grader checks names, types and values without making a real call.',
+   'Six examples gave Qwen the right tool on 37 of 48 requests. Eight of those calls had argument errors.',
+   'LoRA trains small additions to the model. The experiment used 260 training requests and 48 test requests.',
+   'The tuned model got 34 complete calls right. It failed all eight tests that required asking for missing information.'],
+  ['The simulator tracks descent speed, sideways drift, tilt and rotation as the booster approaches the pad.',
+   'The rule-based controller switches the engine on or off. A learned controller can vary thrust continuously.',
+   'A larger fuel penalty cut average use from 572 to 477 kg. Stress-test landings fell from 165 to 154 out of 200.',
+   'Under stronger disturbances, PPO landed 27 times and the fixed choice landed 26 times in 200 flights each.'],
+  ['The simulator compares two replicas with two GPUs per stage against one replica with four GPUs per stage.',
+   'Each device needs room for model weights, cached attention and spare capacity.',
+   'The two-way split exceeded the memory budget, so the simulator withheld its timing estimate.',
+   'With four GPUs per stage, the last of 128 long prompts waited an estimated 63.89 seconds for its first token.']
 ]
 const marks=[
   'M19 24l12-6m-7 9 12-6m-7 9 12-6',
@@ -81,21 +108,21 @@ function model(j){
 const expertise=document.createElement('section')
 expertise.id='Expertise'
 expertise.tabIndex=-1
-expertise.innerHTML=head('02 / Technical expertise','How I build',external('GitHub',github))+`<p class="principle">When I sit with a security analyst, I ask which decisions they’d trust an agent to make and what evidence they’d want to see first.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
+expertise.innerHTML=head('02 / Technical expertise','How I build','')+`<p class="principle">When I sit with a security analyst, I ask which decisions they’d trust an agent to make and what evidence they’d want to see first.</p><div class="domainTabs">${domains.map(([name])=>`<button aria-controls="workbench">${name}</button>`).join('')}</div>
  <div id="workbench" aria-live="polite"></div>`
 const selectDomain=connectButtons([...expertise.querySelectorAll('.domainTabs button')],i=>{
   const [,id,steps,decision]=domains[i]
   const project=find(id)
   const bench=expertise.querySelector('#workbench')
   bench.innerHTML=`<div class="pipeline" aria-label="System flow">
-    ${steps.map((step,j)=>`<div><button aria-controls="question">${model(j)}${step}</button></div>`).join('')}
+    ${steps.map((step,j)=>`<div><button aria-controls="stepResult">${model(j)}${step}</button></div>`).join('')}
     </div>
-    <p id="question"></p>
+    <p id="stepResult"></p>
     <div class="engineering"><div><small>${project.name} / ${project.mode}</small><h3>${project.title}</h3>
     <p>${decision}</p>${skills(project)}${goCase(project,'Compare results')}</div>
-    <a class="evidenceShot" href="#case/${id}">${photo(project)}</a></div>`
+    <a class="evidenceShot" target="_blank" rel="noopener" href="media/${project.images.Overview}" aria-label="Open full image of ${project.name}">${photo(project)}<span>Full image ${ne}</span></a></div>`
   connectButtons([...bench.querySelectorAll('.pipeline button')],j=>{
-    bench.querySelector('#question').textContent=decisions[i][j]
+    bench.querySelector('#stepResult').textContent=decisions[i][j]
   })
   bench.querySelector('img').loading='eager'
   animateScene(bench,[{opacity:.3,translate:'0 14px'},{opacity:1,translate:'0'}],400)
@@ -108,13 +135,11 @@ const tabs=expertise.querySelector('.domainTabs')
 const marker=document.createElement('i')
 tabs.append(marker)
 function alignTab(){
-  const target=tabs.querySelector(':focus-visible')||tabs.querySelector('button:hover')||tabs.querySelector('[aria-pressed=true]')
+  const target=tabs.querySelector('[aria-pressed=true]')
   marker.style.width=target.offsetWidth+'px'
   marker.style.transform='translate('+target.offsetLeft+'px,'+(target.offsetTop+target.offsetHeight)+'px)'
 }
-for(const action of ['pointerover','pointerleave','focusin','focusout','click']){
-  tabs.addEventListener(action,()=>requestAnimationFrame(alignTab))
-}
+new MutationObserver(alignTab).observe(tabs,{subtree:true,attributeFilter:['aria-pressed']})
 new ResizeObserver(alignTab).observe(tabs)
 alignTab()
 $('#Projects .heading small').textContent=v===5?'03 / Monza · 2024':'03 / Projects'

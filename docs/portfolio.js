@@ -32,7 +32,7 @@ function projectLinks(p){
 }
 const topic=p=>`${p.domain} / ${p.field}`
 const art=(i,kind='film')=>`<span aria-hidden="true" class="artwork ${kind} pos${i}"></span>`
-const photo=p=>`<img src="media/${p.images.Overview}" alt="${p.name} interface" loading="lazy">`
+const photo=(p,alt='')=>`<img src="media/${p.images.Overview}" alt="${alt}" loading="lazy">`
 const goCase=(p,txt='Read case study')=>`<a class="go" href="#case/${p.id}">${txt} ${ne}</a>`
 const tabStrip=()=>primaryIds.map((id,i)=>`<button data-choose="${i}" aria-pressed="${i===0}"><small>${num(i)}</small> ${find(id).name}</button>`).join('')
 const more=`<a class="more" href="#Archive">All projects ${arrow}</a>`
@@ -50,7 +50,7 @@ function feature(){
   if(v===5)return heading+`<div class="garage"><div class="track"><div class="trackTop"><small>Italian GP / Qualifying</small><div>${window.lap.drivers.map((d,i)=>`<button title="${d.name}" data-driver="${i}" aria-pressed="${!i}">${d.code}</button>`).join('')}</div></div><svg viewBox="0 0 640 355" aria-label="Monza circuit with current sample position" role="img" class="circuit"></svg><div class="instruments"></div><input type="range" id="lap" min="0" aria-label="Lap sample"><div class="fine"><span>Drag to scrub the lap</span><a href="https://openf1.org/" target="_blank" rel="noopener">OpenF1 · Recorded data ${ne}</a></div></div>
   <div class="pit"><div class="projectInfo" aria-live="polite"></div><div class="selector">${tabStrip()}</div></div></div>`
   if(v===6)return heading+`<div class="os"><div class="bar"><i></i><i></i><i></i><strong>My projects</strong><span>6 folders</span></div><div class="files"><div class="folders">${items.map((p,i)=>`<button data-choose="${i}" aria-pressed="${!i}" style="--folder:${['#ffaa42','#86caae','#90bafd','#ff916c','#d4adff','#fee065'][i]}">${folder}<span>${p.name}</span></button>`).join('')}${githubMore}</div><div class="projectInfo" aria-live="polite"></div></div></div>`
-  return heading+`<div class="folio"><div class="selector">${items.map((p,i)=>`<button data-choose="${i}" aria-pressed="${!i}"><small>${num(i)}</small><span>${p.name}</span>${arrow}</button>`).join('')}${githubMore}</div><div class="projectInfo" aria-live="polite"></div></div>`
+  return heading+`<div class="folio"><div class="selector" role="group" aria-label="Preview a project">${items.map((p,i)=>`<button data-choose="${i}" aria-pressed="${!i}" aria-controls="preview"><small>${num(i)}</small><span>${p.name}</span></button>`).join('')}</div><div id="preview" class="projectInfo" aria-live="polite"></div></div>`
 }
 function choose(i){
   const p=find(primaryIds[i])
@@ -64,9 +64,9 @@ function choose(i){
   }
   if(v===7){
     info.setAttribute('aria-live','polite')
-    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span>${topic(p)}<b>Compare results ${ne}</b></span></a><p>${p.intro}</p>${skills(p)}`
+    info.innerHTML=`<a href="#case/${p.id}">${photo(p)}<span><strong>${p.name}</strong><b>Read case study ${ne}</b></span></a><small>${topic(p)}</small><p>${p.intro}</p>${skills(p)}`
   }
-  else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p)}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
+  else if(v===6)info.innerHTML=`<a href="#case/${p.id}">${photo(p,p.name+" interface")}</a><small>${p.subject}</small>${goCase(p,'Open '+p.name)}`
   else info.innerHTML=intro(p)
   if(!reduced.matches)info.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280})
 }
@@ -76,10 +76,10 @@ const socials=[['LinkedIn','https://www.linkedin.com/in/adhityan-arvind/'],['Git
 const external=(txt,url)=>`<a target="_blank" rel="noopener" href="${url}">${txt} ${ne}</a>`
 const timeline=stories.map(([date,title,where,body],i)=>`<details ${i===0?'open':''}><summary><time>${date}</time><div>${title}<span>${where}</span></div></summary><p>${body}</p></details>`).join('')
 root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
-<section id="Archive" tabindex="-1">${head('02 / Directory','Project archive','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
+<section id="Archive" tabindex="-1">${head('02 / Directory','All projects','<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Search projects or tools"></label>')}
 <div class="chips"><select aria-label="Domain" id="domain"><option value="">All domains</option></select>
 <select aria-label="Technical field" id="field"><option value="">All technical fields</option></select>
-<button id="onGitHub" aria-pressed="false">On GitHub</button><button data-reset hidden>Clear filters</button></div>
+<button id="onGitHub" aria-pressed="false">Public code only</button><button data-reset hidden>Clear filters</button></div>
 <div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
 <section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
 <section id="Contact" tabindex="-1"><div class="farewell"><img src="media/portrait-1800.png" alt=""></div>${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
@@ -112,6 +112,13 @@ onGitHub.onclick=()=>{
   expanded=false
   list()
 }
+const archiveSearch=$('#Archive input[type=search]')
+function resetArchive(){
+  domain.value=field.value=archiveSearch.value=''
+  onGitHub.setAttribute('aria-pressed','false')
+  expanded=false
+  list()
+}
 const projectLink=p=>p.repo?`href="${github}/${p.repo}" target="_blank" rel="noopener"`:`href="#case/${p.id}"`
 function matchesStudy(p,term){
   const text=[p.name,p.subject,topic(p),p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
@@ -119,33 +126,30 @@ function matchesStudy(p,term){
   return text.includes(term)
 }
 function list(){
-  const q=$('input[type=search]').value.trim().toLowerCase()
+  const q=archiveSearch.value.trim().toLowerCase()
   const publishedOnly=onGitHub.getAttribute('aria-pressed')==='true'
   const filtered=allRows.filter(p=>(!domain.value||domain.value===p.domain)
     &&(!field.value||field.value===p.field)
     &&(!publishedOnly||p.repo||published.has(p.id))&&matchesStudy(p,q))
   $('.chips [data-reset]').hidden=!(domain.value||field.value||publishedOnly||q)
   const visible=expanded?filtered:filtered.slice(0,6)
-  $('.count').textContent=filtered.length===1?'1 result':`${visible.length} of ${filtered.length} results`
-  $('.results').innerHTML=visible.map(p=>`<a ${projectLink(p)}><strong>${p.name}${p.repo?'':'<br><span class="labLink">Compare</span>'}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
+  $('.count').textContent=filtered.length===1?'1 result':visible.length===filtered.length?`${filtered.length} results`:`${visible.length} of ${filtered.length} results`
+  $('.results').innerHTML=visible.map(p=>`<a ${projectLink(p)}><strong>${p.name}<br><span class="labLink">${p.repo?'GitHub':'Case study'}</span></strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
   $('.expand').hidden=filtered.length<=6
   $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
 }
 $('.expand').onclick=()=>{expanded=!expanded;list();if(!expanded)$('#Archive').scrollIntoView()}
-$('input[type=search]').oninput=()=>{expanded=false;list()}
+archiveSearch.oninput=()=>{expanded=false;list()}
 list()
 
 
-let current=null
+let current=null,studyPosition=null
 const closeButton='<button class="close" aria-label="Close">×</button>'
 function paintDialog(html){
   panel.innerHTML=closeButton+html
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
   panel.querySelector('.close').focus({preventScroll:true})
-}
-function readCase(id){
-  if(find(id))location.hash='case/'+id
 }
 function showCase(p){
   current=p
@@ -169,6 +173,10 @@ function showCase(p){
 }
 function closeDialog(){
   if(current){
+    if(history.state?.study){
+      history.back()
+      return
+    }
     history.replaceState(null,'',location.href.split('#')[0]+returnAnchor)
     current=null
   }
@@ -184,6 +192,12 @@ function navigate(){
   if(p){showCase(p);return}
   if(panel.open)panel.close()
   current=null
+  if(studyPosition!==null&&hash===returnAnchor){
+    window.scrollTo({top:studyPosition,behavior:'instant'})
+    studyPosition=null
+    return
+  }
+  studyPosition=null
   const target=document.getElementById(hash.slice(1))
   returnAnchor=target?hash:''
   if(target)target.focus({preventScroll:true})
@@ -192,10 +206,14 @@ window.addEventListener('hashchange',navigate)
 panel.addEventListener('cancel',e=>{e.preventDefault();closeDialog()})
 document.addEventListener('click',e=>{
   if(e.target===panel||e.target.closest('.close,[data-close]'))return closeDialog()
-  const next=e.target.closest('.readerend a')
-  if(next&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  const study=e.target.closest('a[href^="#case/"]')
+  if(study&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
     e.preventDefault()
-    history.replaceState(null,'',next.hash)
+    if(current)history.replaceState(history.state,'',study.hash)
+    else{
+      studyPosition=scrollY
+      history.pushState({study:true},'',study.hash)
+    }
     navigate()
     return
   }
@@ -206,16 +224,13 @@ document.addEventListener('click',e=>{
     choose(+pos)
     if(v===7&&e.detail&&innerWidth<=670){
       const preview=$('.projectInfo')
-      if(preview.getBoundingClientRect().top<50)preview.scrollIntoView({behavior:canMove()?'smooth':'instant'})
+      if(preview.getBoundingClientRect().top>innerHeight*.56)preview.scrollIntoView({behavior:canMove()?'smooth':'instant',block:'center'})
     }
   }
   if(b.hasAttribute("data-chart"))plot(current.id,+b.dataset.chart)
   if(b.hasAttribute('data-reset')){
-    domain.value=field.value=$('input[type=search]').value=''
-    onGitHub.setAttribute('aria-pressed','false')
-    expanded=false
-    list()
-    $('input[type=search]').focus()
+    resetArchive()
+    archiveSearch.focus()
   }
   if(open){
     if(open==='Menu')return mobileMenu()

@@ -107,8 +107,9 @@ article>section+section{border-top:1px solid var(--edge)}
 .folio{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
 .folio button{display:flex;width:100%;gap:.7em;align-items:center;font:400 3.38vw/1 A;text-transform:uppercase;letter-spacing:0;padding:.55em .25em}
 .folio button[aria-pressed=true]{background:#caff38}
-.folio small{font:500 .3em monospace}
-.folio button svg{margin-left:auto;width:.85em}
+.folio .selector small{font:500 .3em monospace}
+.folio .projectInfo small{display:block;margin-top:2.2em;line-height:1.5}
+.folio .projectInfo strong{font-weight:600;font-size:1.1em}
 .folio .projectInfo a{display:block;background:#181818;color:white;padding:.75em;rotate:2deg;box-shadow:14px 14px #b0d839}
 .folio .projectInfo a>span:last-child{display:flex;padding:.94em .3em .3em;align-items:center;justify-content:space-between}
 
@@ -238,10 +239,10 @@ dialog:has(.mobileMenu){max-width:390px}
   .files .projectInfo{border-left:0;border-top:2px solid;padding:14px;grid-template-columns:100%;justify-items:center}
   .files .projectInfo small{display:none}
   .files .go{font-size:14px}
-  .folio{display:flex;flex-direction:column-reverse}
+  .folio{display:flex;flex-direction:column}
   .folio .selector{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .folio button{font-size:5.2vw}
-  .folio small{font-size:10px}
+  .folio button{font-size:5.2vw;min-height:44px}
+  .folio .selector small{font-size:10px}
   .folio .projectInfo a{rotate:1deg;box-shadow:6px 6px #b0d839}
   .search{width:100%;margin-top:10px}
   .chips button,.tags span{font-size:12px}

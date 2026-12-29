@@ -41,8 +41,9 @@
 .engineering{display:grid;grid-template-columns:40% 53%;justify-content:space-between;align-items:center}
 .engineering h3{font-size:clamp(30px,3.12vw,60px);margin-top:.38em}
 .engineering .tags{margin:1.2em 0 1.5em}
-.evidenceShot{border:1px solid var(--edge);overflow:hidden;border-radius:var(--r);background:var(--paper);box-shadow:0 1vw 3vw #0002}
+.evidenceShot{display:block;position:relative;border:1px solid var(--edge);overflow:hidden;border-radius:var(--r);background:var(--paper);box-shadow:0 1vw 3vw #0002}
 .evidenceShot img{width:100%;max-height:32vw;object-fit:cover;object-position:top;transition:scale .5s}
+.evidenceShot span{position:absolute;bottom:.7em;right:.7em;display:flex;align-items:center;gap:.5em;border-radius:40px;padding:.55em 1em;font-size:14px;color:white;background:#141512}
 .evidenceShot:hover img{scale:1.03}
 .theme1 #Experience{background:linear-gradient(110deg,#070e1d 25%,#070e1ddd),url(media/horizon.png) right center/cover}
 .theme1 .bigMetric strong{font-family:F;font-style:italic}
@@ -55,7 +56,7 @@
 .theme5 .domainTabs button[aria-pressed=true]{color:#131010}
 .theme5 .roleList button{font-style:italic;font-weight:720}
 .theme6 .roleList button,.theme6 .engineering h3{font-family:P}
-.theme6 .pipeline div,.theme6 .domainTabs button,.theme6 .evidenceShot{border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:9px}
+.theme6 .pipeline div,.theme6 .domainTabs button,.theme6 .evidenceShot{display:block;position:relative;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:9px}
 .theme6 .domainTabs button[aria-pressed=true]{background:#ffc068;color:var(--ink)}
 .theme7 .roleList button[aria-pressed=true]{background:#cdff39;padding-inline:.6em}
 .theme7 .pipeline div{background:#181817;color:var(--paper)}
@@ -122,9 +123,10 @@
 .pipeline button:is(:hover,:focus-visible,[aria-pressed=true]) g{translate:0 -6px;stroke:var(--accent)}
 .theme7 .pipeline div:not(:has([aria-pressed=true])) .diagram{fill:var(--ink)}
 .theme7 .pipeline div:not(:has([aria-pressed=true])) button:hover g{stroke:#cdff39}
-#question{text-align:center;margin:0 0 2.5em;min-height:1.6em;text-wrap:balance;color:var(--faint)}
+#stepResult{text-align:center;max-width:68ch;margin:0 auto 2.5em;min-height:3.2em;line-height:1.5;text-wrap:balance;color:var(--faint)}
 @media(max-width:720px){
-  .domainTabs{gap:6px 18px}
+  .domainTabs{gap:4px 18px}
+  #Expertise .domainTabs button{min-height:44px}
   .pipeline button{font-size:12px;text-wrap:balance}
-  #question{min-height:3em;font-size:14px}
+  #stepResult{min-height:6em;font-size:14px}
 }
