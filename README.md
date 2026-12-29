@@ -4,7 +4,7 @@
 
 I’m a forward deployed engineer. I build systems with the people who rely on them. This portfolio shows the decisions I made, the evidence I used and where each approach falls short.
 
-## Fourteen projects with public code
+## Fourteen selected projects with public code
 
 | Project | Try one experiment | What it teaches |
 | --- | --- | --- |

@@ -1,19 +1,19 @@
 (()=>{
-  const roleNames=['Alaris','K-Nex','Deutsche Bank','Goyotta Software Labs']
+  const roleNames=['Alaris','Knex LLC','Deutsche Bank','Goyotta Software Labs']
   const jobMarks=['alaris.svg','knex.svg','deutsche.svg',null]
   const schoolMarks=['cmu.png','psg.png','sba.png']
   const mark=file=>file?`<img class="institution" alt="" src="media/marks/${file}">`:'<b class="institution" aria-hidden="true">G</b>'
   const palette=['#d1ff45','#afc5ff','#ff865e','#f5bddf']
   const work=[
     ['<6 min','Alert triage','I built investigation agents with security analysts. The agents gathered evidence. Analysts kept the final say.'],
-    ['<200 ms','Semantic queries','I built a search assistant for legal teams. They could find a clause across thousands of documents by describing its meaning.'],
+    ['<200 ms','Passage retrieval','I built a search assistant for legal teams. They could find a clause across thousands of documents by describing its meaning.'],
     ['5M+','Customer profiles','I helped move a banking platform to cloud microservices. A lookup that took 15 seconds came down to five.'],
-    ['30%','Gain in crop accuracy','My team used a decision tree to recommend crops and soil moisture sensors to guide irrigation.']
+    ['30%','Gain in crop recommendation accuracy','My team used a decision tree to recommend crops and soil moisture sensors to guide irrigation.']
   ]
   const releases=[
     ['agentops','I built a support agent that shows its sources. If it can’t back up a reply, the engineer can’t approve it.','#d1ff45'],
     ['strata','When a manual changes, what happens to the citations? I reuse unchanged embeddings and trace each answer to the new line numbers.','#efaeff'],
-    ['relay','At 72 requests per second, two schedulers met the same 54 deadlines out of 60. One finished six replies late. The other rejected six requests.','#9ccaff'],
+    ['relay','At 72 requests per second, both schedulers finished 54 of 60 requests on time. Continuous batching finished six late. Adaptive scheduling rejected six.','#9ccaff'],
     ['orbitwatch','I put JPL’s predicted asteroid paths and the distance from Earth on one clock. Scrub forward to see a close approach.','#ff9265'],
     ['downrange','I scored thousands of simulated flights to teach a booster to land. On the same approach, it went from missing by 17.2 m to landing 9 cm from center.','#b7b5ff'],
     ['pitchvision','I mapped players from overhead footage onto a pitch and ranked passing lanes by the space defenders left open.','#ceff5a']
@@ -39,7 +39,7 @@
     ...work.map(([stat,metric,body],i)=>['Experience','job job'+i,i===0?8200:6500,`
       <div class="copy"><div class="jobStamp">${mark(jobMarks[i])}${label(stories[i][0]+' &nbsp; / &nbsp; '+['San Francisco','Remote','Bangalore','Coimbatore'][i])}</div>
       <h2>${roleNames[i]}<i>.</i></h2><h3>${stories[i][1]}</h3><p>${body}</p>
-      <div class="jobReel">${roleNames.map((name,j)=>`<button data-frame="${j+3}" aria-pressed="${j===i}">${name.split(' ')[0]}</button>`).join('')}</div></div>
+      <div class="jobReel">${roleNames.map((name,j)=>`<button data-frame="${j+3}" aria-pressed="${j===i}">${name.replace(" Software Labs","").replace(" LLC","")}</button>`).join('')}</div></div>
       <div class="metricArt"><canvas aria-hidden="true"></canvas><div>${!i?'<s>22 min</s>':''}<strong>${stat.replace('<','&lt;')}</strong>${label(metric)}</div></div>`,palette[i]]),
     ['My philosophy','project',9900,`<div class="copy">${label('The future of software engineering')}<h2>Closer to <br>customers<i>.</i></h2><p>When AI speeds up coding, engineers can test ideas with customers sooner. I want the person using my software to help shape it while I’m still building it.</p><a href="#Expertise">Explore my approach ${ne}</a></div><figure class="screen"><img src="media/agentops.jpg" alt="AgentOps evidence review"></figure>`,'#ceff45'],
     ['Projects','contactPrints',5200,`<div class="reelPhotos">${[...releases.map(([id])=>id),'tracegraph','splitline','fieldwork','mesh'].map(id=>`<a href="#case/${id}" aria-label="${find(id).name}"><img src="media/${find(id).images.Overview}" alt=""><b>${find(id).name}</b></a>`).join('')}</div><h2>Selected <br>work<i>.</i></h2>`],
@@ -59,7 +59,7 @@
     ...releases.map(([id])=>find(id).name),'All projects','Contact']
   reader.innerHTML=`<div class="filmStage"></div>
     <div class="filmHead"><b>Adhityan Arvind</b><div>${chapters.map(name=>`<button data-frame="${frames.findIndex(f=>f[0]===name)}">${name}</button>`).join('')}</div><button class="exitFilm">Exit story</button></div>
-    <div class="filmFoot"><button class="transport"></button><select aria-label="Jump to a story chapter">${frameNames.map((name,i)=>`<option value="${i}">${num(i)} · ${name.replace(' Software Labs','')}</option>`).join('')}</select>
+    <div class="filmFoot"><button class="transport"></button><select aria-label="Jump to a story chapter">${frameNames.map((name,i)=>`<option value="${i}">${name.replace(' Software Labs','')}</option>`).join('')}</select>
     <div class="tracks">${frameNames.map((name,i)=>`<button data-frame="${i}" aria-label="Frame ${i+1}, ${name}" title="${name}"><i></i></button>`).join('')}</div>
     <output></output><button class="backFrame" aria-label="Previous frame">${arrow}</button><button class="nextFrame" aria-label="Next frame">${arrow}</button></div>`
   const stage=reader.querySelector('.filmStage')

@@ -44,7 +44,7 @@ page.addEventListener('pointermove',e=>{
 })
 const stories=[
   ['2026 to present','Forward Deployed Engineer','San Francisco','Built autonomous investigation agents with security teams. Triage time fell from 22 minutes to under six. Prompt caching and context compression reduced inference cost by 80%.'],
-  ['2025','AI Product Engineering Intern','K-Nex · Remote','Built a legal document extraction pipeline and a retrieval assistant that answered semantic queries in under 200 milliseconds.'],
-  ['2021 to 2024','Software Engineer II','Deutsche Bank · Bangalore','Migrated a customer data platform to cloud microservices, supporting over five million profiles. Improved search with Spring Boot and Kafka.'],
+  ['2025','AI Product Engineering Intern','Knex LLC · Remote','Built a lease extraction API and a search assistant that retrieved relevant passages in under 200 milliseconds.'],
+  ['2021 to 2024','Software Development Engineer II','Deutsche Bank · Bangalore','Migrated a customer data platform to cloud microservices, supporting over five million profiles. Improved search with Spring Boot and Kafka.'],
   ['2019 to 2020','Product Intern','Goyotta Software Labs · Coimbatore','Led a team building crop recommendations and connected irrigation tools for farmers.']
 ]

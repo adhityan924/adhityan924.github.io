@@ -28,7 +28,7 @@ if(v===7)$('.cover h1').setAttribute('aria-label',home)
 
 const roles=[
   [v===7?'Alaris':'Security AI','San Francisco','Jan 2026 to present','22 min to under 6 min','per alert','I work directly with security analysts, from the first customer interview to deployment. My agents gather evidence for review, cutting triage from 22 minutes to under six.','Prompt caching and context compression cut inference costs by 80%, to under $2 per investigation.'],
-  ['K-Nex','Remote','Jun to Aug 2025','<200 ms','semantic query time','I built a retrieval assistant for thousands of legal documents. Teams could search by meaning and get answers through a FastAPI service.','I also turned lease terms into structured data, cutting manual legal review by 90%.'],
+  ['Knex LLC','Remote','Jun to Aug 2025','<200 ms','to retrieve relevant passages','I built a search assistant that helped legal teams find clauses across thousands of documents by describing what they meant.','I also built a FastAPI service that extracted lease terms into structured JSON, cutting manual legal review by 90%.'],
   ['Deutsche Bank','Bangalore','Jul 2021 to Jul 2024','5M+','customer profiles supported','I helped move a customer data platform to cloud microservices. A Spring Boot search service cut lookups from 15 seconds to five.','Kafka and Elasticsearch handled more than 17 million records per day. Risk analysts saw query times fall from eight seconds to two.'],
   ['Goyotta Software Labs','Coimbatore','Dec 2019 to Apr 2020','30%','improvement in crop recommendation accuracy','I led an intern team building tools for farmers. We paired a decision tree with government agricultural data to recommend crops.','We connected soil moisture sensors to a mobile app so farmers could manage irrigation remotely.']
 ]
@@ -55,7 +55,7 @@ const domains=[
   ['Distributed systems','mesh',['Prompt','Coordinator','CPU workers','Recovery'],'I stopped a worker during generation. The surviving pipeline rebuilt its cache from committed tokens. All eight recorded outputs matched the unsplit decoder on the same host.'],
   ['Machine learning','fieldwork',['Bike rentals','Time split','Five models','90-day test'],'I tested five forecasting approaches. A ridge model reduced one-day error by 31.4% against last week’s count. At three days, repeating last week won validation.'],
   ['Retrieval','strata',['Manuals','Chunking','Search','Reranking'],'I changed the way four manuals were split, then tested the same 16 questions. Keeping sections together found every expected passage after reranking.'],
-  ['Fine-tuning','callbench',['Define tools','Write examples','Tune Qwen','Grade calls'],'I compared prompting with fine-tuning on 48 finance requests. Small adapters got five more calls exactly right than six worked examples. The biggest failure was guessing missing details.'],
+  ['Fine-tuning','callbench',['Define tools','Write examples','Tune Qwen','Grade calls'],'I compared prompting with fine-tuning on 48 finance requests. With LoRA adapters, Qwen got 34 calls exactly right, up from 29 with six examples in the prompt. The biggest failure was guessing missing details.'],
   ['Reinforcement learning','downrange',['Flight state','Decision','Reward','Stress test'],'I compared how different controllers brake on the same simulated descents. Harder conditions erased most of the advantage over a simple fixed choice.'],
   ['Infrastructure','fabric',['Model layout','GPU memory','Fit check','Time estimate'],'I modeled two layouts on eight GPUs. One lowered estimated peak memory from 87.64 to 69.46 GB. The simulation still estimated 64 seconds to the slowest first token.']
 ]
@@ -71,7 +71,7 @@ const decisions=[
   ['Eight prompts produce 184 tokens per run. Each layout receives the same workload.',
    'The coordinator assigns a prompt to the pipeline with the smaller total output budget so far.',
    'Each pipeline uses two workers. Each worker runs six GPT-2 layers and keeps its own attention cache.',
-   'After a failure, the surviving pipeline replays the prompt and saved tokens. Rebuilding that state added 224.4 ms to the run.'],
+   'After a failure, the surviving pipeline replays the prompt and saved tokens. With the same scheduler, a worker failure increased median generation time by 224.4 ms.'],
   ['The target is the total number of daily rentals. Station-level demand needs a different dataset.',
    'I chose models on earlier dates and saved the final 90 days for testing.',
    'The selection changes with the forecast horizon. At three days, repeating last week beat the more complex alternatives in validation.',
