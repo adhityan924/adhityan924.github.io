@@ -18,6 +18,11 @@
     const label=el.querySelector('.heading small')
     if(label)label.textContent=num(i)+' / '+({Projects:'Case studies',Archive:'Directory'}[el.id]||chapters[i][1])
   })
+  const opening=document.createElement('div')
+  opening.className='opening'
+  page.before(opening)
+  opening.append(page,scene)
+  const compact=matchMedia('(max-width:800px)')
   const face=$('.cover .face')
   const print=$('.negative img')
   const floating=document.createElement('img')
@@ -30,53 +35,63 @@
   const clamp=v=>Math.max(0,Math.min(1,v))
   const smooth=t=>t*t*(3-2*t)
   const mix=(a,b,t)=>a+(b-a)*t
+  let height=0
   function measure(){
-    document.body.classList.remove('developing')
+    const top=page.getBoundingClientRect()
+    const about=scene.getBoundingClientRect()
     positions=pages.map(el=>el.getBoundingClientRect().top+scrollY)
+    positions[0]=0
+    positions[1]=top.height
     maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight)
-    const relative=(el,top)=>{
+    height=Math.min(innerHeight,top.height)
+    opening.style.setProperty('--run',height+'px')
+    opening.style.setProperty('--pin',height-top.height+'px')
+    const relative=(el,box,offset=0)=>{
       const rect=el.getBoundingClientRect()
-      return {x:rect.left,y:rect.top+scrollY-top,w:rect.width,h:rect.height}
+      return {x:rect.left,y:rect.top-box.top+offset,w:rect.width,h:rect.height}
     }
-    source=relative(face,Math.max(0,positions[1]-innerHeight))
-    destination=relative(print,positions[1])
-    windowBox=relative($('.negative'),positions[1])
+    source=relative(face,top,height-top.height)
+    destination=relative(print,about)
+    windowBox=relative($('.negative'),about)
+    floating.style.width=source.w+'px'
     paint()
   }
   function developCover(){
-    const height=Math.min(innerHeight,positions[1])
     const remaining=positions[1]-scrollY
     const t=1-remaining/height
-    if(!sheet.hidden&&t>=.49)setPrints(false,false)
-    if(!canMove()||t<=0||t>=.999||!source.w||!destination.w){
+
+    if(!canMove()||t<=0||t>=1||source.y<0||!source.w||!destination.w){
       document.body.classList.remove('developing')
       return
     }
-    const move=smooth(clamp((t-.02)/.72))
-    const reveal=smooth(clamp((t-.16)/.41))
-    const finish=smooth(clamp((t-.72)/.24))
+    const move=smooth(clamp(t/.66))
+    const reveal=smooth(clamp((t-.78)/.17))
     document.body.classList.add('developing')
-    page.style.setProperty('--lift',(height-remaining)+'px')
-    page.style.setProperty('--fade',1-smooth(clamp(t/.48)))
-    scene.style.setProperty('--lift',-remaining+'px')
-    scene.style.setProperty('--fade',reveal)
-    scene.style.setProperty('--ink',smooth(clamp((t-.25)/.4)))
-    scene.style.setProperty('--finish',finish)
-    scene.style.setProperty('--rise',(1-move)*62+'px')
-    page.style.setProperty('--touch',t<.49?'auto':'none')
-    scene.style.setProperty('--touch',t<.49?'none':'auto')
+    if(!compact.matches){
+      page.style.setProperty('--lift',(height-remaining)+'px')
+      scene.style.setProperty('--lift',-remaining+'px')
+    }
+    page.style.setProperty('--fade',1-smooth(clamp(t/.29)))
+    scene.style.setProperty('--fade',smooth(clamp((t-.17)/.28)))
+    scene.style.setProperty('--ink',smooth(clamp((t-.29)/.30)))
+    scene.style.setProperty('--finish',smooth(clamp((t-.66)/.12)))
+    scene.style.setProperty('--reveal',reveal)
+    scene.style.setProperty('--rise',(1-move)*34+'px')
+    page.style.setProperty('--touch',t<.22?'auto':'none')
+    scene.style.setProperty('--touch',t<.45?'none':'auto')
     const x=mix(source.x,destination.x,move)
-    const y=mix(source.y,destination.y,move)
-    const w=mix(source.w,destination.w,move)
+    const settle=source.y<windowBox.y?smooth(clamp(t/.3)):move
+    const y=mix(source.y,destination.y,settle)
     const h=mix(source.h,destination.h,move)
-    const crop=smooth(clamp((t-.22)/.52))
-    const edges=[0,1-(windowBox.x+windowBox.w-destination.x)/destination.w,
-      1-(windowBox.y+windowBox.h-destination.y)/destination.h,(windowBox.x-destination.x)/destination.w]
-    floating.style.transform=`translate3d(${x}px,${y}px,0) scale(${w/source.w},${h/source.h})`
-    floating.style.width=source.w+'px'
-    floating.style.clipPath='inset('+edges.map(v=>Math.max(0,v)*crop*100+'%').join(' ')+')'
-    floating.style.opacity=1-finish
-    floating.style.filter=`grayscale(${cover.classList.contains('inColor')?0:1-move}) contrast(${1.15-move*.15})`
+    const scale=h/source.h
+    const crop=smooth(clamp((t-.04)/.34))
+    const edges=[windowBox.y-y,x+source.w*scale-windowBox.x-windowBox.w,
+      y+h-windowBox.y-windowBox.h,windowBox.x-x]
+    floating.style.transform=`translate3d(${x}px,${y}px,0) scale(${scale})`
+    floating.style.clipPath='inset('+edges.map(v=>Math.max(0,v)*crop/scale+'px').join(' ')+')'
+    floating.style.opacity=1-reveal
+    floating.style.filter=`grayscale(1) contrast(${1.15+move*.05})`
+    floating.style.maskImage=`linear-gradient(${compact.matches?'180deg':'90deg'},black ${(compact.matches?70:67)+move*34}%,transparent ${(compact.matches?100:91)+move*14}%)`
   }
   function paint(){
     frame=0

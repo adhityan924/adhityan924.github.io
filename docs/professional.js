@@ -1,9 +1,9 @@
 (()=>{
-const nav=['About','Experience','Expertise','Projects']
+const nav=['About','Experience','Expertise','Archive']
 const bar=page.querySelector('header')
 const brand=bar.querySelector('.brand')
-brand.innerHTML=`<span class="avatar"><img src="media/portrait.png" alt=""></span>${home}`
-bar.querySelector('nav').innerHTML=nav.map(item=>btn(item,item,'')).join('')+(v===3?btn('Contact','Contact',''):'')
+brand.innerHTML=`<span class="avatar"><img src="media/portrait-1800.png" alt=""></span>${home}`
+bar.querySelector('nav').innerHTML=nav.map(item=>btn(item==='Archive'?'All projects':item,item,'')).join('')+(v===3?btn('Contact','Contact',''):'')
 const menuButton=bar.querySelector('.smallmenu')
 menuButton.removeAttribute('data-open')
 menuButton.onclick=()=>paintDialog(`<section class="mobileMenu"><h2 id="dialogTitle">${home}</h2>
@@ -15,7 +15,7 @@ const copy={
   3:'I build AI agents for security teams and the model servers behind them.',
   5:'I build AI systems for security analysts. Off the clock, I use race telemetry to understand Formula 1 strategy.',
   6:'I build AI tools with security teams, from the first customer interview to the production rollout.',
-  7:'I build AI agents that help security analysts investigate alerts, from initial triage to human review.'
+  7:'I work with security analysts to build AI agents that investigate alerts.'
 }
 if(v===3){
   $('.hero h1').innerHTML='Adhityan<br>Arvind<span>.</span>'

@@ -2,7 +2,7 @@ const v=Number(document.querySelector("main").className.slice(1))
 const page = document.querySelector('main')
 const panel = document.querySelector('dialog')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const resume = 'https://drive.google.com/drive/folders/1d27ErCS35_ukSQuWp6kk8ps5j8xMu08z?usp=sharing'
+const resume = 'https://drive.google.com/viewerng/viewer?url=https%3A%2F%2Fadhityan924.github.io%2FAdhityan_FDE_Final.pdf'
 const github = 'https://github.com/adhityan924'
 const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 const ne = `<i class="ne">${arrow}</i>`
@@ -11,7 +11,7 @@ const menu = '<button class="smallmenu" data-open="Menu">Menu</button>'
 const btn = (name,target='Projects',cls='primary')=>`<button class="${cls}" data-open="${target}">${name}</button>`
 const links = (items=['Projects','Experience','About'])=>`<nav>${items.map(i=>btn(i,i,'')).join('')}</nav>`
 const contact = btn('Get in touch '+ne,'Contact','contact')
-const cv = `<a class="cv" href="Adhityan_FDE_Final.pdf" target="_blank" rel="noopener">Résumé PDF ${ne}</a>`
+const cv = `<a class="cv" href="${resume}" target="_blank" rel="noopener">Résumé PDF ${ne}</a>`
 const work = btn('Explore work '+arrow)
 const tag = 'Forward Deployed Engineer'
 const place = 'San Francisco, CA'
@@ -33,9 +33,9 @@ const repositories = [
 ]
 const gallery = [['OrbitWatch','orbitwatch','Near-Earth asteroid tracking'],['Downrange','downrange','Reusable rocket landing simulation'],['QuantLab','quantlab','Market forecasting and model comparison'],['PitchVision','pitchvision','Computer vision and player tracking'],['TraceGraph','tracegraph','Transaction network analysis'],['Relay','relay','Comparing four scheduling policies on a CPU'],['Resonance','resonance','Interactive wave simulation']]
 page.innerHTML = `<header><span class="brand">${aa} ${home}</span>${links(['Work','Experience','About'])}${btn('Contact '+ne,'Contact','contact')}${menu}</header>
-<div class="cover"><h1>Adhityan</h1><img class="face" alt="Adhityan Arvind" src="media/portrait.png">
-<section><div class="eyebrow"><i></i>${place}</div><h2>Forward<br>Deployed<br>Engineer<span>.</span></h2>${btn('Selected work '+ne)}</section>
-<aside>${btn('<i></i>About me '+ne,'About','about')}<p>I build AI agents that help security teams investigate alerts and check the evidence.</p>${cv}</aside></div>
+<div class="cover"><h1>Adhityan</h1><img class="face" width="1800" height="1200" fetchpriority="high" alt="Adhityan Arvind" src="media/portrait-1800.png">
+<section><div class="eyebrow"><i></i>${place}</div><h2>Forward<br>Deployed<br>Engineer<span>.</span></h2>${btn('Selected work '+arrow)}</section>
+<aside><div class="about"><i aria-hidden="true"></i>At Alaris</div><p></p>${cv}</aside></div>
 <footer class="stripFilm"></footer>`
 page.addEventListener('pointermove',e=>{
   if(reduced.matches||e.pointerType==='touch')return

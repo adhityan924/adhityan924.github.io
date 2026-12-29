@@ -16,14 +16,14 @@
     if(personal){location.hash='directory';return}
     paintDialog(`<section class="finder"><h2 id="dialogTitle">Find a project</h2>
       <input type="search" placeholder="Name, technology or topic" aria-label="Find a project">
-      <div class="matches"></div><button data-open="Archive">Full project index ${arrow}</button></section>`)
+      <div class="matches"></div><button data-open="Archive">All projects ${arrow}</button></section>`)
     const field=panel.querySelector('input')
     const matches=panel.querySelector('.matches')
     const suggested=['relay','agentops','strata','mesh'].map(find)
     field.oninput=()=>{
       const term=field.value.trim().toLowerCase()
-      const hits=term?labs.filter(p=>matchesStudy(p,term)):suggested
-      matches.innerHTML=hits.map(p=>`<a href="#case/${p.id}">${p.images?.Overview?photo(p):''}<span>${p.name}<small>${topic(p)}</small></span>${ne}</a>`).join('')||'<p role="status">No studies found. Try a project name or a tool like Python.</p>'
+      const hits=term?allRows.filter(p=>matchesStudy(p,term)):suggested
+      matches.innerHTML=hits.map(p=>`<a ${projectLink(p)}>${p.images?.Overview?photo(p):''}<span>${p.name}<small>${topic(p)}${p.repo?' · GitHub':''}</small></span>${ne}</a>`).join('')||'<p role="status">No projects found. Try a project name or a tool like Python.</p>'
       matches.scrollTop=0
     }
     field.oninput()

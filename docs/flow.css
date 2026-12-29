@@ -45,15 +45,22 @@
 .mobileMenu .menuLinks a{justify-content:center;font-size:14px}
 .mobileMenu .menuLinks svg{display:none}
 .travelPrint{position:fixed;inset:0 auto auto 0;z-index:9;pointer-events:none;display:none;transform-origin:0 0;max-width:none}
-.developing:has(#contactSheet[hidden]) .travelPrint{display:block}
+.developing .travelPrint{display:block}
 .developing :is(#top,#About){transform:translate3d(0,var(--lift),0);opacity:var(--fade);pointer-events:var(--touch)}
 .developing .cover .face,.developing .lens{visibility:hidden}
-.developing .lightbox :is(img,.filmGuide,.filmLabel,.reticle){opacity:var(--finish)}
+.developing .lightbox img{opacity:var(--finish)}
+.developing .lightbox :is(.filmGuide,.filmLabel,.reticle){opacity:var(--reveal)}
+@media(max-width:800px){
+  .opening{display:flow-root;overflow-anchor:none;background:#e9e8df}
+  .developing .opening:after{content:"";display:block;height:var(--run)}
+  .developing .opening #top{position:sticky;top:var(--pin);transform:none}
+  .developing .opening #About{position:sticky;top:0;margin-top:calc(-1 * var(--run));transform:none}
+}
+.theme7 #About .exposure p+p{margin-top:.85em}
 .developing .positive{clip-path:inset(0 calc(100% - var(--division)*var(--ink)) 0 0)}
 .developing .filmCopy{opacity:var(--ink);transform:translateY(var(--rise))}
 @media(min-width:981px){
   .theme7 #About, .theme7 article>section{padding-left:max(7vw,82px)}
-  .v7 .cover .primary{padding-inline:3px;letter-spacing:-.03em}
 }
 @media(max-width:980px),(max-height:595px),(pointer:coarse){
   .chapterRail{display:none}
@@ -109,14 +116,15 @@
 }
 @media(max-width:670px){
   .folio .projectInfo{scroll-margin-top:64px}
-  .cover:has(#contactSheet:not([hidden])) h1{visibility:hidden}
-  .v7 .cover{min-height:max(622px,min(calc(100svh - 132px),calc(100vw + 355px)));--controls-offset:clamp(260px,34.4svh,304px)}
-  .v7 .portraitControls{bottom:var(--controls-offset)}
-  #contactSheet{bottom:calc(var(--controls-offset) + 70px);width:min(75vw,35svh,308px)}
-  .v7 .face{height:min(86vw,43svh)}
-  #contactSheet img{aspect-ratio:2.1}
-  #contactSheet b{font-size:clamp(10px,2.9vw,13px)}
-  #contactSheet b .ne{display:none}
+  main#top.v7{min-height:100svh}
+  .v7 .cover .cv{position:relative}
+  .v7 .cover .cv:before{content:"";position:absolute;inset:-11px 0}
+  .v7 .cover{--photo:min(86vw,40svh,420px);--start:min(18vw,9svh);min-height:calc(var(--start) + var(--photo) + clamp(224px,65vw,280px))}
+  .v7 .cover .face{height:var(--photo);top:var(--start)}
+  .v7 .storyPlay{top:calc(var(--start) + var(--photo) - 34px);bottom:auto;min-height:44px}
+}
+@media(max-width:355px){
+  .v7 header .brand{font-size:14px;white-space:nowrap;gap:5px}
 }
 @media(prefers-reduced-motion:no-preference){
   dialog:not(#story)[open]{animation:openReader .47s cubic-bezier(.18,.84,.25,1) both}

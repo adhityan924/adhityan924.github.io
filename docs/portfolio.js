@@ -1,7 +1,7 @@
 const $ = q=>document.querySelector(q)
 const $$ = q=>[...document.querySelectorAll(q)]
 const data={...window.analyticsCases,...window.scienceCases,...window.operationsCases}
-const chapters=[['top','Home'],['About','About me'],['Experience','Experience'],['Expertise','Expertise'],['Projects','Selected work'],['Archive','Project archive'],['Contact','Contact']]
+const chapters=[['top','Home'],['About','About me'],['Experience','Experience'],['Expertise','Expertise'],['Projects','Selected work'],['Archive','All projects'],['Contact','Contact']]
 const labs=window.catalog.map(p=>({...p,...data[p.id]}))
 const find=id=>labs.find(p=>p.id===id)
 const num=i=>String(i+1).padStart(2,'0')
@@ -16,11 +16,14 @@ const primaryIds={
   7:['agentops','relay','downrange','orbitwatch','strata','pitchvision']
 }[v]
 const agentWorks=['access','daily','recall','forge','feedback']
-const published=[...agentWorks,'callbench','fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
+const featuredStudies=[...agentWorks,'callbench','fraudlens','relay','strata','downrange','coil','agentops','orbitwatch','pitchvision']
+const published=new Set([...featuredStudies,'day-planner','money-planner','fieldwork','tracegraph','querydesk','quantlab',
+  'mesh','resonance','fabric','flowcam','evallab','harbor','fireline','transit','dispatch','current',
+  'incident-assistant','splitline','descent','touchline','signal','apexlab'])
 const demos={callbench:'callbench/',coil:'coil/web/',downrange:'downrange/web/',orbitwatch:'orbitwatch/',pitchvision:'pitchvision/web/'}
 const githubMore=`<a class="githubMore" target="_blank" rel="noopener" href="${github}?tab=repositories">More projects on GitHub ${ne}</a>`
 function projectLinks(p){
-  if(!published.includes(p.id))return ''
+  if(!published.has(p.id))return ''
   const suite=agentWorks.includes(p.id)
   const path=suite?'agent-works/#'+p.id:demos[p.id]
   const source=suite?'agent-works/tree/main/'+p.id:p.id
@@ -79,8 +82,8 @@ root.innerHTML=`<section id="Projects" tabindex="-1">${feature()}</section>
 <button id="onGitHub" aria-pressed="false">On GitHub</button><button data-reset hidden>Clear filters</button></div>
 <div class="count" aria-live="polite"></div><div class="results"></div><div class="indexLinks"><button class="expand"></button>${githubMore}</div></section>
 <section id="Experience" tabindex="-1">${head('03 / Experience',sectionNames[1],cv)}<div class="timeline">${timeline}</div></section>
-<section id="Contact" tabindex="-1"><div class="farewell"><img src="media/portrait.png" alt=""></div>${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
-<div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}${external('Previous résumé (Drive)',resume)}</div>
+<section id="Contact" tabindex="-1"><div class="farewell"><img src="media/portrait-1800.png" alt=""></div>${head('05 / Contact',sectionNames[3],'')}<a class="mail" href="mailto:${mail}">${mail} ${ne}</a>
+<div class="social">${socials.map(([label,url])=>external(label,url)).join('')}${cv}</div>
 <div class="byline"><span>Adhityan Arvind · San Francisco</span><a href="#top">Back to top ${arrow}</a></div></section>`
 if($('.projectInfo'))choose(0)
 const repositoryDetails={
@@ -95,7 +98,7 @@ const repositoryDetails={
   huggingfacecode:{domain:'Research',field:'Natural language processing',stack:['Python','Transformers','PyTorch','Jupyter']},
   'Multivariate-time-series-auto-labeling-agent':{domain:'Research',field:'AI agents',stack:['Python','LangChain','FastAPI','ChromaDB','NumPy']}
 }
-const allRows=[...published.map(find),...labs.filter(p=>!published.includes(p.id)),...repositories.filter(([,,repo])=>v!==7||repo!=='resume-analyzer')
+const allRows=[...featuredStudies.map(find),...labs.filter(p=>!featuredStudies.includes(p.id)),...repositories.filter(([,,repo])=>v!==7||repo!=='resume-analyzer')
   .map(([name,subject,repo])=>({name,subject,repo,...repositoryDetails[repo]}))]
 const domain=$('#domain'),field=$('#field'),onGitHub=$('#onGitHub')
 let expanded=false
@@ -109,6 +112,7 @@ onGitHub.onclick=()=>{
   expanded=false
   list()
 }
+const projectLink=p=>p.repo?`href="${github}/${p.repo}" target="_blank" rel="noopener"`:`href="#case/${p.id}"`
 function matchesStudy(p,term){
   const text=[p.name,p.subject,topic(p),p.mode,p.title,p.intro,...p.stack].join(' ').toLowerCase()
   if(term.length<=3&&/^[a-z0-9]+$/.test(term))return text.split(/[^a-z0-9]+/).includes(term)
@@ -119,11 +123,11 @@ function list(){
   const publishedOnly=onGitHub.getAttribute('aria-pressed')==='true'
   const filtered=allRows.filter(p=>(!domain.value||domain.value===p.domain)
     &&(!field.value||field.value===p.field)
-    &&(!publishedOnly||p.repo||published.includes(p.id))&&matchesStudy(p,q))
+    &&(!publishedOnly||p.repo||published.has(p.id))&&matchesStudy(p,q))
   $('.chips [data-reset]').hidden=!(domain.value||field.value||publishedOnly||q)
   const visible=expanded?filtered:filtered.slice(0,6)
   $('.count').textContent=filtered.length===1?'1 result':`${visible.length} of ${filtered.length} results`
-  $('.results').innerHTML=visible.map(p=>`<a ${p.repo?'target="_blank" rel="noopener"':''} href="${p.repo?github+'/'+p.repo:'#case/'+p.id}"><strong>${p.name}${p.repo?'':'<br><span class="labLink">Compare</span>'}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
+  $('.results').innerHTML=visible.map(p=>`<a ${projectLink(p)}><strong>${p.name}${p.repo?'':'<br><span class="labLink">Compare</span>'}</strong><span>${v===7?`${p.intro||p.subject}<em>${p.stack.join(' · ')}</em>`:p.subject}</span><small class="discipline">${p.domain} <i>/</i> ${p.field}</small>${ne}</a>`).join('')||`<p>No matches. Change a filter or clear the search.</p>`
   $('.expand').hidden=filtered.length<=6
   $('.expand').textContent=expanded?'Show fewer':'Show all '+filtered.length+' results'
 }

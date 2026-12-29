@@ -23,11 +23,11 @@ I’m a forward deployed engineer. I build systems with the people who rely on t
 | [FraudLens](https://github.com/adhityan924/fraudlens) | [Compare precision and recall](https://adhityan924.github.io/#case/fraudlens) for two SMS classifiers. | Fine-tuning, false alarms and validation |
 | [Coil](https://github.com/adhityan924/coil) | [Rewind a Snake policy](https://adhityan924.github.io/coil/web/#training) to game zero. | Q-learning and paired evaluation |
 
-Select **Browse projects** on the opening portrait to open any of the six featured studies. The résumé PDF includes my current role. Contact also links to my previous résumé on Google Drive.
+Select **Selected work** for the featured studies or **All projects** for the full directory. **Résumé PDF** opens the current portfolio PDF in Google Drive’s viewer.
 
 Scroll from the portrait into **About me**. Drag the divider to develop the photograph or choose one of four frames. The next chapters cover my experience, engineering decisions, selected work, project archive and contact details. The chapter menu follows your position. Hover or focus it to reveal labels and profile links. On phones, tap the chapter number.
 
-Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Choose **Explore my work** to skip straight to projects. Press **/** to find a technology. Each project pairs its domain with a technical field. Filter the archive by either or both, and select **On GitHub** for public repositories. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
+Choose **Play my story** for the 17-frame version. Pause, use the arrow keys or swipe between frames. Press **/** to find a technology. Each project pairs its domain with a technical field. Filter the archive by either or both, and select **On GitHub** for public repositories. The directory includes case studies of local experiments and links to other public repositories. Case studies with published code include a source link. The three model servers run locally.
 
 Every portfolio case study has a comparison. Choose **Compare results** under a technical field or open an archive study. Each view identifies the data or scenario and explains the tradeoff. External links to older repositories lead straight to GitHub.
 

@@ -23,19 +23,17 @@
     el.insertAdjacentHTML('afterbegin',mark(jobMarks[i]))
   })
   $$('.school').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',mark(schoolMarks[i])))
-  $('.cover aside p').textContent='I’m Adhi. At Alaris, I build AI agents that help security analysts investigate alerts.'
   const play=document.createElement('button')
   play.className='storyPlay'
-  play.innerHTML='<i></i>Play my story'
-  $('.v7 .primary').before(play)
+  cover.append(play)
   const reader=document.createElement('dialog')
   reader.id='story'
   reader.setAttribute('aria-label','Adhityan Arvind, a portfolio in motion')
   document.body.append(reader)
   const label=t=>`<div class="caption">${t}</div>`
-  const portrait=`<div class="portraitPrint"><div class="bay"><i class="photoBackdrop"></i></div><img src="media/portrait.png" alt="Adhityan Arvind"></div>`
+  const portrait=`<div class="portraitPrint"><div class="bay"><i class="photoBackdrop"></i></div><img src="media/portrait-1800.png" alt="Adhityan Arvind"></div>`
   const frames=[
-    ['Introduction','filmIntro',6600,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer. I sit with the people using my software, then build around the decisions they make.</p></div>${portrait}`],
+    ['Introduction','filmIntro',8100,`<div class="copy">${label('San Francisco, CA')}<h2>Hi, I’m <br>Adhi<i>.</i></h2><p>I’m a forward deployed engineer. I work with customers to decide what to build, then write the code and see it through to launch.</p></div>${portrait}`],
     ['About','filmSchool',5900,`<div class="copy">${label('Education')}<h2>Where I<br>learned<i>.</i></h2></div><div class="degrees">${schools.slice(0,2).map(([name,degree,date],i)=>`<div><div class="jobStamp">${mark(schoolMarks[i])}${label(date)}</div><h3>${name}</h3><p>${degree}</p></div>`).join('')}</div>`],
     ['About','offDuty',7600,`<div class="copy">${label('A fun fact')}<h2>Off the <br>clock<i>.</i></h2><p>I love public speaking. The best part is helping someone else get over stage fright.</p><p>On weekends, I’m working on my tennis backhand or second-guessing a Formula 1 pit stop.</p><a href="#case/splitline">Compare two laps in Splitline ${ne}</a></div><div class="racePrint speed"><i class="photoBackdrop"></i><b>Monza / Splitline</b></div>`],
     ...work.map(([stat,metric,body],i)=>['Experience','job job'+i,i===0?8200:6500,`
@@ -53,6 +51,9 @@
     ['Archive','filmSchool',5600,`<div class="copy">${label('Project archive')}<h2>Keep<br>exploring<i>.</i></h2><p>Search ${labs.length} studies, from distributed inference to racing strategy.</p><a href="#Archive">Browse all projects ${ne}</a></div><div class="degrees">${['mesh','tracegraph','splitline'].map(id=>`<div><a href="#case/${id}"><h3>${find(id).name} ${ne}</h3><p>${find(id).title}</p></a></div>`).join('')}</div>`],
     ['Contact','outro',7300,`<div class="copy">${label('Adhityan Arvind / San Francisco')}<h2>Let’s <br>talk<i>.</i></h2><a class="address" href="mailto:${mail}">${mail} ${ne}</a><div class="links">${socials.slice(0,2).map(([k,url])=>external(k,url)).join('')}${cv}</div></div>${portrait}`]
   ]
+  const seconds=Math.round(frames.reduce((total,f)=>total+f[2],0)/1000)
+  play.innerHTML=`<i aria-hidden="true"></i>Play my story <span>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</span>`
+  play.setAttribute('aria-haspopup','dialog')
   const chapters=[...new Set(frames.map(f=>f[0]))]
   reader.innerHTML=`<div class="filmStage"></div>
     <div class="filmHead"><b>Adhityan Arvind</b><div>${chapters.map(name=>`<button data-frame="${frames.findIndex(f=>f[0]===name)}">${name}</button>`).join('')}</div><button class="exitFilm">Exit story</button></div>
@@ -94,10 +95,27 @@
     const face=$('.cover .face')
     if(reduced.matches||!face.naturalWidth||!target)return
     const from=face.getBoundingClientRect(),to=target.getBoundingClientRect()
+    if(matchMedia('(max-width:800px)').matches){
+      const print=face.cloneNode()
+      print.className='filmTransfer'
+      print.alt=''
+      print.style.width=from.width+'px'
+      print.style.height=from.height+'px'
+      reader.append(print)
+      const timing={duration:920,easing:'cubic-bezier(.42,0,.16,1)'}
+      const end=`translate3d(${to.x}px,${to.y}px,0) scale(${to.width/from.width})`
+      print.animate([
+        {transform:`translate3d(${from.x}px,${from.y}px,0)`,opacity:1},
+        {transform:end,opacity:1,offset:.76},
+        {transform:end,opacity:0}
+      ],timing).onfinish=()=>print.remove()
+      target.animate([{opacity:0},{opacity:0,offset:.65},{opacity:1}],timing)
+      return
+    }
     const surface=document.createElement('canvas')
     const ctx=surface.getContext('2d')
     if(!ctx)return
-    const w=innerWidth<710?100:228,h=Math.round(w/1.5)
+    const w=228,h=Math.round(w/1.5)
     surface.width=w
     surface.height=h
     ctx.drawImage(face,0,0,w,h)
@@ -174,6 +192,7 @@
     if(outgoing)stage.style.background='#161713'
     stage.append(incoming)
     if(outgoing)outgoing.inert=true
+    reader.querySelector('.filmTransfer')?.remove()
     if(!reduced.matches){
       const side=back?-1:1
       const options={duration:920,easing:'cubic-bezier(.75,0,.12,1)',fill:'both'}
@@ -183,13 +202,17 @@
       const axis=wipe?'X':'Y'
       const dir=wipe?side:side*(style.startsWith('job')?1:-1)
       const enter=intro?{clipPath:'circle(0% at 50% 44%)'}:{transform:`translate${axis}(${dir*100}%)`}
-      incoming.animate([enter,intro?{clipPath:'circle(92% at 50% 44%)'}:{transform:'none'}],options).finished.then(a=>a.cancel())
+      if(!outgoing&&matchMedia('(max-width:800px)').matches){
+        incoming.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'})
+      }else{
+        incoming.animate([enter,intro?{clipPath:'circle(92% at 50% 44%)'}:{transform:'none'}],options).finished.then(a=>a.cancel())
+      }
       if(outgoing)outgoing.animate([{}, {transform:`translate${axis}(${-dir*14}%) scale(.94)`,filter:'brightness(.48)'}],options).finished.then(()=>outgoing.remove())
       incoming.querySelectorAll('.copy>*,.degrees>div,.screen img,.metricArt').forEach((el,j)=>{
         el.animate([{opacity:0,transform:'translateY(38px)'},{opacity:1,transform:'translateY(0)'}],{duration:780,delay:405+75*j,easing:'cubic-bezier(.15,.8,.25,1)',fill:'backwards'})
       })
     }else outgoing?.remove()
-    if(i===0){
+    if(i===0&&innerWidth>800){
       for(const [id] of releases){
         const preview=find(id).images
         for(const image of [preview.Overview,preview.Phone])new Image().src='media/'+image
@@ -242,6 +265,7 @@
   }
   reader.onclose=()=>{
     pause()
+    reader.querySelector('.filmTransfer')?.remove()
     stage.replaceChildren()
     stage.style.background=''
     draw=null
